@@ -1,5 +1,5 @@
 <br />
-[[Image:leanxcam-logo-2k.png|link=|center|400px]]
+[[/images/leanxcam-logo-2k.png]]
 <br />
 
 Welcome to '''leanXcam'''!
@@ -21,9 +21,9 @@ Be sure to regularly check out the [http://leanxcam.origo.ethz.ch/blog Blog] pag
 == Overview ==
 [[Image:leanXcam-2009-03-18-Bild-12.jpg|link=|100px|right]]
 
-The [[Hardware#leanXcam|leanXcam]] is an intelligent camera running µClinux on an Analog Devices Blackfin DSP ADSP BF-537 with 500 MHz. The camera has a global shutter CMOS-Sensor with WVGA (752×480) resolution and up to 60 frames/s. The [[Hardware#leanXcam|leanXcam]] is available with a color or a monochrome sensor from this [http://www.systronics.ch/eng/vision-systems_76674.shtml Web Shop]. More technical information can be found in the [http://www.scs-vision.ch/download/leanxcam/20100610_SCS_leanXcam_datasheet_E.pdf leanXcam Datasheet].
+The [[Hardware#leanXcam|leanXcam]] is an intelligent camera running ï¿½Clinux on an Analog Devices Blackfin DSP ADSP BF-537 with 500 MHz. The camera has a global shutter CMOS-Sensor with WVGA (752ï¿½480) resolution and up to 60 frames/s. The [[Hardware#leanXcam|leanXcam]] is available with a color or a monochrome sensor from this [http://www.systronics.ch/eng/vision-systems_76674.shtml Web Shop]. More technical information can be found in the [http://www.scs-vision.ch/download/leanxcam/20100610_SCS_leanXcam_datasheet_E.pdf leanXcam Datasheet].
 
-The leanXcam is running an adapted version of Linux, called [http://www.uclinux.org µClinux], optimized for use on a DSP. The distribution contains many of the well-known Linux tools and applications and is distributed under the [http://www.gnu.org/copyleft/gpl.html GPL].
+The leanXcam is running an adapted version of Linux, called [http://www.uclinux.org ï¿½Clinux], optimized for use on a DSP. The distribution contains many of the well-known Linux tools and applications and is distributed under the [http://www.gnu.org/copyleft/gpl.html GPL].
 
 This project develops and maintains the [[Oscar Software Framework Manual/Description|Oscar Software Framework]], which allows the programmer to easily access the hardware of the [[Hardware#leanXcam|leanXcam]] and provides many useful tools that make application development on the camera a lot easier. The software framework and accompanying template applications are licensed under the [http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU Lesser General Public License, version 2.1]. All documentation and specifications are distributed under the [http://creativecommons.org/licenses/by-sa/2.0/ Creative Commons Attribution-Share Alike 2.0 License].
 
