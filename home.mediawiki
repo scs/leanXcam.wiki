@@ -1,5 +1,5 @@
 <br />
-[[/images/leanxcam-logo-2k.png]]
+[[/images/leanxcam-logo-small.png]]
 <br />
 
 Welcome to '''leanXcam'''!
