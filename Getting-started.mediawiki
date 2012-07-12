@@ -16,14 +16,14 @@ In Windows XP, this can be done as follows:
 
 
 <br />
-[[Image:GetStarted1a|center]]
+[[/images/GetStarted1.gif|get started]]
 <br />
 
 * A new window opens in which you select [TCP/IP] and click on [Properties] 
 * in the next window, you enter the IP-Address of your computer (e.g. 192.168.1.1)
 
 <br />
-[[Image:GetStarted2a|center]]
+[[/images/GetStarted2.gif]]
 <br />
 
 * Click [OK] to close the configuration windows
@@ -32,9 +32,6 @@ In Windows XP, this can be done as follows:
 * If you loose internet connection on your host computer when connecting to the leanXcam: Your internet connection (e.g. WLAN) might use the same IP address as leanXcam. Then change the IP address of the leanXcam as described [[Users Guide/Using uClinux#U-Boot environment variables | here]], e.g. to 192.168.2.10.
 * After you worked with leanXcam, you might want to set back the IP address to Obtain IP address automatically in the last window in order to connect to a DHCP server or your gateway
 
-<br />
-Here would be image GetStarted3
-<br />
 
 == Logging in ==
 
@@ -44,7 +41,7 @@ If you like to log in to the camera, simply open a telnet connection to the came
 * After that, a window opens and you are connected to the camera:
 
 <br />
-[[Image:GetStarted3a|center]]
+[[/images/GetStarted3.gif]]
 <br />
 
 * Enter a few linux-commands in the telnet-window and see what happens:
