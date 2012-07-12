@@ -4,7 +4,7 @@
 
 Welcome to '''leanXcam'''!
 
-[[Image:leanXcam-2009-03-18-Bild-3.jpg|link=|300px|right|The leanXcam by [http://www.leanxcam.ch <span style="color: red; text-decoration: underline;">Supercomputing Systems AG</span>]]]
+[[/images/leanXcam-case-and-board_small.jpg|LeanXcam by Supercomputing Systems AG]]
 
 This is the project page for the software package distributed for and with the lean linux cam. More information about the development of the camera and how to get one may be found at the page of [http://www.leanxcam.ch <span style="color: red; text-decoration: underline;">Supercomputing Systems AG</span>].
 
@@ -19,11 +19,11 @@ Be sure to regularly check out the [http://leanxcam.origo.ethz.ch/blog Blog] pag
 <b><span style="color: red">New:</span></b> [[Compiling zbar for leanXcam|Compiling the zbar bar code reader library for leanXcam.]]
 
 == Overview ==
-[[Image:leanXcam-2009-03-18-Bild-12.jpg|link=|100px|right]]
+[[/images/leanXcam-case-and-board2_small.jpg|LeanXcam]]
 
-The [[Hardware#leanXcam|leanXcam]] is an intelligent camera running �Clinux on an Analog Devices Blackfin DSP ADSP BF-537 with 500 MHz. The camera has a global shutter CMOS-Sensor with WVGA (752�480) resolution and up to 60 frames/s. The [[Hardware#leanXcam|leanXcam]] is available with a color or a monochrome sensor from this [http://www.systronics.ch/eng/vision-systems_76674.shtml Web Shop]. More technical information can be found in the [http://www.scs-vision.ch/download/leanxcam/20100610_SCS_leanXcam_datasheet_E.pdf leanXcam Datasheet].
+The [[Hardware#leanXcam|leanXcam]] is an intelligent camera running uClinux on an Analog Devices Blackfin DSP ADSP BF-537 with 500 MHz. The camera has a global shutter CMOS-Sensor with WVGA (752x480) resolution and up to 60 frames/s. The [[Hardware#leanXcam|leanXcam]] is available with a color or a monochrome sensor from this [http://www.systronics.ch/eng/vision-systems_76674.shtml Web Shop]. More technical information can be found in the [http://www.scs-vision.ch/download/leanxcam/20100610_SCS_leanXcam_datasheet_E.pdf leanXcam Datasheet].
 
-The leanXcam is running an adapted version of Linux, called [http://www.uclinux.org �Clinux], optimized for use on a DSP. The distribution contains many of the well-known Linux tools and applications and is distributed under the [http://www.gnu.org/copyleft/gpl.html GPL].
+The leanXcam is running an adapted version of Linux, called [http://www.uclinux.org uClinux], optimized for use on a DSP. The distribution contains many of the well-known Linux tools and applications and is distributed under the [http://www.gnu.org/copyleft/gpl.html GPL].
 
 This project develops and maintains the [[Oscar Software Framework Manual/Description|Oscar Software Framework]], which allows the programmer to easily access the hardware of the [[Hardware#leanXcam|leanXcam]] and provides many useful tools that make application development on the camera a lot easier. The software framework and accompanying template applications are licensed under the [http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU Lesser General Public License, version 2.1]. All documentation and specifications are distributed under the [http://creativecommons.org/licenses/by-sa/2.0/ Creative Commons Attribution-Share Alike 2.0 License].
 
@@ -102,5 +102,5 @@ Do you have a complex vision problem you are not sure how to solve? Does your co
 [http://www.scs-vision.ch/en/index.html Supercomputing Systems] regularly hosts Workshops teaching basic skills for developing on the [[Hardware#leanXcam|leanXcam]] as well as advanced courses treating a select topic in more depth. Subscribe to the [[leanXcam User Group]] mailing list to be notified of upcoming events. We also offer problem-specific consulting on request.
 
 <br />
-[[Image:scs-logo|center|400px]]
+[[/images/scs-logo.gif|center|400px]]
 
