@@ -31,27 +31,18 @@ The board schematics, layout and components are also published in the '''[[Downl
 
 For further details, check out the '''[[Documentation]]''' page or '''[http://leanxcam.origo.ethz.ch/search/node/ search the wiki and forum]'''.
 
-<div style="background-color: #f3ff98;">
-
-==[[Software]]==
-</div>
+==Software==
 All the software that is needed to develop and run software on the leanXcam can be found on the [[Software]] page. This include the U-Boot boot-loader and the &mu;Clinux operatingsystem, both as source code and binaries and the source code of the [[Oscar Software Framework Manual/Description|Oscar Software Framework]] in addition to example applications to give you a smooth start.
 
 Updates and new versions of all software may be found on the '''[[Downloads|Download]]''' page.
 
-<div style="background-color: #fcadab;">
-
-==[[Hardware]]==
-</div>
+==Hardware==
 All specifications, data sheets and print layouts of the leanXcam hardware may be found on the [[Hardware]] page.
 
 For new leanXcam hardware, updates to the hardware specifications will be provided on the '''[[Downloads|Download]]''' page.
 The leanXcam can be ordered from [http://www.systronics.ch/wwwdeutsch/produkte/vision/frame_vision.html this WebShop].
 
-<div style="background-color: #b0ffb1;">
-
-==[[Documentation]]==
-</div>
+==Documentation==
 A great deal of the documentation of the leanXcam platform is maintained on the [[Documentation]] page.
 
 But some parts, like API descriptions are kept inside the source code of our software and put together with [http://www.doxygen.org/ Doxygen] documentation system. These parts of the documentation may be downloaded on the '''[[Downloads|Download]]''' page.
@@ -60,45 +51,39 @@ If you are looking for something in particular, another easy option is to '''[ht
 
 If you already got a camera, '''[[Getting started| get started here]]'''.
 
-<div style="background-color: #b8d5fe;">
-
-==[[leanXcam User Group|Community]]==
-</div>
+==Community==
 Be sure to regularly check out the [http://leanxcam.origo.ethz.ch/blog Blog] page for News and interesting tidbits about and around the leanXcam and its community.
 
-===[[leanXcam User Group]]===
+===leanXcam User Group===
 A community of leanXcam users is evolving around this web site and the [[leanXcam User Group]] mailing list. By collaborating with this community you can help evolving the leanXcam platform and in turn profit from the other's collaboration. Make sure to subscribe to the [[leanXcam User Group]] mailing list to receive news about upcoming events and new developments in the world of leanXcam. 
 We're also eager to hear your feedback about the camera. So head over to the [http://leanxcam.origo.ethz.ch/forum/ forums] or [mailto:leanxcam@scs.ch contact us] to share your experience.
 
-===[[Applications|Community applications for download]]===
+===Community applications for download===
 
 As the leanXcam community starts building applications, we're happy to host them here and to promote them. Please contact us if you would like to [[contribute]] your application to our community and help us to boost the usability of leanXcam. All applications can be found on the [[Applications|Community Applications]] page. Recent additions are:
 * [[Applications#leanXstream - A simple image storing and video streaming server|leanXstream]]: A simple image sequence storing and video streaming server
 * [[Applications#leanXzebra - a very fast barcode reader|leanXzebra]]: A very fast and efficient barcode reader for leanXcam.
 * [[Applications#leanXalarm  - A simple alarm system|leanXalarm]]: A simple but fun surveillance tool which takes pictures whenever something moves and presents these pictures on a web interface.
 
-===[[Projects on leanXcam|Community projects on leanXcam]]===
+===Community projects on leanXcam===
 
 Find out what leanXcam is being used for by people all over the world [[Projects on leanXcam|here]]. 
 
-===[[Sponsoring]]===
+===Sponsoring===
 
 [http://www.scs-vision.ch/en/index.html Supercomputing Systems] is a proud sponsor of a number of academic teams and events. Visit our [[Sponsoring]] page to find out more or apply for sponsoring.
 
-<div style="background-color: #ffA854;">
-
-==[http://www.scs-vision.ch/en/leanxcam/service.html Services]==
-</div>
+==Services==
 
 Switzerland based [http://www.scs-vision.ch/en/index.html Supercomputing Systems], the creator and maintainer of the leanXcam, offers a wide range of services in and around hardware engineering, computer vision and software development. [http://www.scs-vision.ch/en/leanxcam/service.html Contact us] with your specific problem and we will find a solution together.
 
-===[http://www.scs-vision.ch/en/leanxcam/service.html Customization]===
+===Customization===
 Does your application require some adaptations to the leanXcam? Maybe you need a higher-resolution image sensor or more and differnt I/Os? Maybe you would like a version with a lot of disk space to capture the video feed? Since the hardware is Open-Source you can either make the desired changes and set up the production yourself, or you can profit from our expertise and experience by  [http://www.scs-vision.ch/en/leanxcam/service.html requesting an offer]. We are also able to efficiently implement the required changes to the operating system and potentially the [[Oscar Software Framework Manual/Description|Oscar Software Framework]] to run smoothly with your new hardware. Furthermore, we offer a number of different licensing options, open as well as closed source, to suit your specific needs.
 
-===[http://www.scs-vision.ch/en/leanxcam/service.html Development]===
+===Development===
 Do you have a complex vision problem you are not sure how to solve? Does your code on the leanXcam not meet the performance requirements? Our vision experts have years of experience in tackling advanced vision problems and our DSP specialists are happy to help you reach your implementation goals. [http://www.scs-vision.ch/en/leanxcam/service.html Contact us here].
 
-===[http://www.scs-vision.ch/en/leanxcam/workshop.html Training/Workshops]===
+===Training/Workshops===
 [http://www.scs-vision.ch/en/index.html Supercomputing Systems] regularly hosts Workshops teaching basic skills for developing on the [[Hardware#leanXcam|leanXcam]] as well as advanced courses treating a select topic in more depth. Subscribe to the [[leanXcam User Group]] mailing list to be notified of upcoming events. We also offer problem-specific consulting on request.
 
 <br />
