@@ -10,17 +10,17 @@ This module allows images to be compressed into a JPEG image. A raw image which 
 === Usage ===
  
  {
-     unsigned char *jpgPicEnd, jpgbuf[500000]; (1)
+     unsigned char *jpgPicEnd, jpgbuf[500000]; /* (1) */
      struct OSC_PICTURE pic;
      
-     colpic.data = picture_data; (2)
+     colpic.data = picture_data; /* (2) */
      colpic.type = OSC_PICTURE_BGR_24;
      colpic.width = picture_width;
      colpic.height = picture_height;
      
-     jpgPicEnd = OscJpgEncode(&colpic, jpgbuf, 1024); (3)
+     jpgPicEnd = OscJpgEncode(&colpic, jpgbuf, 1024); /* (3) */
      
-     fp = fopen (filename, "wb"); (4)
+     fp = fopen (filename, "wb"); /* (4) */
      fwrite (jpgbuf, 1, jpgPicEnd - jpgbuf, fp);
      fclose(fp);
  }
