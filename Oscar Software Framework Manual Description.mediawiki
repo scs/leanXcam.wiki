@@ -11,5 +11,5 @@ When being compiled for the target, the cross-compiler for the Blackfin processo
 The framework can only be instantiated once per process. It is possible though that a task is split over several processes, all instantiating a framework. The only condition for this is that modules accessing an unshareable hardware resource are only loaded by one of the processes; for all other processes the module load will fail.
 Some definitions and macros used internally are made public to the user. One example of this is the type redefinitions (e.g. ''uint32''), which may be assigned differently depending on the platform.
 
-[[Image:Oscar Software Framework Manual/Description/Overview|frame|Framework modules overview]]
+[[/images/doc_oscar_overview.png|Framework modules overview]]
 
