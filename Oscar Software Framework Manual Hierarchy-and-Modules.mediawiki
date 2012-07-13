@@ -18,5 +18,5 @@ Although the modules depend on each other, the encapsulation is enforced, i.e. o
 The framework itself also contains, apart from the main header with all the API definitions, a private header with its own declarations. Additionally there exists a header file '''oscar_intern.h''' which declares the symbols only used within the framework, like facilities for loading and unloading dependencies and the framework object structure.
 This organisation reflects the object-oriented fashion of the software design. Each module contains public (in '''''module''_pub''') and private methods (in '''''module''_priv.h'''. It also contains a set of private member variables in its object structure in (in '''''module''_priv.h''').
 
-[[Image:Oscar Software Framework Manual/Software Design and Structure/Oscar Header Organisation|center|frame|Figure: Oscar Header Organisation: Shows the organisation of the header files in the framework. All modules contain at least two header files.]]
+[[/images/doc_oscar_headers.png|Figure: Oscar Header Organisation: Shows the organisation of the header files in the framework. All modules contain at least two header files.]]
 
