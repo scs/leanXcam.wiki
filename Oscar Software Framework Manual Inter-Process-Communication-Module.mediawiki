@@ -3,8 +3,11 @@ Go to [[Oscar Software Framework Manual#Table of Contents|Table of Contents]].
 == Inter-Process Communication Module (ipc) ==
 === Description ===
 
-[[Image:Oscar Software Framework Manual/Inter-Process Communication Module/IPC Communication/Get|frame|IPC communication: OscIpcGetParam]]
-[[Image:Oscar Software Framework Manual/Inter-Process Communication Module/IPC Communication/Set|frame|IPC communication: OscIpcSetParam]]
+==== IPC communication: OscIpcGetParam ==== 
+[[/images/doc_oscar_ipc_read.png]]
+
+==== IPC communication: OscIpcSetParam ==== 
+[[/images/doc_oscar_ipc_write.png]]
 
 The ipc module provides an easy way of doing inter-process communication among processes belonging to the same application. The communication is executed in a client-server fashion. One side of the communication channel is the client which sends read and write requests to the server. The server then executes these requests and acknowledges them. This allows communication of a high priority (real-time) process that must not block acting as the server with a low priority statistics and human interface process acting as client. Both processes need to agree on a set of parameters and their sizes. Then the actual communication is done over parameter identifiers.
 
@@ -36,13 +39,13 @@ Following code segment demonstrates the usage of the ipc module. It is a simple 
  uint32 param1;
  uint32 param2[] = { 0, 1, 2, 3 };
  
- OscIpcRegisterChannel(&chan, "OSC_IPC.sock", 0); /* '''(1)''' */
+ OscIpcRegisterChannel(&chan, "OSC_IPC.sock", 0); /* (1) */
  
- OscIpcGetParam(chan, &param1, ID_PARAM1, SIZE_PARAM1); /* '''(2)''' */
+ OscIpcGetParam(chan, &param1, ID_PARAM1, SIZE_PARAM1); /* (2) */
  
  printf("Param 1 is %u!\n", param1);
  
- OscIpcSetParam(chan, param2, ID_PARAM2, SIZE_PARAM2); /* '''(3)''' */
+ OscIpcSetParam(chan, param2, ID_PARAM2, SIZE_PARAM2); /* (3) */
 
 # Register a channel to the server. We specify <tt>OSC_IPC.sock</tt> as the socket we want to connect to.
 # Read parameter 1 from the server. This blocks until the parameter is read.
@@ -60,13 +63,13 @@ Following code segment demonstrates the usage of the ipc module. It is a simple 
  uint32 param1 = 0xdeadbeef;
  uint32 param2[4];
  
- OscIpcRegisterChannel(&chan, /* '''(1)''' */
+ OscIpcRegisterChannel(&chan, /* (1) */
   "OSC_IPC.sock"
   F_IPC_SERVER | F_IPC_NONBLOCKING);
  
  while(1) /* Server main loop. */
  {
-     err = OscIpcGetRequest(chan, &req); /* '''(2)''' */
+     err = OscIpcGetRequest(chan, &req); /* (2) */
      if(err)
      {
          if(err != -ENO_MSG_AVAIL)
@@ -76,7 +79,7 @@ Following code segment demonstrates the usage of the ipc module. It is a simple 
      }
      else
      {
-         /* Success */ /* '''(3)''' */
+         /* Success */ /* (3) */
          if(req.enType == REQ_TYPE_READ && req.paramID == ID_PARAM1)
          {
              *req.pAddr = param1;
@@ -86,7 +89,7 @@ Following code segment demonstrates the usage of the ipc module. It is a simple 
              memcpy(param2, req.pAddr, SIZE_PARAM2);
          }
          
-         do /* '''(4)''' */
+         do /* (4) */
          {
              err = OscIpcAckRequest(chan, &req, TRUE);
          }

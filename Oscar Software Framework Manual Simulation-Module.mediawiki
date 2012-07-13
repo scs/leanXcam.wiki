@@ -14,16 +14,16 @@ None.
 === Usage ===
 Following code segment demonstrates the usage of the sim module. For the sake of simplicity, error checking as well as framework creation and destruction are neglected.
 
- OscSimRegisterCycleCallback(callback); /* '''(1)''' */
+ OscSimRegisterCycleCallback(callback); /* (1) */
  
- OscSimInitialize(); /* '''(2)''' */
+ OscSimInitialize(); /* (2) */
  
  for( ever)
  {
      /* main loop */
      ... doAlgorithm .. 
      
-     OscSimStep(); /* '''(3)''' */
+     OscSimStep(); /* (3) */
  }
 
 # Register a callback to be made every simulation time step. In this case, the function 'callback' should be called.

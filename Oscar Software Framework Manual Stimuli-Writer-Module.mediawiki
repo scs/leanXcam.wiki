@@ -12,17 +12,14 @@ The module provides functions to create the writer, to register signals and to u
 
 The stimuli output file has the following syntax:
 
-<tt>
 {|
 | style="min-width: 80px" |! || style="min-width: 80px" | Time ||  style="min-width: 80px" | ''signa-1'' ||  style="min-width: 80px" | ''signa-2'' //descriptor
 |-
-| @ || <time> || <value> || <value> //instruction
+| @ || &lt;time&gt; || &lt;value&gt; || &lt;value&gt; //instruction
 |}
-</tt>
 
 An example is given below:
 
-<tt>
 {|
 | style="min-width: 80px" |! || style="min-width: 80px" | Time || style="min-width: 80px" | SigA || style="min-width: 80px" | SigB //descriptor
 |-
@@ -32,7 +29,6 @@ An example is given below:
 |-
 | @ || 2 || 1 || 0
 |}
-</tt>
 
 Currently only boolean signals values are supported and the stimuli file dump is done every cycle.
 

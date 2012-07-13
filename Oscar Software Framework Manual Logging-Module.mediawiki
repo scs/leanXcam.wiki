@@ -17,13 +17,13 @@ None.
 === Usage ===
 Following code segment demonstrates the usage of the bmp module. For the sake of simplicity, error checking as well as framework creation and destruction are neglected.
 
- OscLogSetConsoleLogLevel(ERROR); /* '''(1)''' */
+ OscLogSetConsoleLogLevel(ERROR); /* (1) */
  OscLogSetFileLogLevel(DEBUG);
  
- OscLog(ERROR, "An error occured (%s)!\n", /* '''(2)''' */
+ OscLog(ERROR, "An error occured (%s)!\n", /* (2) */
  strerror(errno));
  
- OscDbg(("Debugging...\n")); /* '''(3)''' */
+ OscDbg(("Debugging...\n")); /* (3) */
 
 # Set the log level for the console and the log file. The standard path of the log file is /var/log/log on the camera and ./osc_log on the host.
 # Log a message. In this case at the log level ERROR.
