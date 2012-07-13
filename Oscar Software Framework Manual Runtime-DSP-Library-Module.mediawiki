@@ -14,7 +14,7 @@ None.
  complex_fract16 c;
  fract16 a;
  
- a = OscRtlCAbsFr16(c); /* '''(1)''' */
+ a = OscRtlCAbsFr16(c); /* (1) */
 
 
 # Use a function from the DSP library, but with the name from the framework to make it work on the host as well.
