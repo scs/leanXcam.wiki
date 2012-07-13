@@ -36,6 +36,10 @@ The pseudo code shows the order of functions issues for logic module usage.
 
 Following two sequence diagrams illustrate the use of stimuli reader/writer as part of the logic module. In a similar manner the application may use the stimuli reader/writer functionality directely.
 
-[[Image:Oscar Software Framework Manual/Logic Module/Stimuli Reader Usage|thumb|600px|center|Stimuli reader usage for logic module 2.]]
-[[Image:Oscar Software Framework Manual/Logic Module/Stimuli Writer Usage|thumb|600px|center|Stimuli writer usage for logic module 1.]]
+==== Stimuli Reader Usage ====
+[[/images/doc_oscar_lgx_reader.png]]
+
+==== Stimuli Writer Usage ====
+[[/images/doc_oscar_lgx_writer.png]]
+
 
