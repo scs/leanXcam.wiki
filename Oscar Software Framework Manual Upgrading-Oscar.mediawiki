@@ -1,0 +1,38 @@
+This page gives a few hints on how to upgrade your application from an old version of the [[Oscar Software Framework Manual|Oscar Software Framework]] to a newer one. Since every application is different, the changes that have to be made to port a specific one to a new framework version can not be fully summarized here. Instead, only the actions common to all (or most) applications are listed.
+
+== Upgrading from Oscar v1.3 to Oscar v2.0 ==
+* Inherit ''Makefile'', ''configure'' and ''configure.in'' from the template application [[Downloads|(app-template)]] for Oscar v2.0.
+* Run ''./configure'' to configure the application with the new framework path.
+* Replace all include references to ''"inc/oscar.h"'' or any oscar module headers to simply ''"oscar.h"''
+* Change Oscar framework initialization and unload code to new method, e.g.
+ struct OSC_DEPENDENCY deps[] = {
+ 	{ "log", OscLogCreate, OscLogDestroy },
+ 	{ "bmp", OscBmpCreate, OscBmpDestroy },
+ 	{ "cam", OscCamCreate, OscCamDestroy },
+ 	{ "vis", OscVisCreate, OscVisDestroy },
+ 	{ "gpio", OscGpioCreate, OscGpioDestroy },
+ 	{ "jpg", OscJpgCreate, OscJpgDestroy }
+ };
+ 
+ /* Load the Oscar framework and modules */
+ OscCreate(&s->hFramework);
+ OscLoadDependencies(s->hFramework, deps, sizeof(deps)/sizeof(struct OSC_DEPENDENCY));
+ 
+ ...
+ 
+ /* Destroy modules and framework */
+ OscUnloadDependencies(s->hFramework, deps, sizeof(deps)/sizeof(struct OSC_DEPENDENCY));
+ OscDestroy(s->hFramework);
+becomes
+ OscCreate(	&OscModule_log,
+ 		&OscModule_bmp,
+ 		&OscModule_cam,
+ 		&OscModule_vis,
+ 		&OscModule_gpio,
+ 		&OscModule_jpg);
+ 
+ ...
+ 
+ /* Destroy modules and framework */
+ OscDestroy();
+

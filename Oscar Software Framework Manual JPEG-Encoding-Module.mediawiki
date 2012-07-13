@@ -1,0 +1,32 @@
+Go to [[Oscar Software Framework Manual#Table of Contents|Table of Contents]].
+
+== JPEG Encoding Module (jpg) ==
+=== Description ===
+This module allows images to be compressed into a JPEG image. A raw image which is supplied to the module's encoding function as an <tt>OSC_PICTURE</tt> is compressed according to a quality factor and written into the supplied buffer. This data may then fe written directly into a file to form a valid JPEG image.
+
+=== Dependencies ===
+* [[Oscar Software Framework Manual/Logic Module|log]]: For logging.
+
+=== Usage ===
+ 
+ {
+     unsigned char *jpgPicEnd, jpgbuf[500000]; '''(1)'''
+     struct OSC_PICTURE pic;
+     
+     colpic.data = picture_data; '''(2)'''
+     colpic.type = OSC_PICTURE_BGR_24;
+     colpic.width = picture_width;
+     colpic.height = picture_height;
+     
+     jpgPicEnd = OscJpgEncode(&colpic, jpgbuf, 1024); '''(3)'''
+     
+     fp = fopen (filename, "wb"); '''(4)'''
+     fwrite (jpgbuf, 1, jpgPicEnd - jpgbuf, fp);
+     fclose(fp);
+ }
+
+# Allocate enough memory for the final image.
+# Contruct the <tt>OSC_PICTURE</tt> struct.
+# Encode the image.
+# Write the encoded image to a file.
+

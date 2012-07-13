@@ -1,0 +1,98 @@
+Go to [[Oscar Software Framework Manual#Table of Contents|Table of Contents]].
+
+== General Framework API Usage for Oscar  v2.0 and higher ==
+Following code segment demonstrates framework creation and its usage. For the sake of simplicity, error checking is neglected.
+
+ OscCreate(&OscModule_cam,  /* '''(1)''' */
+           &OscModule_bmp); 
+ 
+ OscSimInitialize(); /* '''(2)''' */
+ /************** Do stuff ********************/
+ while(1)
+ {
+     /* main loop */
+     Osc<Module1>Do(); /* '''(3)''' */
+     ...
+     Osc<Module2>Do();
+     ...
+     OscSimStep(); /* '''(4)''' */
+ }
+ /********************************************/
+ 
+ OscDestroy(); /* '''(5)''' */
+
+# Instantiate the framework with all the desired modules. In this example, the cam and bmp modules have been requested. This will automatically create and set up the framework and modules.
+# Initialize the Simulation cycle. This is optional and required only if a simulation is required on the host side. If no simulated modules are loaded, this is unnecessary. On the target, this is a void operation.
+# Enter the main loop of the application. Therein the actual application code resides, which makes use of the methods of loaded modules. 
+# Increment the simulation step. Again, this is optional and used only if a simulation on the host side is required.
+# Unload the framework and all the modules.
+
+== General Framework API Usage for Oscar  v1.3 and lower ==
+Following code segment demonstrates framework creation and its usage. For the sake of simplicity, error checking is neglected.
+
+Framework creation with automatic module instantiation:
+
+ void *hOsc; /* Handle to the framework. */
+ struct OSC_DEPENDENCY deps[] = {
+     { "''module-name-1''", ''OscModule-1Create'', ''OscModule-1Destroy'' },
+     { "''module-name-2''", ''OscModule-2Create'', ''OscModule-2Destroy'' },
+     { "''module-name-3''", ''OscModule-3Create'', ''OscModule-3Destroy'' },
+     { "''module-name-4''", ''OscModule-4Create'', ''OscModule-4Destroy'' },
+     { "''module-name-5''", ''OscModule-5Create'', ''OscModule-5Destroy'' },
+ };
+ 
+ OscCreate(&hOsc); /* '''(1)''' */
+ 
+ OscLoadDependencies(hOsc, deps, sizeof(deps)/sizeof(struct OSC_DEPENDENCY)); /* '''(2)''' */
+ 
+ OscSimInitialize(); /* '''(3)''' */
+ /************** Do stuff ********************/
+ while(1)
+ {
+     /* main loop */
+     Osc<Module1>Do(); /* '''(4)''' */
+     ...
+     Osc<Module2>Do();
+     ...
+     OscSimStep(); /* '''(5)''' */
+ }
+ /********************************************/
+ 
+ OscUnloadDependencies(hOsc, deps, sizeof(deps)/sizeof(struct OSC_DEPENDENCY)); /* '''(6)''' */
+ 
+ OscDestroy(hOsc); /* '''(7)''' */
+
+As an alternative, the following code segment does the same but with manual module initialization
+
+ void *hOsc; /* Handle to the Oscar framework part. */
+ 
+ OscCreate(&hOsc); /* '''(1)''' */
+ 
+ Osc<Module1>Create(hOsc); /* '''(2)''' */
+ Osc<Module2>Create(hOsc);
+ 
+ OscSimInitialize(); /* '''(3)''' */
+ /************** Do stuff ********************/
+ while(1)
+ {
+     /* main loop */
+     Osc<Module1>Do(); /* '''(4)''' */
+     ...
+     Osc<Module2>Do();
+     ...
+     OscSimStep(); /* '''(5)''' */
+ }
+ /********************************************/
+ Osc<Module2>Destroy(hOsc); /* '''(6)''' */
+ Osc<Module1>Destroy(hOsc);
+ 
+ OscDestroy(hOsc); /* '''(7)''' */ 
+
+# Instantiate the framework. This will return a '''void *''' as a handle to the framework to be used in subsequent calls to the framework.
+# Load the modules needed by that application. Every module features a <tt>Create()</tt> method which must be called prior to use and a <tt>Destroy()</tt> method which must be called prior to destroying the framework.
+# Initialize the Simulation cycle. This is optional and required only if a simulation is required on the host side. If no simulated modules are loaded, this is unnecessary. On the target, this is a void operation.
+# Enter the main loop of the application. Therein the actual application code resides, which makes use of the methods of loaded modules. 
+# Increment the simulation step. Again, this is optional and used only if a simulation on the host side is required.
+# Unload the modules prior to unloading the framework by calling their <tt>Destroy()</tt> method.
+# Unload the framework.
+
