@@ -1,0 +1,70 @@
+This page describes the hardware of the supported platforms.
+
+==leanXcam==
+A hardware description, schemas, layouts and a bill of materials may be downloaded at the [[Downloads|Download]] page. 
+
+=== License ===
+The leanXcam hardware is licensed under the [http://en.wikipedia.org/wiki/Creative_Commons_licenses cc-by-sa], which means that derivative works need to be made public under the same license conditions. Please contact leanXcam@scs.ch if you are interested in licensing the hardware for a closed-source project.
+
+=== Version History of produced leanXcam models===
+
+[[Image:scs-logo|center|400px]]
+<br />
+{| class="wikitable" border="1px solid darkgray" cellpadding="2" width=100%
+! leanXcam model
+! Description
+! U-Boot
+! uClinux
+|-
+| LX1A
+| BF537 Rev 0.2, MT9V032C12STC CMOS sensor(color)
+| v0.9
+| v0.9
+|-
+| LX1B
+| BF537 Rev 0.3, MT9V032C12STC CMOS sensor(color)
+| v1.0 and later
+| v1.0 and later
+|-
+| LX1C
+| BF537 Rev 0.3, MT9V032C12STM CMOS sensor(monochrome)
+| v1.0 and later
+| v1.0 and later
+|}
+
+This table contains references to the supported versions of the System [[Software]]. All patch releases (with -p#) will be compatible as long as the have the same major and minor version numbers.
+
+==indXcam==
+The indXcam is an industrial, customized verison of the leanXcam. It employs the same software framework and operating system as the leanXcam. References to the indXcam in documentation and software is not relevant for leanXcam users.
+
+
+==Optics, Lenses==
+
+=== Default optics ===
+By default, leanXcam is equipped with the following lens and lens holder:
+ [http://www.theimagingsource.com/de_DE/products/optics/lenses/ Mini Objektiv, f=3,6mm, Aperture F=2]
+ [http://www.bhphotovideo.com/c/product/274998-REG/Marshall_V_LH4_V_LH4_Miniature_Lensholder_for.html Marshall LH4 Miniature lens holder]
+
+=== Using different optics ===
+Different 12mm optics can be ordered at the following places:<br>
+ [http://www.theimagingsource.com The Imaging Source]
+ [http://www.vd-shop.de/ VD-Shop]
+ [http://www.lensation.de Lensation]
+ [http://www.edmundoptics.com Edmund Optics]
+You want to be looking for S-Mount (M12 x 0.5) lenses for a 1/3" (or bigger) sensor . Lenses with a "C" in their product name generally contain an Infrared-Cut filter.
+
+The exact dimensions of the imaging area of the MT9v032 sensor equipped on leanXcam are 4.51mm x 2.88mm. With this information and calculator such as [http://imaginatorium.org/stuff/angle.htm this] the angle of view can be calculated. [http://www.giangrandi.ch/optics/lenses/focalcalc.html This calculator] on the other hand allows you to calculate the required focal length if you know the object size and the distance.
+
+==== Using C-Mount objectives with leanXcam ====
+'''Caution! Unconfirmed information!'''
+
+[http://www.edmundoptics.com/onlinecatalog/displayproduct.cfm?productID=3178 Edmund Optics] features a Male S-Mount to female C-Mount adapter that could potentially be used with leanXcam. Because this adapter adds to the distance between sensor and length, the thread of the lens holder will probably have to shortened manually to be able to focus to distance.
+
+==== Infrared-Cut filter ====
+Older leanXcams models (1.1d or earlier) came without IR-Cut filter. This enables applications with infrared light. The disadvantage is, that colors might be wrong in sunlight or halogen light. If you want to see realistic colours, you might want to use a lensholder or lens with integrated IR-Cut filter. A lensholder which works fine is the following:
+ [http://www.bhphotovideo.com/c/product/274999-REG/Marshall_VLH4IR_V_LH4_IR_Miniature_Lensholder_w_FIRC_650.html IR Miniature Lensholder]
+
+If you order a leanXcam today, it will already be equipped with above lens holder with a 650 nm IR cut filter. If you would like to use the infrared spectrum, you can simply remove the contained filter sheet.
+<br />
+[[Image:scs-logo|center|400px]]
+
