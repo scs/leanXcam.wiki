@@ -25,7 +25,7 @@ Following code segment demonstrates the usage of the frd module. For the sake of
  void * hReader; /* The handle to our frd reader */
  char inFilename[256]; /* String storing the file name to open. */
  
- OscFrdCreateReader(hReader, "test.frdconfig"); /* '''(1)''' */
+ OscFrdCreateReader(hReader, "test.frdconfig"); /* (1) */
  
  OscSimInitialize();
  
@@ -34,7 +34,7 @@ Following code segment demonstrates the usage of the frd module. For the sake of
      /* main loop */
      ... doAlgorithm ...
  
-  OscFrdGetCurrentFileName(hReader, inFileName); /* '''(2)''' */
+  OscFrdGetCurrentFileName(hReader, inFileName); /* (2) */
  
   fopen(..., inFileName, ...);
   ...
