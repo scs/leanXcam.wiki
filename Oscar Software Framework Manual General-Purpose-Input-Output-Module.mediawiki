@@ -14,20 +14,20 @@ Uses the GPIO pins of the Blackfin DSP. On some hardware platforms also has the 
  void *hChain; /* Handle to the DMA chain. */
  bool in;
  
- OscGpioSetupPolarity(GPIO_IN1, FALSE); /* '''(1)''' */
+ OscGpioSetupPolarity(GPIO_IN1, FALSE); /* (1) */
  OscGpioSetupPolarity(GPIO_OUT1, TRUE);
  
- OscGpioWrite(GPIO_OUT1, TRUE); /* '''(2)''' */
+ OscGpioWrite(GPIO_OUT1, TRUE); /* (2) */
  OscGpioRead(GPIO_IN1, &in);
  
- OscGpioTriggerImage(); /* '''(3)''' */
+ OscGpioTriggerImage(); /* (3) */
  
- OscGpioToggleTestLed(); /* '''(4)''' */
+ OscGpioToggleTestLed(); /* (4) */
  
- OscGpioConfigSensorLedOut(TRUE); /* '''(5)''' */
+ OscGpioConfigSensorLedOut(TRUE); /* (5) */
  OscCamConfigSensorLedOut(TRUE, FALSE);
  
- OscGpioConfigImageTrigger(TRIGGER_EXTERNAL_IN2); /* '''(6)''' */
+ OscGpioConfigImageTrigger(TRIGGER_EXTERNAL_IN2); /* (6) */
 
 # Set the polarity of the input and output pins. Per default, all signals are high-active when they leave the board.
 # Set an output to high and read an input.
