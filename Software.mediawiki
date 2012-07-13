@@ -1,6 +1,6 @@
 This page provides all the software needed to use the [[Hardware#leanXcam|leanXcam]]. This page gives a summary of all packages to be used on the leanXcam or to develop software for it.
 
-The Oscar Software Framework, the example projects, µClinux/U-Boot binaries and sources may be downloaded at our project [[Downloads|Download]] page. Sources and binaries for the Blackfin toolchain are provided at the [http://blackfin.uclinux.org/gf/project/toolchain/frs Blackfin µClinux] project page.
+The Oscar Software Framework, the example projects, uClinux/U-Boot binaries and sources may be downloaded at our project [[Downloads|Download]] page. Sources and binaries for the Blackfin toolchain are provided at the [http://blackfin.uclinux.org/gf/project/toolchain/frs Blackfin uClinux] project page.
 
 See [[Versioning Schemes]] for dependency software versions between packages.
 
@@ -40,12 +40,12 @@ The [[OSC-CC|Oscar Code Collection]] is of a set of small independent libraries 
 == OpenCV ==
 The famous Open Source Computer Vision library [[OpenCV|OpenCV]], cross-compiled from the PC implementation from [http://opencv.willowgarage.com/wiki/ WillowGarage], allows access to all the computer vision functions of the most complete Computer Vision library on the leanXcam.
 
-== µClinux und U-Boot binaries ==
-[[Users Guide/Using uClinux|µClinux]] is the Linux distribution used as system software on the leanXcam. It contains several software packages like an HTTP and SSH server.
+== uClinux und U-Boot binaries ==
+[[Users Guide/Using uClinux|uClinux]] is the Linux distribution used as system software on the leanXcam. It contains several software packages like an HTTP and SSH server.
 
 U-Boot is the bootloader which initializes the hardware and loads and boots the Linux kernel.
 
-Because of their tight entanglement, the an update of the µClinux distribution also requires an update of the cross-compiler [[Users Guide/Development#Toolchain|Toolchain]]. Consult the [[Downloads|Download]] page for compatibility information.
+Because of their tight entanglement, the an update of the ï¿½Clinux distribution also requires an update of the cross-compiler [[Users Guide/Development#Toolchain|Toolchain]]. Consult the [[Downloads|Download]] page for compatibility information.
 
 == leanXcam Software Development Kit ==
 The leanXcam SDK is an installation of a complete development setup for the leanXcam in a [http://en.wikipedia.org/wiki/Virtual_machine Virtual Machine]. It comes on a DVD with your leanXcam. This allows you to start developing without first having to manually install the tools. The SDK consists of an Ubuntu Linux installation with all important software packages already laid out for you. The freely available tool VirtualBox, needed to run the SDK, can be used on Windows, Mac and Linux.
