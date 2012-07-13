@@ -2,8 +2,8 @@ Go to [[Oscar Software Framework Manual#Table of Contents|Table of Contents]].
 
 == Vision Module (vis) ==
 === Description ===
-
-[[Image:Oscar Software Framework Manual/Vision Module/ColorSpaceConversions|frame|Color Space Conversions: Available functions]]
+==== Color Space Conversions: Available functions ====
+[[/images/doc_oscar_vis_color_conversions.png]]
 
 The module contains a number of functions for image processing. Currently these are mainly functions for color space conversions and debayering.
 Furthermore, there exist a number of functions for image filtering and binary mathematical morphology, including connected component labeling.
@@ -17,24 +17,24 @@ None.
 === Usage ===
 Following code segment demonstrates the usage of the vis module in case for an object detection. For the sake of simplicity, error checking is neglected.
 
- OscVisFastDebayerBGR(&picRaw, &picBGR); /* '''(1)''' */
+ OscVisFastDebayerBGR(&picRaw, &picBGR); /* (1) */
  
- OscVisBGR2Grey(&picBGR, &picGrey); /* '''(2)''' */
+ OscVisBGR2Grey(&picBGR, &picGrey); /* (2) */
  
- OscVisFilter2D(&picGrey, &picGrey, pTempBufferHalf, &GAUSS3X3); /* '''(3)''' */
+ OscVisFilter2D(&picGrey, &picGrey, pTempBufferHalf, &GAUSS3X3); /* (3) */
  
  u8BrightnessThresholdValue = 128;
  bDetectDarkObjects = true;
- OscVisGrey2BW(&picGrey, &picBW, u8BrightnessThresholdValue, bDetectDarkObjects); /* '''(4)''' */
+ OscVisGrey2BW(&picGrey, &picBW, u8BrightnessThresholdValue, bDetectDarkObjects); /* (4) */
  	
- OscVisErode(&picBW, &picBW, pTempBufferHalf, &DISK8, 1); /* '''(5)''' */
- OscVisDilate(&picBW, &picBW, pTempBufferHalf, &DISK2, 1); /* '''(6)''' */
+ OscVisErode(&picBW, &picBW, pTempBufferHalf, &DISK8, 1); /* (5) */
+ OscVisDilate(&picBW, &picBW, pTempBufferHalf, &DISK2, 1); /* (6) */
  	
- OscVisLabelBinary(&picBW, &regions); /* '''(7)''' */
- OscVisGetRegionProperties(&regions); /* '''(8)''' */
+ OscVisLabelBinary(&picBW, &regions); /* (7) */
+ OscVisGetRegionProperties(&regions); /* (8) */
  
- OscVisDrawCentroidMarkers(&picBGR, &regions); /* '''(9)''' */
- OscVisDrawBoundingBox(&picBGR, &regions); /* '''(10)''' */
+ OscVisDrawCentroidMarkers(&picBGR, &regions); /* (9) */
+ OscVisDrawBoundingBox(&picBGR, &regions); /* (10) */
 
 # Convert the raw data to a BGR color image. (Note that all the <tt>OscVisFastDebayer...</tt> functions require a <tt>OSC_PICTURE</tt> struct as parameter, in which meta-data like width, height and image type are stored along with the actual image data. In this example, it is assumed that a <tt>OSC_PICTURE</tt> struct named <tt>picRaw</tt> exists. All the intermediate images in the upcoming functions are also <tt>OSC_PICTURE</tt> structs. They all are assumed to be initialized.)
 # Convert the BGR color image to a greyscale image.
