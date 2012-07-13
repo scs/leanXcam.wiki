@@ -29,33 +29,33 @@ Following code segment demonstrates the usage of the cam module. It is a simple 
  uint8 doubleBufferIDs[2]; /* The frame buffer IDs of the frame
   * buffers creating a double buffer. */
  
- OscCamPresetRegs(); /* '''(1)''' */
+ OscCamPresetRegs(); /* (1) */
  
- OscCamGetShutterWidth(&shutterWidth); /* '''(2)''' */
+ OscCamGetShutterWidth(&shutterWidth); /* (2) */
  
  shutterWidth++;
- OscCamSetShutterWidth(shutterWidth); /* '''(3)''' */
+ OscCamSetShutterWidth(shutterWidth); /* (3) */
  
- OscCamSetAreaOfInterest(0, 0, 128, 128); /* '''(4)''' */
+ OscCamSetAreaOfInterest(0, 0, 128, 128); /* (4) */
  
- OscCamSetFrameBuffer(0, 128*128, frameBuffer1, TRUE); /* '''(5)''' */
+ OscCamSetFrameBuffer(0, 128*128, frameBuffer1, TRUE); /* (5) */
  OscCamSetFrameBuffer(1, 128*128, frameBuffer2, TRUE);
  
  doubleBufferIDs[0] = 0;
  doubleBufferIDs[1] = 1;
- OscCamCreateMultiBuffer(2, doubleBufferIDs); /* '''(6)''' */
+ OscCamCreateMultiBuffer(2, doubleBufferIDs); /* (6) */
  
  
- OscCamSetupCapture(OSC_CAM_MULTI_BUFFER); /* '''(7)''' */
+ OscCamSetupCapture(OSC_CAM_MULTI_BUFFER); /* (7) */
  OscGpioTriggerImage();
  
- OscCamReadPicture(OSC_CAM_MULTI_BUFFER, &pPic, 0, 0); /* '''(8)''' */
+ OscCamReadPicture(OSC_CAM_MULTI_BUFFER, &pPic, 0, 0); /* (8) */
  
  /************** Use image in pPic ********************/
  ...
  /*****************************************************/
  
- OscCamReadLatestPicture(&pPic); /* '''(9)''' */
+ OscCamReadLatestPicture(&pPic); /* (9) */
 
 # Set the camera registers to the default configuration. This step is recommended but optional. If left out, the state of the camera can be preserved between instantiations of the camera module (useful e.g. for CGI programs)
 # Read the shutter width register containing the exposure time from the camera sensor.
