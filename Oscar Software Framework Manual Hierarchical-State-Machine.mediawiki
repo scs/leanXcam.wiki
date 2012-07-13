@@ -13,7 +13,7 @@ A stop watch example code is provided as shown is the diagram below. See watch.h
 None.
 
 === Usage ===
- typedef struct StateMachine {	        /* '''(1)''' */
+ typedef struct StateMachine {	        /* (1) */
  	Hsm super;
  	/* Declare all states that are going to be used. */
  	State state1, state2;		
@@ -21,7 +21,7 @@ None.
  	State state2_1, state2_2;	
  } StateMachine;
  
- enum StateMachineEvents {		/* '''(2)''' */
+ enum StateMachineEvents {		/* (2) */
  	EVENT1,   
  	EVENT2,
  	EVENT3
@@ -41,11 +41,11 @@ None.
  /* Main state machine handle */
  StateMachine SM;			
  
- HsmCtor((Hsm *)&SM,             /* '''(1)''' */
+ HsmCtor((Hsm *)&SM,             /* (1) */
          "StateMachine", 
         (EvtHndlr)StateMachine_top);
  
- StateCtor(&SM.state1,		 /* '''(2)''' */
+ StateCtor(&SM.state1,		 /* (2) */
            "State 1",
            &((Hsm *)&SM)->top, 
            (EvtHndlr)StateMachine_State1);
@@ -55,7 +55,7 @@ None.
            &((Hsm *)&SM)->top, 
            (EvtHndlr)StateMachine_State2);
  
- StateCtor(&SM.state2_1,	/* '''(3)''' */
+ StateCtor(&SM.state2_1,	/* (3) */
            "State 2, Substate 1", 
            &(&SM)->state2, 
            (EvtHndlr)StateMachine_State2_1);
@@ -65,9 +65,9 @@ None.
            &(&SM)->state2, 
            (EvtHndlr)StateMachine_State2_2);
  
- HsmOnStart((Hsm *)&SM);       /* '''(4)''' */
+ HsmOnStart((Hsm *)&SM);       /* (4) */
   
- while(1)	 	       /* '''(5)''' */
+ while(1)	 	       /* (5) */
  {
  	if(<TRIGGER CONDITION FOR EVENT1>)
  		HsmOnEvent(&SM, &stateMachineMsg[EVENT1]);
@@ -93,7 +93,7 @@ None.
  	switch (msg->evt)
  	{
  	case START_EVT:
- 		STATE_START(me, &me->state1);	       /* '''(1)''' */
+ 		STATE_START(me, &me->state1);	       /* (1) */
  		return 0;
  	case EVENT1:
  		....
@@ -114,7 +114,7 @@ None.
  	{
  	case EVENT1:
  		....
- 		STATE_TRAN(me, &me->state2_1);		/* '''(2)''' */
+ 		STATE_TRAN(me, &me->state2_1);		/* (2) */
  		return 0;
  	case EVENT3:
  		....
@@ -139,7 +139,7 @@ None.
  
  Msg const *StateMachine_state2_1(StateMachine *me, Msg *msg)
  {
- 	switch (msg->evt)			       /* '''(3)''' */
+ 	switch (msg->evt)			       /* (3) */
  	{
  	case EVENT1:
  		....
