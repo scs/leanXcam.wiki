@@ -16,9 +16,9 @@ Uses the onboard DMA controller of the Blackfin DSP. Specifically, it reserves t
 === Usage ===
  void *hChain; /* Handle to the DMA chain. */
  
- OscDmaAllocChain(&hChain); (1)
+ OscDmaAllocChain(&hChain); /* (1) */
  
- OscDmaAdd1DMove(hChain, (2)
+ OscDmaAdd1DMove(hChain, /* (2) */
      pDest, /* Destination pointer. */
      DMA_WDSIZE_16, /* Destination word size. */
      LENGTH, sizeof(uint32), /* Dest count and modify. */
@@ -26,7 +26,7 @@ Uses the onboard DMA controller of the Blackfin DSP. Specifically, it reserves t
      DMA_WDSIZE_16, /* Source word size. */
      LENGTH, sizeof(uint32)); /* Source count and modify. */
  
- OscDmaAdd2dMove(hChain, (3)
+ OscDmaAdd2dMove(hChain, /* (3) */
      pDest2D, /* Destination pointer. */
      DMA_WDSIZE_32, /* Destination word size. */
      WIDTH, sizeof(uint32), /* Dest Xcount and Xmodify. */
@@ -36,15 +36,15 @@ Uses the onboard DMA controller of the Blackfin DSP. Specifically, it reserves t
      WIDTH, sizeof(uint32), /* Source Xcount and Xmodify. */
      HEIGHT, OFFSET); /* Source Ycount and Ymodify. */
  
- OscDmaAddSyncPoint(hChain); (4)
- OscDmaStart(hChain); (5)
+ OscDmaAddSyncPoint(hChain); /* (4) */
+ OscDmaStart(hChain); /* (5) */
  
  /* Calculations. */
  
- OscDmaSync(hChain); (6)
+ OscDmaSync(hChain); /* (6) */
  
  
- OscDmaMemCpySync(hChain, pDest, pSrc, LENGTH); (7)
+ OscDmaMemCpySync(hChain, pDest, pSrc, LENGTH); /* (7) */
  
 # Allocate a DMA chain to write moves to.
 # Add a 1-dimensional memory move of from pSrc to pDst with length <tt>LENGTH</tt>. In this case, only the lower 16 bits of each 32 bit number will be transferred (word size 16 but modify 4 bytes).
