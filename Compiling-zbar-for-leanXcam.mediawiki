@@ -58,13 +58,12 @@ ln -s /home/oscar/libiconv-1.14/build-leanxcam/lib iconv
 ln -s /home/oscar/zbar-0.10/build-leanxcam zbar
 </pre>
 * include <zbar.h> (or zbar/include/zbar.h) in image_processing.cpp. Don't forget do add
-<pre>using namespace zbar;</pre>
+ using namespace zbar;
 * configure with your preferred options (see http://leanxcam.origo.ethz.ch/wiki/web_view_cpp)
 <pre>./configure</pre>
 * hack Makefile to add libzbar and libiconv:
-** add zbar include path ( i used CFLAGS var): <pre>CFLAGS := -c -Wall -Ioscar/include -Izbar/include</pre>
-** add zbar and iconv libs anywhere you can ( i used LINK target )
-<pre>$(LD_target) -o $$@ $$^ $(OSC_CC_LIBS_INC) -lm -lbfdsp $(OSC_CC_LIBS_target) $(OPENCV_LIBS_target) -Lzbar/lib -lzbar -Liconv/lib -liconv</pre>
+** add zbar include path ( i used CFLAGS var): ''CFLAGS := -c -Wall -Ioscar/include -Izbar/include''
+** add zbar and iconv libs anywhere you can ( i used LINK target ): ''$(LD_target) -o $$@ $$^ $(OSC_CC_LIBS_INC) -lm -lbfdsp $(OSC_CC_LIBS_target) $(OPENCV_LIBS_target) -Lzbar/lib -lzbar -Liconv/lib -liconv''
 * make target. As we only modified the target build, you will have errors by just typing "make". If you want also zbar support for the host build, do the same Makefile adjustments for the host target, but linking with the i386 versions of the iconv and zbar libs (not described here)
 <pre>make target</pre>
 * here's finally your zbar enabled leanxcam app: app_target. Deploy it and test! You might need to clean up /mnt/app on the cam if your executable is big. Mine is 3.5 Mb and just fits on flash.
