@@ -8,62 +8,64 @@
 !  Dependencies
 !  Release date
 |-
-| rowspan=1 |
-web-view-cpp
-| rowspan=1 |
-Viewer for the browser. Serves as a demonstration and template application for the leanXcam written in C++ with OpenCV support.<br>[[Web-View-Cpp|Documentation]]
+|  web-view-cpp
+|  Viewer for the browser. Serves as a demonstration and template application for the leanXcam written in C++ with OpenCV support.<br>[[Web-View-Cpp|Documentation]]
 |  v1.0-p1
 |  [http://github.com/scs/web-view-cpp/tarball/v1.0 Download]
 |  uClinux v2.0-p1 or higher,<br>Oscar v2.0-p1 or higher,<br>Osc-CC module LeanCV
 |  27.10.2010
 |-
-| rowspan=3 |
-web-view
-| rowspan=3 |
-Similar to web-view-cpp but written in C and without OpenCV support.
+|  web-view
+|  Similar to web-view-cpp but written in C and without OpenCV support.
 |  v2.1
 |  [http://github.com/scs/web-view/tarball/v2.1 Download]
 |  Oscar v2.0
 |  21.05.2010
 |-
+|  
+|  
 |  v2.0-p3 
 |  [http://github.com/scs/web-view/tarball/v2.0 Download]
 |  Oscar v2.0
 |  06.03.2010
 |-
+|  
+|  
 |  v1.1 
 |  [http://github.com/scs/web-view/tarball/v1.1 Download]
 |  Oscar v1.3
 |  03.12.2008
 |-
-| rowspan=2 |
-basic-template
-| rowspan=2 |
-Simplest template application for new projects with the Oscar framework. No web interface.
+|  basic-template
+|  Simplest template application for new projects with the Oscar framework. No web interface.
 |  v1.2-p1 
 |  [http://github.com/scs/basic-template/tarball/v1.2 Download]
 |  Oscar v2.0
 |  30.11.2009
 |-
+|  
+|  
 |  v1.1 
 |  [http://github.com/scs/basic-template/tarball/v1.1 Download]
 |  Oscar v1.3
 |  03.12.2008
 |-
-| rowspan=3 |
-app-template
-| rowspan=3 |
-Template application with the Oscar framework. Should not be used for new projects anymore.
+|  app-template
+|  Template application with the Oscar framework. Should not be used for new projects anymore.
 |  v1.3
 |  [http://github.com/scs/app-template/tarball/v1.3 Download]
 |  Oscar v2.0
 |  21.05.2010
 |-
+|  
+|  
 |  v1.2-p2 
 |  [http://github.com/scs/app-template/tarball/v1.2 Download]
 |  Oscar v2.0
 |  30.11.2009
 |-
+|  
+|  
 |  v1.1 
 |  [http://github.com/scs/app-template/tarball/v1.1 Download]
 |  Oscar v1.3
@@ -81,38 +83,36 @@ Template application with the Oscar framework. Should not be used for new projec
 !  Dependencies
 !  Release date
 |-
-| rowspan=3 |
-Oscar
-| rowspan=3 |
-The Oscar framework library abstracting the hardware and facilitating development on the leanXcam.
+|  Oscar
+|  The Oscar framework library abstracting the hardware and facilitating development on the leanXcam.
 |  v2.1-p2
 |  [http://github.com/scs/oscar/tarball/v2.1 Download]
 |  -
 |  25.10.2010
 |-
+|  
+|  
 |  v2.0-p1
 |  [http://github.com/scs/oscar/tarball/v2.0 Download]
 |  -
 |  23.12.2009
 |-
+|  
+|  
 |  v1.3-p2
 |  [http://github.com/scs/oscar/tarball/v1.3 Download]
 |  -
 |  25.05.2009
 |-
-| rowspan=1 |
-OSC-CC
-| rowspan=1 |
-The Oscar Code Collection contains different useful modules for development on the leanXcam. See the [[OSC-CC|Documentation]] for detailed information about the modules.
+|  OSC-CC
+|  The Oscar Code Collection contains different useful modules for development on the leanXcam. See the [[OSC-CC|Documentation]] for detailed information about the modules.
 |  v1.0-p1
 |  [http://github.com/scs/osc-cc/tarball/v1.0 Download]
 |  Oscar v2.1
 |  27.09.2010
 |-
-| rowspan=1 |
-OpenCV
-| rowspan=1 |
-The official OpenCV library adapted to run on the leanXcam.<br>[[OpenCV|Documentation]]
+|  OpenCV
+|  The official OpenCV library adapted to run on the leanXcam.<br>[[OpenCV|Documentation]]
 |  2.0.0
 |  [http://leanxcam.origo.ethz.ch/download/1892 Download]
 |  -
@@ -167,7 +167,7 @@ The official OpenCV library adapted to run on the leanXcam.<br>[[OpenCV|Document
 |  CE Declaration of Conformity (DoC)
 |  Declares that leanXcam passed the CE label conformity test
 |  LX1B/C
-|  [http://download.origo.ethz.ch/leanxcam/1437/CE-Konformit‰tserkl‰rung.pdf Download]
+|  [http://download.origo.ethz.ch/leanxcam/1437/CE-Konformit√§tserkl√§rung.pdf Download]
 |  01.10.2009
 |}
 
@@ -182,50 +182,50 @@ The official OpenCV library adapted to run on the leanXcam.<br>[[OpenCV|Document
 !  Matching toolchain
 !  Release date
 |-
-| rowspan=7 | uClinux operating system
-| rowspan=7 | The operating system of the camera
-| rowspan=2 | v2.1
-| [http://download.origo.ethz.ch/leanxcam/2107/uClinux_leanXcam_v2.1.tar Download] 
-| rowspan=4 | [http://download.origo.ethz.ch/leanxcam/1871/toolchain-bin_v1.1.tar.gz Download v1.1]
+| uClinux operating system
+| The operating system of the camera
+| v2.1
+| [http://download.origo.ethz.ch/leanxcam/2107/uClinux_leanXcam_v2.1.tar Download] <br> [http://download.origo.ethz.ch/leanxcam/2108/uClinux_v2.1.tar.gz Source]
+| [http://download.origo.ethz.ch/leanxcam/1871/toolchain-bin_v1.1.tar.gz Download v1.1]
 | 30.9.2010
 |-
-| [http://download.origo.ethz.ch/leanxcam/2108/uClinux_v2.1.tar.gz Download (Source)]
-| 30.9.2010
-|-
-| rowspan=2 | v2.0-p4
-| [http://download.origo.ethz.ch/leanxcam/2038/uCLinux_leanXcam_v2.0-p4.tar Download]
+| 
+| 
+| v2.0-p4
+| [http://download.origo.ethz.ch/leanxcam/2038/uCLinux_leanXcam_v2.0-p4.tar Download] <br>
+[http://download.origo.ethz.ch/leanxcam/2039/uCLinux_v2.0-p4.tar.gz Source]
+| 
 | 5.8.2010
 |-
-| [http://download.origo.ethz.ch/leanxcam/2039/uCLinux_v2.0-p4.tar.gz Download (Source)]
-| 5.8.2010
-|-
-| rowspan=2 | v1.2-p2
-| [http://download.origo.ethz.ch/leanxcam/1469/uClinux_leanXcam_v1.2-p2.tar Download]
-| rowspan=3 | [http://download.origo.ethz.ch/leanxcam/1872/toolchain-bin_v0.8.tar.gz Download v0.8] 
+| 
+| 
+| v1.2-p2
+| [http://download.origo.ethz.ch/leanxcam/1469/uClinux_leanXcam_v1.2-p2.tar Download] <br>
+[http://download.origo.ethz.ch/leanxcam/1471/uClinux_leanXcam_v1.2-p2.tar.gz Source]
+| [http://download.origo.ethz.ch/leanxcam/1872/toolchain-bin_v0.8.tar.gz Download v0.8] 
 | 16.10.2009
 |-
-| [http://download.origo.ethz.ch/leanxcam/1471/uClinux_leanXcam_v1.2-p2.tar.gz Download (Source)]
-| 16.10.2009 
-|-
+| 
+| 
 | v1.2-p1
 | [http://download.origo.ethz.ch/leanxcam/1230/uClinux_leanXcam_v1.2-p1.tar Download]
+| 
 | 16.06.2009
 |-
-| rowspan=4 | U-Boot
-| rowspan=4 | The boot loader of the camera
-| rowspan=2 | v1.0-p1
-| [http://download.origo.ethz.ch/leanxcam/946/U-Boot_leanXcam_v1.0-p1.tar Download]
-| rowspan=4 | -
+| U-Boot
+| The boot loader of the camera
+| v1.0-p1
+| [http://download.origo.ethz.ch/leanxcam/946/U-Boot_leanXcam_v1.0-p1.tar Download] <br>
+[http://download.origo.ethz.ch/leanxcam/946/U-Boot_v1.0-p1.tar.gz Source]
+| -
 | 12.12.2008
 |-
-| [http://download.origo.ethz.ch/leanxcam/946/U-Boot_v1.0-p1.tar.gz Download (Source)]
-| 12.12.2008
-|-
-| rowspan=2 | v1.0
-| [http://download.origo.ethz.ch/leanxcam/880/U-Boot_leanXcam_v1.0.tar.gz Download]
-| 14.11.2008
-|-
-| [http://download.origo.ethz.ch/leanxcam/880/U-Boot_v1.0.tar.gz Download (Source)]
+| 
+| 
+| v1.0
+| [http://download.origo.ethz.ch/leanxcam/880/U-Boot_leanXcam_v1.0.tar.gz Download] <br>
+[http://download.origo.ethz.ch/leanxcam/880/U-Boot_v1.0.tar.gz Source]
+| -
 | 14.11.2008
 |}
 
