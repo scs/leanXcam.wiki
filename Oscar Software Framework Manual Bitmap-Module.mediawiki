@@ -14,16 +14,16 @@ Following code segment demonstrates the usage of the bmp module. For the sake of
  struct OSC_PICTURE pic;
  
  memset(&pic, 0, sizeof(struct OSC_PICTURE);
- OscBmpRead(&pic, "example.bmp"); /* '''(1)''' */
+ OscBmpRead(&pic, "example.bmp"); /* (1) */
  
  /************** Modify image ********************/
- DoFFT(pic.data, pic.width, pic.height); /* '''(2)''' */
+ DoFFT(pic.data, pic.width, pic.height); /* (2) */
  /************************************************/
  
  pic.width = 752;
  pic.height = 480;
  pic.type = OSC_PICTURE_GREYSCALE;
- OscBmpWrite(&pic, "example_modified.bmp"); /* '''(3)''' */
+ OscBmpWrite(&pic, "example_modified.bmp"); /* (3) */
 
 # Read in an image from a bitmap file. If the '''OSC_PICTURE''' structure is empty, the members will be filled and memory for the image will be allocated automatically. Otherwise, checks will be made if the image with the given file name matches the expected size and type.
 # Modify and use the image data.
