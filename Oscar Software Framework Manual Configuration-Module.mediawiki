@@ -23,24 +23,24 @@ Following code segment demonstrates the usage of the cam module. It is a simple 
  uint32 exposureTime;
  char strPassword = "TopSecret";
  
- OscCfgRegisterFile(&hCfgFile, "/mnt/app/config", 1024);        /* '''(1)''' */
+ OscCfgRegisterFile(&hCfgFile, "/mnt/app/config", 1024);        /* (1) */
  
- configKey.strSection = NULL;                                   /* '''(2)''' */
+ configKey.strSection = NULL;                                   /* (2) */
  configKey.strTag = "EXPOSURE";
- OscCfgGetUInt32Range( hCfgFile,                                /* '''(3)''' */
+ OscCfgGetUInt32Range( hCfgFile,                                /* (3) */
                        &configKey,     
                        &exposureTime,  /* Variable to store result in */
                        1,              /* Min value */
                        100000,         /* Max value */
                        10000);         /* Default value. */
  
- configKey.strSection = NULL;                                   /* '''(4)''' */
+ configKey.strSection = NULL;                                   /* (4) */
  configKey.strTag = "PASSWORD"
- OscCfgSetStr(hCfgFile,                                         /* '''(5)''' */
+ OscCfgSetStr(hCfgFile,                                         /* (5) */
               &configKey,
               strPassword);
  
- OscCfgFlushContentAll(hCfgFile);                               /* '''(6)''' */
+ OscCfgFlushContentAll(hCfgFile);                               /* (6) */
 
 # Create a handle to a config file for subsequent use by specifying the file name and its maximum size.
 # Initializes a config key entry with the tag "EXPOSURE" in the config file. The corresponding entry could look like this: ''ExposureTime: 15000''
