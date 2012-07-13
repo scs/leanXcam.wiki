@@ -1,0 +1,74 @@
+===== Introduction =====
+[http://zbar.sourceforge.net zbar] is an open-source bar code reader implementation supporting a wide range of bar code types. It exists as a library, which can be linked to your application.
+
+===== Used versions =====
+* leanxcam BusyBox 1.13.4 
+* oscar scs-oscar-212a7a1
+* osc-cc scs-osc-cc-56b3154
+* libiconv 1.14
+* libzbar 0.10
+* web-view-cpp example code from http://leanxcam.origo.ethz.ch/wiki/web_view_cpp
+
+===== Compilation steps =====
+1) Build libiconv. Zbar uses libiconv for Qr code decoding. If you don't use QR, you might want to skip this step.
+* download libiconv source from http://www.gnu.org/s/libiconv/ and decompress in oscar home
+* set cross-compile vars (as explained in http://docs.blackfin.uclinux.org/doku.php?id=cross_compiling):
+<pre>
+CROSS_COMPILE=bfin-uclinux-
+CC=bfin-uclinux-gcc
+export CROSS_COMPILE CC
+</pre>
+* create build-leanxcam dir in your new libiconv dir
+* build for blackfin target using:
+<pre>
+./configure --prefix=/home/oscar/libiconv-1.14/build-leanxcam --target bfin-uclinux --host bfin-uclinux
+make
+make install
+</pre>
+* now your leanxcam-ready libiconv resides in build-leanxcam
+
+2) Build zbar with minimal config, no jpeg, no video, no x, nothing except decoders.
+* download zbar source from http://zbar.sourceforge.net/ and decompress in oscar home
+* if you use a different terminal as for libiconv, set cross-compile vars
+<pre>
+CROSS_COMPILE=bfin-uclinux-
+CC=bfin-uclinux-gcc
+export CROSS_COMPILE CC
+</pre>
+* create build-leanxcam dir in your new zbar dir
+* configure for blackfin target with all options disabled (you can disable even more if you do not use all decoders):
+<pre>
+./configure --prefix=/home/oscar/zbar-0.10/build-leanxcam --without-imagemagick --without-qt --without-gtk --without-python --enable-video=no --without-x --without-jpeg --enable-pthread=no --enable-shared=no --target bfin-pc-uclinux --host bfin-pc-uclinux
+</pre>
+* hack Makefile to add libiconv to the linker library options. Here's how I did it:
+** look for var LTLIBICONV and set to: <pre>LTLIBICONV = -L/home/oscar/libiconv-1.14/build-leanxcam/lib -liconv</pre>
+** add libiconv include path to existing DEFAULT_INCLUDES var
+<pre>DEFAULT_INCLUDES = -I. -I$(top_builddir)/include -I/home/oscar/libiconv-1.14/build-leanxcam/include</pre>
+* build:
+<pre>
+make
+make install
+</pre>
+* now your leanxcam-ready libzbar resides in build-leanxcam
+
+3) Build your app with zbar and iconv libs. I used web-view-cpp with a customized image_processing.cpp. The steps required for your application may differ. The important parts are to include the zbar.h file and linking to iconv and zbar libraries.
+* in your web-view-cpp dir, create links to the build directories in zbar and iconv
+<pre>
+ln -s /home/oscar/libiconv-1.14/build-leanxcam/lib iconv
+ln -s /home/oscar/zbar-0.10/build-leanxcam zbar
+</pre>
+* include <zbar.h> (or zbar/include/zbar.h) in image_processing.cpp. Don't forget do add
+<pre>using namespace zbar;</pre>
+* configure with your preferred options (see http://leanxcam.origo.ethz.ch/wiki/web_view_cpp)
+<pre>./configure</pre>
+* hack Makefile to add libzbar and libiconv:
+** add zbar include path ( i used CFLAGS var): <pre>CFLAGS := -c -Wall -Ioscar/include -Izbar/include</pre>
+** add zbar and iconv libs anywhere you can ( i used LINK target )
+<pre>$(LD_target) -o $$@ $$^ $(OSC_CC_LIBS_INC) -lm -lbfdsp $(OSC_CC_LIBS_target) $(OPENCV_LIBS_target) -Lzbar/lib -lzbar -Liconv/lib -liconv</pre>
+* make target. As we only modified the target build, you will have errors by just typing "make". If you want also zbar support for the host build, do the same Makefile adjustments for the host target, but linking with the i386 versions of the iconv and zbar libs (not described here)
+<pre>make target</pre>
+* here's finally your zbar enabled leanxcam app: app_target. Deploy it and test! You might need to clean up /mnt/app on the cam if your executable is big. Mine is 3.5 Mb and just fits on flash.
+
+===== Credits =====
+These instructions have been contributed by Axel von Arnim. Thanks a lot!
+
