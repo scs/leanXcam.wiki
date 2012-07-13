@@ -7,7 +7,7 @@ Go to [[Oscar Software Framework Manual#Table of Contents|Table of Contents]].
 
 Source code for software development based on the Oscar framework is divided into the following parts: application (''App''), oscar framework (''Oscar'') and an optional firmware application interface (''Firmware''). These three elements are usually maintained  by an individual revision control repository.
 
-The Oscar library is compiled for a specific board type ([[Hardware leanXcam]], [[Hardware indXcam]]). In case of the indXcam, a dedicated [[Oscar Software Framework Manual Logic Module|Lgx]] module is required which defines the API for functionality provided by the on board CPLD.
+The Oscar library is compiled for a specific board type ([[Hardware#wiki-leanXcam|leanXcam]], [[Hardware#wiki-indXcam|indXcam]]). In case of the indXcam, a dedicated [[Oscar Software Framework Manual Logic Module|Lgx]] module is required which defines the API for functionality provided by the on board CPLD.
 
 The compilation order should be used as indicated above. The two resulting libraries are used for the application development.
 
