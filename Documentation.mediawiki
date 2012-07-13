@@ -1,0 +1,26 @@
+Looking for something in particular? '''[http://leanxcam.origo.ethz.ch/search/node/ Search the wiki and forum]''' for keywords.
+
+This is a list of available documentation topics:
+
+== First Steps ==
+[[Getting started]] with your new leanXcam. Reach the camera with telnet and use the pre-built application. Install the leanXcam SDK in a VirtualBox. [http://download.origo.ethz.ch/leanxcam/1358/First%20Steps%20with%20your%20leanXcam.pdf Guide as PDF].
+
+== Software ==
+* [[Users Guide]] to get started with the leanXcam SDK.
+* [[Oscar Software Framework Manual]] to get a thorough description of the functionality provided by the Oscar software framework.
+* [[Tutorial]] to get a smooth start with leanXcam application development. (No longer maintained.)
+* [[Documentation/SSH introduction|SSH introduction]] for a gentle introduction on how to use SSH effectively
+* [[Release Management]] for guidelines on how to develop and make releases on Oscar
+
+== Hardware ==
+* [[Hardware]]: Hardware wiki
+* [[Downloads|Hardware documentation]] is provided as package in the download area. This includes a manual, schematics, partlist and layout.
+* [[Sensor Registers]]: Most important registers and how they can be changed "on the fly".
+
+== Editing the Wiki == 
+* If you want to edit the Wiki, apply [mailto:leanxcam@scs.ch here].
+
+* [[Formatting Style]] documentation to get helpful tips on how to create your own Wiki pages and edit existing ones.
+
+[[Image:scs-logo|center|400px]]
+
