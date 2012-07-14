@@ -2,7 +2,7 @@
 Overlay text and simple geometric primitives over existing color images in BGR format. To be able to render text, leanXoverlay loads in a bitmap (.bmp) image with all available characters printed out (''Font_System.bmp''). This file has to be copied to the execution location for the code to work. Always call Occ_ov_init before using any other function from this collection.
 
 == Credits ==
-Contributed by Reto Bättig
+Contributed by Reto BÃ¤ttig
 
 == Dependencies ==
 * Oscar v1.3 or greater
