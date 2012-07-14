@@ -1,0 +1,10 @@
+== Apply for sponsoring ==
+[www.scs-vision.ch Supercomputing Systems AG], the creator of leanXcam, is proudly sponsoring cameras for exceptional, non-commercial projects. Our main focus lies on local educational programs and competitions.
+Contact us at info@leanXcam.org if you have an interesting project and would like to deposit a sponsoring request. Please understand that we can only sponsor a limited number of projects at a time, so your application will have to be carefully reviewed before a decision is made.
+
+== Sponsored parties ==
+=== Team Kiwijoghurt ===
+[[Image:RoboCup|link=|500px|right|Example test parcours for RoboCup competitions]]
+[http://www.kiwijoghurt.org/ KiwiJoghurt] is the name of a german team participating in [http://www.robocup.org/ RoboCup] competitions. They specialize in the category 'Rescue', which aims to simulate navigation and localization of injured people in disaster scenarios, e.g. a collapsed building after an earth quake. The team is well-established and already has achieved a number of [http://www.kiwijoghurt.org/?id=48&main=1 notable successes], among them an impressive 3rd place in the [http://www.robocup.org/ RoboCup] world championship in Suzhou (China). 
+For their switch from Lego robots to a self-built design they required a flexible and easily programmable smart camera. The leanXcam of course is an obvious candidate with these criteria in mind. [http://www.kiwijoghurt.org/?id=60&main=2#2 Check out their latest project report (german)] and find out how they are progressing so far.
+We wish them all the very best with their new robot and good luck in future competitions!
