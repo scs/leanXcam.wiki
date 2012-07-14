@@ -3,7 +3,7 @@ The Web-View-cpp application serves as a demonstration and as a starting point f
 
 With a browser you can see a live image stream from the leanXcam:
 
-[[Image:web-view-cpp-screenshot.png|center|500px|Web-View-cpp screenshot]]
+[[/images/web-view-cpp-screenshot.png]]
 
 
 == Dependencies ==
@@ -26,12 +26,12 @@ If the oscar framework is inside the application directory, say <code>y</code>. 
 If you want to be able to debug your application, say <code>y</code> here.
  Do you want to enable IO simulation on the target? (y/n) [n]:
 If IO simulation is enabled, the application does not read the camera picture, but a picture from the file test.bmp.
- Use g++ compiler instead of gcc? Say no if this is a C only project. (y/n) [n]: <b>y</b>
+ Use g++ compiler instead of gcc? Say no if this is a C only project. (y/n) [n]: y
 If your project is a C only project, say <code>n</code>, otherwise the C++ compiler will be used. For Web-View-Cpp say <code>y</code>. If you want to use OpenCV you have to say <code>y</code> here (but you are still able to use C only Code).
  Are you using OpenCV? (y/n) [n]:
 If <code>y</code> you have to enter the path to OpenCV:
  Enter the path to the OpenCV Library. [./opencv-2.x.x]:
- Are you using Oscar Code Collection? (y/n) [y]: <b>y</b>
+ Are you using Oscar Code Collection? (y/n) [y]: y
 The [[OSC-CC|Oscar code collection]] contains different modules. If you say <code>y</code> you will be asked for the path (For Web-View-Cpp you have to say <code>y</code>):
  Enter the path to the Oscar Code Collection. [../osc-cc]:
 Choose for every module in Osc-CC whether you want to enable it. For Web-View-Cpp you have to enable the <b>leancv module</b>.
@@ -91,17 +91,17 @@ Start the debugger:
 Run the program:
  run
 To pause the program press Ctrl+C. You can add breakpoints with
- b ''function-name''
- b ''file-name'':''line-number''
+ b function-name
+ b file-name:line-number
 
 === Target ===
 Debugging on the target is done over the Ethernet. For that reason, a debugging server needs to be started on the board, to which the debugger on the host can then connect. On the board, type:
- # cd ''<application folder>''
- # gdbserver ''<ip-adress>'':7777 app
+ # cd <application folder>
+ # gdbserver <ip-adress>:7777 app
 Then start up the debugger on the host. Because the application has been cross-compiled for the DSP, the ddd also needs to use the cross-debugger:
  $ ddd app_target.gdb -debugger bfin-uclinux-gdb
 In the ddd, connect to the debug server running on the target:
- target remote ''<ip-address>'':7777
+ target remote <ip-address>:7777
 Continue the execution of the program:
  c
 Apart from that, the handling is the same as on the host.
@@ -124,7 +124,7 @@ This class can be used for image processing. Every image that is requested by th
 == Your own project ==
 To start your own project using the Web-View-Cpp application as a basis you have several options:
 * Take the whole code and change the project name. That's the easiest way. You only have to change one variable in the file Makefile:
- APP_NAME := ''<your_project_name>''
+ APP_NAME := <your_project_name>
 * Start with your own code: Copy the following files into your project folder:
 ** configure
 ** configure.in
