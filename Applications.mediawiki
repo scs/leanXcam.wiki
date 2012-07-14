@@ -24,7 +24,7 @@ To receive the stream on a client, nc (netcat) can be used. The following comman
  nc 192.168.1.10 8111 > video.dat
 
 If you want to play the video, simply play the raw data with mplayer:
- 
+
  cat test.dat| mplayer - -demuxer rawvideo -rawvideo w=752:h=480:format=y8:fps=100 -vo x11
 
 There is also a small application which takes the raw video stream from the standard input and writes it to .BMP files. This works like this:
@@ -45,7 +45,7 @@ for the original version linking with Oscar1.3, or, for the version for Oscar2.0
 And then, independently of version:
  make
  scp leanXstream_target root@192.168.1.10:.
- 
+
 Run leanXstream on camera:
 
  telnet 192.168.1.10
@@ -92,7 +92,7 @@ To watch live video from your cam, enter the following command in the leanXalarm
 
 =leanXzebra - a very fast barcode reader=
 
-[[Image:leanXzebra.jpg|link=|300px|right|leanXzebra in action]]
+[[/images/leanXzebra.jpg]]
 
 A very fast and robust bar code reader. Watch what it does with the live video stream.
 
