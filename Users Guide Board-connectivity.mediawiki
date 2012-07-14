@@ -4,7 +4,7 @@ Out of the box, leanXcam comes with a preconfigured fixed IP address:
  Address:      192.168.1.10
  Network Mask: 255.255.255.0
 
-The address can be changed in the U-Boot [[Users Guide/Using uClinux#U-Boot environment variables | environment variables]]
+The address can be changed in the U-Boot [[Users Guide Using uClinux#wiki-U-Boot environment variables | environment variables]]
 
 == Console access ==
 There are two options to log into a running Linux and execute commands.
@@ -82,7 +82,10 @@ in both DOS and Linux.
 
 
 === Secure Copy (SCP) ===
-The board features an SSH server as well as client. Because the Linux host runs in the VirtualBox it cannot be accessed directly from outside. Therefore the scp connection should be initiated from the host machine. To copy a file to the board, type: scp local-path root@board-address:remote-path. To get a file from the board, type: scp root@board-address:remote-path local-path.
+The board features an SSH server as well as client. Because the Linux host runs in the VirtualBox it cannot be accessed directly from outside. Therefore the scp connection should be initiated from the host machine. To copy a file to the board, type: 
+ scp local-path root@board-address:remote-path
+To get a file from the board, type: 
+ scp root@board-address:remote-path local-path
 
 The password that has to be supplied is the root password (same as for SSH access).
 
