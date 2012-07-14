@@ -15,9 +15,9 @@ For detailed documentation of the framework, see [[Oscar Software Framework Manu
 
 === Compiling the framework ===
 Before compiling the framework, the target platform needs to be configured:
- $ '''cd oscar'''
- ~/oscar$ '''make config'''
- Select the board you are using (INDXCAM/LEANXCAM), [LEANXCAM]: '''LEANXCAM'''
+ $ cd oscar
+ ~/oscar$ make config
+ Select the board you are using (INDXCAM/LEANXCAM), [LEANXCAM]: LEANXCAM
  Enter the path to the firmware you want to use, leave blank to disable cpld functionality []: 
  No firmware has been configured.
 The default options of the dialogue are correct for the leanXcam, so you can just press enter twice. The path to the firmware is only required for the indXcam and thus not relevant. Now we are ready for compilation.
@@ -29,7 +29,7 @@ The framework features a number of make targets:
 * target_sim: Compile for the target platform, but do not use the hardware on the board directly but rather emulate it like on the DSP. For example, the camera module will not capture pictures from the CMOS sensor, but rather read them from the file system. This can be used to test your algorithm on a series of test images on the host and on the target and to compare the result.
 * clean: Delete all temporary binary files.
 * distclean: Same as clean, but also clears the configuration.
- ~/oscar$ '''make all'''
+ ~/oscar$ make all
 This compilation might take a minute and the compiler will echo plenty of messages in the console. The results of a compilation are the static libraries in staging/lib and the required header files for the application in staging/inc.
 
 == Your application ==
@@ -58,7 +58,7 @@ Since we can not put everything into the 4 MB on-board boot-flash, leanXcam is s
 
 This section gives a brief quickstart on how to do this. For more detailed information, visit the official site of the [http://docs.blackfin.uclinux.org/doku.php?id=table_of_topics uCLinux on Blackfin project documentation].
 * [[Downloads|Download]] the most recent version of the uCLinux source code for leanXcam and extract it in your development environment.
-* Enter the extracted uclinux directory, and make a test [[#Compiling the uCLinux sources|compilation]] with the default configuration to ensure everything is working.
+* Enter the extracted uclinux directory, and make a test [[Users Guide Development#wiki-Compiling_the_uCLinux_sources|compilation]] with the default configuration to ensure everything is working.
 * Adapt the default configuration to incorporate your new package. Configuration of uCLinux is split into kernel configuration an user-space configuration. If you need to add a hardware-driver or similar, this is a candidate for the kernel-configuration, if you would like to add a program that does not directly interface with hardware, you will find it in the user-space configuration. To change the kernel configuration, type:
  uclinux$ make linux_menuconfig
 Consequently, to change the user-space configuration, use:
