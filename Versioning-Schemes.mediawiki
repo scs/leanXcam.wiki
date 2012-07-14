@@ -1,9 +1,9 @@
 This page describes the versioning scheme for software packages and hardware elements.
 
 == Software ==
-[[Image:Versioning Schemes/Version Dependencies|frame|right]]
+[[/images/version_dependencies.png]]
 
-Out source and binary distributions of µClinux, U-Boot, the source distributions of the Oscar framework and example applications are all identified by a major, minor and optionally a patch number. Versions without a patch number are of the form:
+Out source and binary distributions of uClinux, U-Boot, the source distributions of the Oscar framework and example applications are all identified by a major, minor and optionally a patch number. Versions without a patch number are of the form:
 
  "v" <major> "." <minor>
 
