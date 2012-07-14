@@ -1,0 +1,126 @@
+This page describes how documentation pages in this Wiki should be formatted to create a consistent look and feel. Alongside, examples on how to use Wiki syntax to do this are provided.
+
+== General Style ==
+Look at the pages of the [[Users Guide]] and get a feeling of how they are structured and where which formatting technique is employed.
+
+== Organisation ==
+
+=== Title ===
+Each wiki page that is created has a name. This name is automatically displayed in a big font at the top of the page and is used to reference the page with links.
+
+The page title may contain any printable Unicode character, but for use in a URL anything that is not [0-9a-zA-Z-_] (and some) is replaced by underscores ('''_''').
+
+=== Editing a page ===
+To edit a page, log in [http://leanxcam.origo.ethz.ch/user] and use the '''Edit''' at the top of the page content. This is also a good way to view the page source to learn how certain formatting is done.
+
+=== Creating a page ===
+To create a page, log in [http://leanxcam.origo.ethz.ch/user] and use the '''Create Wiki Page''' link from the panel on the left side.
+
+There you can enter a title and the content of the page in Wikimedia syntax. Some basic formatting is taught here, but a thorough documentation may be found over at the Wikimeadi project pages [http://meta.wikimedia.org/wiki/Help:Wikitext_examples].
+
+== Document Structure ==
+=== Headings ===
+Stucturing a page is easy with Titles as sub-title. A line that begins with at least two consecutive equal signs ('''=''') an ends with the same amount of equal signs.
+
+ == Heading ==
+ === Sub-heading ===
+ ==== Sub<sup>2</sup>-heading ====
+
+<div style="border: dashed 1px MediumBlue; padding: 8px; margin: 8px;">
+
+== Heading ==
+=== Sub-heading ===
+==== Sub<sup>2</sup>-heading ====
+</div>
+
+Each Heading is included in the '''Contents''' box that is placed at the top of the page.
+
+=== Paragraphs ===
+As with HTML newlines within a paragraph are ignored. To start a new paragraph, two newlines may be used.
+
+ This is a single paragraph
+ written on two lines.
+ 
+ Followed by another one.
+
+<div style="border: dashed 1px MediumBlue; padding: 8px; margin: 8px;">
+This is a single paragraph
+written on two lines.
+
+Followed by another one.
+</div>
+
+=== Lists ===
+Lists are created by beginning a line with an asterisk ('''*''') for a bullet list or a hash mark ('''#''') for a numbered list.
+
+ * This gives a
+ * list with bullets
+ ** and sub-lists
+ *** and sub<sup>2</sup>-lists
+ 
+ # This is a
+ # numbered
+ # list
+
+<div style="border: dashed 1px MediumBlue; padding: 8px; margin: 8px;">
+* This gives a
+* list with bullets
+** and sub-lists
+*** and sub<sup>2</sup>-lists
+
+# This is a
+# numbered
+# list
+</div>
+
+List items are indented according to the number of asterisks or hash marks at the beginning of the line.
+
+=== Preformatted paragraphs ===
+For code listings and console interaction preformatted paragraphs are your friend. Consecutive lines that start with a space character (''' ''') are logically and visually grouped into a block of preformatted text where whitespace is preserved and wiki formatting commands are not interpreted.
+
+  This i
+       s preformatted t
+                      e
+                      x
+                      t.
+ 
+  I can  have   as    many     spaces      as       I        want.
+
+<div style="border: dashed 1px MediumBlue; padding: 8px; margin: 8px;">
+ This i
+      s preformatted t
+                     e
+                     x
+                     t.
+ 
+ I can  have   as    many     spaces      as       I        want.
+</div>
+
+== Text Decorations ==
+=== Italic Text ===
+To write a word or paragraph in oblique letters, enclose them by two pairs of apostrophes ('''<nowiki>''</nowiki>'''). Italic text may be used to highlight examplatory information that should be replaced by the user with actual information.
+
+<pre>To change the current working directory, use the command <tt>cd ''directory''</tt>.</pre>
+
+<div style="border: dashed 1px MediumBlue; padding: 8px; margin: 8px;">
+To change the current working directory, use the command <tt>cd ''directory''</tt>.
+</div>
+
+=== Bold Text ===
+To write a word or paragraph in bold letters, enclose them by two tripples of apostrophes ('''<nowiki>'''</nowiki>'''). Bold text may be used to highlight certain important pieces of information.
+
+ The compiled object code will be put into the file '''main.o'''.
+
+<div style="border: dashed 1px MediumBlue; padding: 8px; margin: 8px;">
+The compiled object code will be put into the file '''main.o'''.
+</div>
+
+=== Monospaced Text ===
+To write a word or paragraph in monospaced letters, enclose them by '''<nowiki><tt></nowiki>''' and '''<nowiki></tt></nowiki>''' tags. Monospaced text may be used to write code examples or console interaction within prosaic text.
+
+ To get a list of all files in a directory with their meta-data, use <nowiki><tt></nowiki>ls -l<nowiki></tt></nowiki>.
+
+<div style="border: dashed 1px MediumBlue; padding: 8px; margin: 8px;">
+To get a list of all files in a directory with their meta-data, use <tt>ls -l</tt>.
+</div>
+
