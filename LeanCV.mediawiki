@@ -3,7 +3,7 @@ The LeanCV library is a set of vision algorithms with a simple and consistent AP
 LeanCV uses the same primitives as [http://opencv.willowgarage.com OpenCV]. That makes it easy to use OpenCV and LeanCV in one project.
 
 == Credits ==
-Contributed by Beat Küng
+Contributed by Beat KÃ¼ng
 
 == Dependencies ==
 * Oscar v2.1 or greater (only the headers are used)
