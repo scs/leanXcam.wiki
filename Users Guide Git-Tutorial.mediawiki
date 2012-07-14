@@ -6,8 +6,8 @@ All projects in the default Linux image are already checked into a local reposit
 === User configuration ===
 Before starting GIT should be configured:
 
- $ git config –-global user.name "Example Insurance Inc."
- $ git config –-global user.email "you@example.com"
+ $ git config --global user.name "Example Insurance Inc."
+ $ git config --global user.email "you@example.com"
 
 Alternatively, you can fill the file '''~/.gitconfig''' with the following lines:
  
@@ -37,7 +37,7 @@ Create a new tag:
 
 === Branching ===
 Branching is really fast and flexible in GIT. Thus it is not uncommon for developers to work on 5-10 branches at the same time and opening up a new one for every feature or idea. As soon as the feature is ready, it can easily be merged back to the main branch. The default name for this main branch is `master` in GIT.
-(siehe http://www.sourcemage.org/Git_Guide) 
+
 List local branches:
  $ git branch
 Create new local branch and switch to it:
@@ -48,7 +48,7 @@ Delete a local branch that was merged into another branch (safe delete):
  $ git branch -d <branch-name>
 Delete a local branch that turned out to be a bad idea:
  $ git branch -D <branch-name>
-Rebase a branch to the master level (current branch: <branch>)
+Rebase a branch to the master level (current branch: &lt;branch&gt;)
  $ git rebase master
 Merge a development branch back to master
  $ git checkout master
