@@ -3,22 +3,10 @@ This page describes how documentation pages in this Wiki should be formatted to 
 == General Style ==
 Look at the pages of the [[Users Guide]] and get a feeling of how they are structured and where which formatting technique is employed.
 
-== Organisation ==
-
-=== Title ===
-Each wiki page that is created has a name. This name is automatically displayed in a big font at the top of the page and is used to reference the page with links.
-
-The page title may contain any printable Unicode character, but for use in a URL anything that is not [0-9a-zA-Z-_] (and some) is replaced by underscores ('''_''').
-
-=== Editing a page ===
-To edit a page, log in [http://leanxcam.origo.ethz.ch/user] and use the '''Edit''' at the top of the page content. This is also a good way to view the page source to learn how certain formatting is done.
-
-=== Creating a page ===
-To create a page, log in [http://leanxcam.origo.ethz.ch/user] and use the '''Create Wiki Page''' link from the panel on the left side.
-
-There you can enter a title and the content of the page in Wikimedia syntax. Some basic formatting is taught here, but a thorough documentation may be found over at the Wikimeadi project pages [http://meta.wikimedia.org/wiki/Help:Wikitext_examples].
-
 == Document Structure ==
+
+This wiki uses the [http://www.mediawiki.org/wiki/Help:Formatting MediaWiki] syntax. Some basic formatting is taught here.
+
 === Headings ===
 Stucturing a page is easy with Titles as sub-title. A line that begins with at least two consecutive equal signs ('''=''') an ends with the same amount of equal signs.
 
