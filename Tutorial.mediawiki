@@ -18,7 +18,7 @@ This tutorial covers the following example applications:
 All the corresponding files can be found in the examples/tutorial folder. There is also a makefile which allows to compile everything easily by issuing the command:
  $ make all
 
-Do not forget to [[Users Guide Development#wiki-Oscar Software Framework | compile the OSCar software framework]] beforehand.
+Do not forget to [[Users Guide Development#wiki-Oscar_Software_Framework | compile the OSCar software framework]] beforehand.
 
 If you do not want to build all examples, but only a specific one for a specific platform (host pc / ''LeanXcam'' target) you can use one of the following commands:
  $ make <example name>_target
