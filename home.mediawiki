@@ -61,9 +61,9 @@ We're also eager to hear your feedback about the camera. So head over to the [ht
 ===Community applications for download===
 
 As the leanXcam community starts building applications, we're happy to host them here and to promote them. Please contact us if you would like to [[contribute]] your application to our community and help us to boost the usability of leanXcam. All applications can be found on the [[Applications|Community Applications]] page. Recent additions are:
-* [[Applications#leanXstream - A simple image storing and video streaming server|leanXstream]]: A simple image sequence storing and video streaming server
-* [[Applications#leanXzebra - a very fast barcode reader|leanXzebra]]: A very fast and efficient barcode reader for leanXcam.
-* [[Applications#leanXalarm  - A simple alarm system|leanXalarm]]: A simple but fun surveillance tool which takes pictures whenever something moves and presents these pictures on a web interface.
+* [[Applications#wiki-leanXstream__A_simple_image_storing_and_video_streaming_server|leanXstream]]: A simple image sequence storing and video streaming server
+* [[Applications#wiki-leanXzebra__a_very_fast_barcode_reader|leanXzebra]]: A very fast and efficient barcode reader for leanXcam.
+* [[Applications#wiki-leanXalarm__A_simple_alarm_system|leanXalarm]]: A simple but fun surveillance tool which takes pictures whenever something moves and presents these pictures on a web interface.
 
 ===Community projects on leanXcam===
 
