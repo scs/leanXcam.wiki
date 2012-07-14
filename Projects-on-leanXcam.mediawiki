@@ -2,51 +2,65 @@ Unfortunately we can not list everything on this site; leanXcam is used by peopl
 
 Also make sure to check out our [[Applications]] page for community applications that are available for download.
 
-== ''Tabula Scara'' – die automatische Besteckabräum-Maschine ==
+== ''Tabula Scara'' - die automatische BesteckabrÃ¤um-Maschine ==
 
 ''(Autor: Arnet Lukas)''
 
-Im Modul Produktentwicklung der Hochschule Luzern, Technik & Architektur bestand die Aufgabe darin, eine Maschine zu entwickeln, die innerhalb von 5 Minuten den Flächenmittelpunkt des Glases, der Serviette und des Tellers, welche sich auf einem Tablett befinden, erkennt und als XY-Koordinaten ausgibt. Zusätzlich mussten das Messer und die Gabel in einer Besteckbox platziert werden. Die 35 interdisziplinären Teams bestanden aus je sieben bis acht Studierenden der Studienrichtungen Informatik, Maschinentechnik, Wirtschaftsingenieurwesen und Elektrotechnik.
+Im Modul Produktentwicklung der Hochschule Luzern, Technik & Architektur bestand die Aufgabe darin, eine Maschine zu entwickeln, die innerhalb von 5 Minuten den FlÃ¤chenmittelpunkt des Glases, der Serviette und des Tellers, welche sich auf einem Tablett befinden, erkennt und als XY-Koordinaten ausgibt. ZusÃ¤tzlich mussten das Messer und die Gabel in einer Besteckbox platziert werden. Die 35 interdisziplinÃ¤ren Teams bestanden aus je sieben bis acht Studierenden der Studienrichtungen Informatik, Maschinentechnik, Wirtschaftsingenieurwesen und Elektrotechnik.
 
-[[Image:Team 09|right|thumb|]]Nachfolgend wird das Konzept des Teams 09 – bestehend aus Srirangarajah Rukshan, Walker Thomas, Copparoni David, Albisser Andreas, Hinder Thierry, Aschwanden Philipp, Clalüna Meta und Arnet Lukas – näher erläutert.
+[[/images/tabula_scara_team_09.png]]
 
-=== Gesamtübersicht ===
-[[Image:Gesamtübersicht|left|thumb|]]Das Team 09 setzte mit dem Konzept ''Tabula Scara'' auf eine Lösung, welche die Objekterkennung direkt auf der Kamera vornimmt und das Besteck mittels eines Roboterarms abräumt. Die Maschine besteht im Wesentlichen aus der für die Objekterkennung und die Prozessablaufsteuerung eingesetzte leanXcam der Firma Supercomputing Systems AG sowie dem Mikrocontroller gesteuerten SCARA-Roboter. Zusätzlich können die Koordinaten sowie die Livebilder kabellos mit jedem beliebigen WLAN-fähigen Gerät, das über einen Browser verfügt, betrachtet werden (Datenausgabe).
+Nachfolgend wird das Konzept des Teams 09 - bestehend aus Srirangarajah Rukshan, Walker Thomas, Copparoni David, Albisser Andreas, Hinder Thierry, Aschwanden Philipp, ClalÃ¼na Meta und Arnet Lukas - nÃ¤her erlÃ¤utert.
+
+=== GesamtÃ¼bersicht ===
+[[/images/tabula_scara_gesamtÃ¼bersicht.png]]
+
+Das Team 09 setzte mit dem Konzept ''Tabula Scara'' auf eine LÃ¶sung, welche die Objekterkennung direkt auf der Kamera vornimmt und das Besteck mittels eines Roboterarms abrÃ¤umt. Die Maschine besteht im Wesentlichen aus der fÃ¼r die Objekterkennung und die Prozessablaufsteuerung eingesetzte leanXcam der Firma Supercomputing Systems AG sowie dem Mikrocontroller gesteuerten SCARA-Roboter. ZusÃ¤tzlich kÃ¶nnen die Koordinaten sowie die Livebilder kabellos mit jedem beliebigen WLAN-fÃ¤higen GerÃ¤t, das Ã¼ber einen Browser verfÃ¼gt, betrachtet werden (Datenausgabe).
 
 === Prozessablauf ===
-[[Image:Tablula-Scara|right||]]Der Prozessablauf der Maschine ''Tabula Scara'' funktioniert so, dass in einem ersten Schritt mittels zwei Tastern detektiert wird, ob ein Tablett und eine Besteckbox in der Maschine vorhanden sind. Ist dies der Fall, so startet die leanXcam automatisch mit der Objekterkennung. Um die Erkennungsgenauigkeit zu erhöhen, korrigiert die leanXcam als erstes die Verzerrungen des aufgenommenen Bildes. Nun wird das Bild nach Kreisen abgesucht, wodurch die Mittelpunktkoordinaten des Tellers und des Glases erkannt werden. Diese Daten und die Flächenmittelpunktkoordinaten der Serviette, welche anhand der Farbe erkannt wird, lassen sich nun via XHTML basierender Webpage zum Beispiel mittels iPads kabellos betrachten. 
+[[/images/tabula_scara.png]]
 
-Im nächsten Schritt müssen die Positionen vom Messer und der Gabel erkannt werden. Dafür verwendete das Team 09 einen eigens programmierten Algorithmus. So wird als erstes das aufgenommene Bild in ein Schwarzweissbild umgewandelt und anschiessend der Tellerbereich nach einer vorbestimmten Anzahl weisser Pixel abgesucht. Dem Algorithmus ist hinterlegt, dass das Messer aus 1000 weissen Pixel besteht.
+Der Prozessablauf der Maschine ''Tabula Scara'' funktioniert so, dass in einem ersten Schritt mittels zwei Tastern detektiert wird, ob ein Tablett und eine Besteckbox in der Maschine vorhanden sind. Ist dies der Fall, so startet die leanXcam automatisch mit der Objekterkennung. Um die Erkennungsgenauigkeit zu erhÃ¶hen, korrigiert die leanXcam als erstes die Verzerrungen des aufgenommenen Bildes. Nun wird das Bild nach Kreisen abgesucht, wodurch die Mittelpunktkoordinaten des Tellers und des Glases erkannt werden. Diese Daten und die FlÃ¤chenmittelpunktkoordinaten der Serviette, welche anhand der Farbe erkannt wird, lassen sich nun via XHTML basierender Webpage zum Beispiel mittels iPads kabellos betrachten. 
 
-[[Image:Messer-Template|right||]]Findet der Algorithmus im Tellerbereich ein Messer, so wird in einem zweiten Schritt in dem erkannten Objekt nach einer möglichst langen geraden Linie gesucht. Anhand dieser Linie ist es nun möglich, den Winkel des Messers gegenüber dem Nullpunkt auszulesen. Dieser Winkel ist entscheidend um den Greifer richtig ausrichten zu können. 
+Im nÃ¤chsten Schritt mÃ¼ssen die Positionen vom Messer und der Gabel erkannt werden. DafÃ¼r verwendete das Team 09 einen eigens programmierten Algorithmus. So wird als erstes das aufgenommene Bild in ein Schwarzweissbild umgewandelt und anschiessend der Tellerbereich nach einer vorbestimmten Anzahl weisser Pixel abgesucht. Dem Algorithmus ist hinterlegt, dass das Messer aus 1000 weissen Pixel besteht.
 
-Die Koordinaten vom Messer und der Gabel sendet die leanXcam via RS232 an den Micro Kontroller, welcher daraufhin die Servomotoren des SCARA-Roboters an die richtige Position steuert, um das Besteck nacheinander zu greifen und getrennt in die Besteckbox abzulegen. Wurden diese Schritte erfolgreich durchgeführt, so gibt der Micro Kontroller das Tablett frei und ein Neues kann eingeführt werden.
+[[/images/tabula_scara_messer.png]]
+
+Findet der Algorithmus im Tellerbereich ein Messer, so wird in einem zweiten Schritt in dem erkannten Objekt nach einer mÃ¶glichst langen geraden Linie gesucht. Anhand dieser Linie ist es nun mÃ¶glich, den Winkel des Messers gegenÃ¼ber dem Nullpunkt auszulesen. Dieser Winkel ist entscheidend um den Greifer richtig ausrichten zu kÃ¶nnen. 
+
+Die Koordinaten vom Messer und der Gabel sendet die leanXcam via RS232 an den Micro Kontroller, welcher daraufhin die Servomotoren des SCARA-Roboters an die richtige Position steuert, um das Besteck nacheinander zu greifen und getrennt in die Besteckbox abzulegen. Wurden diese Schritte erfolgreich durchgefÃ¼hrt, so gibt der Micro Kontroller das Tablett frei und ein Neues kann eingefÃ¼hrt werden.
 
 Der folgende [http://www.youtube.com/watch?v=Ltp-t5FRUkA YouTube-Link] zeigt ''Tabula Scara'' in Aktion.
 
 === Objekterkennung ===
-[[Image:leanXcam|left|thumb|]]Dank der leanXcam war es möglich, die komplette Bildbearbeitung und Objekterkennung direkt auf der Kamera vorzunehmen. Dadurch war für diesen Bereich keine zusätzliche Hardware notwendig, was zu einer schlanken, in sich geschlossenen und optimierten Lösung führte.
+[[/images/tabula_scara_leanxcam.png]]
 
-Neben dem integrierten DSP (Digital Signal-Prozessor) verfügt die leanXcam unter anderem über eine Ethernet-Schnittstelle, welche eine direkte Verbindung mit einem WLAN-Accesspoint erlaubte. Dies ermöglichte eine zeitgemässe und benutzerfreundliche kabellose Ausgabe der geforderten Daten.
+Dank der leanXcam war es mÃ¶glich, die komplette Bildbearbeitung und Objekterkennung direkt auf der Kamera vorzunehmen. Dadurch war fÃ¼r diesen Bereich keine zusÃ¤tzliche Hardware notwendig, was zu einer schlanken, in sich geschlossenen und optimierten LÃ¶sung fÃ¼hrte.
+
+Neben dem integrierten DSP (Digital Signal-Prozessor) verfÃ¼gt die leanXcam unter anderem Ã¼ber eine Ethernet-Schnittstelle, welche eine direkte Verbindung mit einem WLAN-Accesspoint erlaubte. Dies ermÃ¶glichte eine zeitgemÃ¤sse und benutzerfreundliche kabellose Ausgabe der geforderten Daten.
 
 === SCARA-Roboter ===
-[[Image:Scara-Roboter|right|thumb|]]Der SCARA-Roboter (Selective Compliance Assembly Robot Arm) besteht aus zwei ca. 25cm langen Aluminium Armen und wird verwendet, um das Besteck abzuräumen und einzeln in der Besteckbox abzulegen. Die Vorteile dieses Robotertyps sind der geringe Materialaufwand und die relativ kurzen und daher schnellen Anfahrtswege. 
- 
-Der Geifer lässt sich dank einer Untersetzung von 2:1 um 360° drehen und kann so auf jeden beliebigen Winkel ausgerichtet werden.
+[[/images/tabula_scara_roboter.png]]
+
+Der SCARA-Roboter (Selective Compliance Assembly Robot Arm) besteht aus zwei ca. 25cm langen Aluminium Armen und wird verwendet, um das Besteck abzurÃ¤umen und einzeln in der Besteckbox abzulegen. Die Vorteile dieses Robotertyps sind der geringe Materialaufwand und die relativ kurzen und daher schnellen Anfahrtswege. 
+
+Der Geifer lÃ¤sst sich dank einer Untersetzung von 2:1 um 360 Grad drehen und kann so auf jeden beliebigen Winkel ausgerichtet werden.
 
 === Kabellose Datenausgabe ===
-[[Image:Webinterface|left|thumb|]]Die Datenausgabe basiert auf einer XHTML-Lösung und kann kabellos in angemessener Entfernung zur Maschine mit beliebigen WLAN-fähigen Geräten empfangen werden. Neben den Koordinaten werden zusätzlich Livebilder von den einzelnen Prozessschritten ausgegeben. Ausserdem wäre es möglich mit Funktionen, die zum Teil aus lauffähigen Beispielprogrammen übernommen und angepasst werden können, nicht nur Daten von der leanXcam zu empfangen, sondern auch Befehle zu senden, umso das iPad als Fernbedienung zu verwenden.
+[[/images/tabula_scara_webinterface.gif]]
+
+Die Datenausgabe basiert auf einer XHTML-LÃ¶sung und kann kabellos in angemessener Entfernung zur Maschine mit beliebigen WLAN-fÃ¤higen GerÃ¤ten empfangen werden. Neben den Koordinaten werden zusÃ¤tzlich Livebilder von den einzelnen Prozessschritten ausgegeben. Ausserdem wÃ¤re es mÃ¶glich mit Funktionen, die zum Teil aus lauffÃ¤higen Beispielprogrammen Ã¼bernommen und angepasst werden kÃ¶nnen, nicht nur Daten von der leanXcam zu empfangen, sondern auch Befehle zu senden, umso das iPad als Fernbedienung zu verwenden.
 
 
 
 
 
+== Visual inspection in Bowl Feeder (WendelfÃ¶rderer) ==
 
+[[/images/bowl_feeder_title.jpg]]
 
+[https://tat.zhaw.ch/padaPub/Dispatcher.jsp?op=doc&id=7100 '''Bachelor thesis by Sandro Gort and Martin Kurmann''']
 
-== Visual inspection in Bowl Feeder (Wendelförderer) ==
-
-[[Image:BowlFeederTitle.jpg|link=|300px|right|[https://tat.zhaw.ch/padaPub/Dispatcher.jsp?op=doc&id=7100 Bachelor thesis by Sandro Gort and Martin Kurmann]]]
 For their [https://tat.zhaw.ch/padaPub/Dispatcher.jsp?op=doc&id=7100 Bachelor thesis], Sandro Gort and Martin Kurmann had set the goal to implement a visual inspection system controlling parts conveyed by a [http://en.wikipedia.org/wiki/Bowl_feeder bowl feeder]. It should be able to distinguish faulty parts from intact ones to be able to sort them out. Also, the bowl feeder was to be controlled by the system just in time for the exactly right number of parts being fed on to the next stage. This is not a simple problem, since the vibrations of the bowl can not be stopped immediately, which means that it has to be turned off while the last part is still in the feeder. Therefore, the position of the parts has to be tracked and predicted over time.
 
 Their abstract reads as follows:
@@ -57,10 +71,11 @@ This application is a perfect match for leanXcam. The I/Os of the camera can dir
 
 Sandro and Martin started by taking one of our [[Software#Oscar Template Applications|template applications]] and implementing a set of functions for calculating [http://en.wikipedia.org/wiki/Image_moment image moments], which can be used very well to describe the form of objects. They then adapted the state machine and added control logic for the inspection criteria. Finally, a user-friendly web interface was designed to guide the operator through the training process and provide visual feedback during inspection.
 
-[[Image:BowlFeederAlgoSelect.JPG|link=|550px||[https://tat.zhaw.ch/padaPub/Dispatcher.jsp?op=doc&id=7100 Bachelor thesis by Sandro Gort and Martin Kurmann]]]
-[[Image:BowlFeederBinaryImage.jpg|link=|550px||[https://tat.zhaw.ch/padaPub/Dispatcher.jsp?op=doc&id=7100 Bachelor thesis by Sandro Gort and Martin Kurmann]]]
+[[/images/bowl_feeder_algo_select.jpg]]
+
+[[/images/bowl_feeder_binary_image.jpg]]
 
 We would like to congratulate Martin and Sandro to their excellent work, for which they were awarded the [http://www.sws.bfh.ch/studienbetrieb/dip/gst-preis.xhtml Waldemar Jucker Preis] due to real-world applicability, and wish them all the best for the future. We would also like to thank their supervisor, Prof. Dr. Markus Thaler, for his ongoing enthusiasm and support for leanXcam.
 
 == Robotics competition (RoboCup) ==
-Check out the entry of [[Sponsoring#Team Kiwijoghurt|Team Kiwijoghurt]] on our [[Sponsoring]] page. We wish the guys much success with their new robot featuring leanXcam!
+Check out the entry of [[Sponsoring#wiki-Team Kiwijoghurt|Team Kiwijoghurt]] on our [[Sponsoring]] page. We wish the guys much success with their new robot featuring leanXcam!
