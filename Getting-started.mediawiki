@@ -83,6 +83,3 @@ Read the further [[Documentation | documentation]] on this website.
 == Answering your questions == 
 
 If you have further questions, ideas or if you even like to contribute to our open source community, please post to our [http://leanxcam.origo.ethz.ch/forum forums] on ORIGO and you will get quick answers.
-
-
- 
