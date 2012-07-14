@@ -1,0 +1,55 @@
+[[Image:leanXcam-2009-03-18-Bild-12.jpg|link=|300px|right]]
+The '''leanXcam User Group''' is a community of users of the leanXcam platform. Here we announce news, upcoming meetings and other events regarding the leanXcam. You can subscribe to the mailing list to get updates.
+
+==Subscribe==
+To subscribe, please send an email with "subscribe" in the subject line to [mailto:leanxcam@scs.ch leanxcam@scs.ch].
+To unsubscribe, send "unsubscribe" to the same address.
+
+==Meetings==
+{|
+! When
+! What
+! Where
+|-
+| 2008-08-03&nbsp;&nbsp;
+| leanXcam Beta Launch&nbsp;&nbsp;
+| Supercomputing Systems AG, Zürich&nbsp;&nbsp;
+|-
+| 2009-06-04&nbsp;&nbsp;
+| leanXcam Workshop 1&nbsp;&nbsp;
+| Supercomputing Systems AG, Zürich&nbsp;&nbsp;
+|-
+| 2009-09-24&nbsp;&nbsp;
+| leanXcam Workshop 2&nbsp;&nbsp;
+| Supercomputing Systems AG, Zürich&nbsp;&nbsp;
+|-
+| 2009-11-26&nbsp;&nbsp;
+| leanXcam Workshop 3&nbsp;&nbsp;
+| Supercomputing Systems AG, Zürich&nbsp;&nbsp;
+|-
+| 2010-02-26&nbsp;&nbsp;
+| leanXcam Workshop 4&nbsp;&nbsp;
+| Supercomputing Systems AG, Zürich&nbsp;&nbsp;
+|-
+| 2010-05-27&nbsp;&nbsp;
+| leanXcam Workshop 5&nbsp;&nbsp;
+| Supercomputing Systems AG, Zürich&nbsp;&nbsp;
+|-
+| 2010-09-23&nbsp;&nbsp;
+| leanXcam Workshop 6&nbsp;&nbsp;
+| Supercomputing Systems AG, Zürich&nbsp;&nbsp;
+|-
+| 2011-01-24&nbsp;&nbsp;
+| leanXcam Workshop 7&nbsp;&nbsp;
+| Supercomputing Systems AG, Zürich&nbsp;&nbsp;
+|-
+| 2011-05-23&nbsp;&nbsp;
+| leanXcam Workshop 8&nbsp;&nbsp;
+| Supercomputing Systems AG, Zürich&nbsp;&nbsp;
+|}
+
+You can find the sign up form for our workshops and more information about them [http://www.scs-vision.ch/en/leanxcam/workshop.html here].
+
+<br />
+[[Image:scs-logo|center|400px]]
+
