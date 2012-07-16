@@ -1,4 +1,3 @@
-Go to [[Oscar Software Framework Manual#Table of Contents|Table of Contents]].
 
 == Calibration Module (clb) ==
 === Target Hardware Resource ===
@@ -17,10 +16,10 @@ The calibration module supports the mentioned image correction methods. The cali
 The slope correction assumes linear relation between illumination and pixel response. Two non-uniformities are observed. The blacklevel response of all pixels has a gaussian distribution. Once this property is corrected also the greylevel (3/4 of max illumination) response is distributen.
 
 The image from the sensor is processed according to this equation: ''img' = (img - offset) &middot; gain''
- 
-With offset is FPN correction data and gain is PRNU factors. In order to get the a undistorted gaussian response for the blacklevel the sensor must be configured
 
-[[Image:Oscar Software Framework Manual/Calibration Module/Hot Pixel Neighbourhood|frame|Hot pixel neighbours.]]
+With offset is FPN correction data and gain is PRNU factors. In order to get the a undistorted gaussian response for the blacklevel the sensor must be configured.
+
+[[/images/doc_oscar_calib_neighbours.png]]
 
 ==== Hot pixel correction ====
 
@@ -33,31 +32,37 @@ The calibration file has followings sections:
 * prnu data, 11bit per Pixel
 * hotpixel: number of hotpixels, coordinate pair for each hotpixel
 
-The calibration file structure is shown in the figure. For a sensor size of 752&#xD7;480 pixel the total length is in the range of 721926 to 725926 bytes, depending on the number of hotpixels. For the pixel coordinate, index 0 represents the first pixel. The FPN/PRNU info for each pixel is starts with the top-left pixel and reads down to the bottom.
+The calibration file structure is shown in the figure. For a sensor size of 752x480 pixel the total length is in the range of 721926 to 725926 bytes, depending on the number of hotpixels. For the pixel coordinate, index 0 represents the first pixel. The FPN/PRNU info for each pixel is starts with the top-left pixel and reads down to the bottom.
 
-The 5bit FPN allows to compensate for fixed pattern in the range of [0, 32). For optimal calibration results the gaussian response of the sensor is inside this area.
+The 5bit FPN allows to compensate for fixed pattern in the range of &#91;0, 32). For optimal calibration results the gaussian response of the sensor is inside this area.
 
-The 11 Bit PRNU data is interpreted as gain factor in fixed point format <tt>xxx.yyyyyyyy</tt>. This allows to encode gain correction: [0, 16). This wide range of gain corrections is usefull for calibration of normal scenes instead of a homogenous grey image.
+The 11 Bit PRNU data is interpreted as gain factor in fixed point format <tt>xxx.yyyyyyyy</tt>. This allows to encode gain correction: &#91;0, 16). This wide range of gain corrections is usefull for calibration of normal scenes instead of a homogenous grey image.
 
 Hotpixel coordinates must be sorted so that pixels on lines at the top come before pixels at the bottom an that pixels at the left of a line come before pixels at the right of the same line.
 
-[[Image:Oscar Software Framework Manual/Calibration Module/Hot Pixel Correction|frame|Calibration File Specification|frame|center|Calibration File Specification.]]
-[[Image:Oscar Software Framework Manual/Calibration Module/FPN-PRNU encoding|Calibration File Specification|frame|center|Encoding of FPN and PRNU values.]]
+Calibration File Specification:
+
+[[/images/doc_oscar_calib_file_spec.png]]
+
+Encoding of FPN and PRNU values:
+
+[[/images/doc_oscar_calib_encoding.png]]
+
 
 === Dependencies ===
-* [[Oscar Software Framework Manual/Camera Sensor Module|Camera Sensor Module]]
+* [[Oscar Software Framework Manual Camera Sensor Module|Camera Sensor Module]]
 
 === Usage ===
 Following code segment demonstrates the usage of the bmp module. For the sake of simplicity, error checking is neglected.
 
- OscClbCreate(hFramework); /* '''(1)''' */
+ OscClbCreate(hFramework); /* (1) */
  
- OscClbSetupCalibrate(OSC_CLB_CALIBRATE_FPN_PRNU, FALSE); /* '''(2)''' */
+ OscClbSetupCalibrate(OSC_CLB_CALIBRATE_FPN_PRNU, FALSE); /* (2) */
  
- OscCamReadPicture(..) /* '''(3)''' */
+ OscCamReadPicture(..) /* (3) */
  
  /* optional */
- OscCamSetupCorrectionCallback( myOwnCorrectionFxn) /* '''(4)''' */
+ OscCamSetupCorrectionCallback( myOwnCorrectionFxn) /* (4) */
 
 # Load the module. Do not load module, in case no image correction is required. This save boot time and memory resources.
 # Setup the prefered image correction method.
