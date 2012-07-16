@@ -14,6 +14,7 @@
 ** [[Oscar Software Framework Manual JPEG Encoding Module|<b>jpg</b>: JPEG Encoding Module]]
 ** [[Oscar Software Framework Manual Support Module|<b>sup</b>: Support Module]]
 ** [[Oscar Software Framework Manual CPLD Module|<b>cpld</b>: CPLD Module]]
+** [[Oscar Software Framework Manual Calibration Module|<b>clb</b>: Calibration Module]]
 ** [[Oscar Software Framework Manual Simulation Module|<b>sim</b>: Simulation Module]]
 ** [[Oscar Software Framework Manual Stimuli Writer Module|<b>swr</b>: Stimuli Writer Module]]
 ** [[Oscar Software Framework Manual Stimuli Reader Module|<b>srd</b>: Stimuli Reader Module]]
