@@ -54,7 +54,8 @@ Be sure to regularly check out the [http://leanxcam.origo.ethz.ch/blog Blog] pag
 
 ===leanXcam User Group===
 A community of leanXcam users is evolving around this web site and the [[leanXcam User Group]] mailing list. By collaborating with this community you can help evolving the leanXcam platform and in turn profit from the other's collaboration. Make sure to subscribe to the [[leanXcam User Group]] mailing list to receive news about upcoming events and new developments in the world of leanXcam. 
-We're also eager to hear your feedback about the camera. So head over to the [http://leanxcam.origo.ethz.ch/forum/ forums] or [mailto:leanxcam@scs.ch contact us] to share your experience.
+We're also eager to hear your feedback about the camera. So head over to the
+[http://leanxcam.origo.ethz.ch/forum/ forums] or <a href="mailto:leanxcam@scs.ch">contact us</a> to share your experience.
 
 ===Community applications for download===
 

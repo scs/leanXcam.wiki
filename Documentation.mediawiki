@@ -17,7 +17,7 @@ This is a list of available documentation topics:
 * [[Sensor Registers]]: Most important registers and how they can be changed "on the fly".
 
 == Editing the Wiki == 
-* If you want to edit the Wiki, apply [mailto:leanxcam@scs.ch here].
+* If you want to edit the Wiki, apply <a href="mailto:leanxcam@scs.ch">here</a>.
 
 * [[Formatting Style]] documentation to get helpful tips on how to create your own Wiki pages and edit existing ones.
 

@@ -3,7 +3,8 @@
 The '''leanXcam User Group''' is a community of users of the leanXcam platform. Here we announce news, upcoming meetings and other events regarding the leanXcam. You can subscribe to the mailing list to get updates.
 
 ==Subscribe==
-To subscribe, please send an email with "subscribe" in the subject line to [mailto:leanxcam@scs.ch leanxcam@scs.ch].
+To subscribe, please send an email with "subscribe" in the subject line to 
+<a href="mailto:leanxcam@scs.ch">leanxcam@scs.ch</a>.
 To unsubscribe, send "unsubscribe" to the same address.
 
 ==Meetings==
