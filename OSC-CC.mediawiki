@@ -1,5 +1,5 @@
 == Overview ==
-OSC-CC stands for "Open Source Camera - Code Collection" and is a container for the exchange of code related to machine vision or generally useful for development on the leanXcam. It can be downloaded [[downloads#Frameworks|here]].
+OSC-CC stands for "Open Source Camera - Code Collection" and is a container for the exchange of code related to machine vision or generally useful for development on the leanXcam. It can be downloaded [[downloads#wiki-Frameworks|here]].
 
 As the name suggests, OSC-CC comes in the form of independent modules, some of which depend on the [[Oscar Software Framework Manual Description|Oscar Software Framework]] or on other modules in the collection. To allow for a maximum of flexibility, each function block is compiled into its own small library. The result is therefore a collection of small, single-purpose C libraries, each of which can have its own license attached. Most of them are published "as-is" under an open source license ([http://www.gnu.org/copyleft/lesser.html LGPL]) and free for anyone to reuse in their own projects. 
 
@@ -47,4 +47,4 @@ Building is only possible after configuration. To build the chosen modules, type
  xxx/osc-cc$ make
 
 === Use OSC-CC modules in your code ===
-An exact descripton how to include an OSC-CC module in your code is given on the [[Web-View-Cpp]] documentation. In the section [[Web-View-Cpp#Compilation|Compilation]] you find how to configure and compile the application and under [[Web-View-Cpp#Your_own_project|your own project]] you get to know how to create a new project.
+An exact descripton how to include an OSC-CC module in your code is given on the [[Web-View-Cpp]] documentation. In the section [[Web-View-Cpp#wiki-Compilation|Compilation]] you find how to configure and compile the application and under [[Web-View-Cpp#wiki-Your_own_project|your own project]] you get to know how to create a new project.

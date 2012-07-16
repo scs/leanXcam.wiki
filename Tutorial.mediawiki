@@ -7,13 +7,13 @@ This tutorial is incompatible with the new SDK from June 2009 and is therefore n
 This ''tutorial'' should serve as a fast and easy entry point for ''LeanXcam'' application development. Information concerning the developement environment can be found in the [[Users Guide]]. The tutorial is based on the example projects and it is therefore recommended to get the latest source code [http://leanxcam.origo.ethz.ch/download].
 
 This tutorial covers the following example applications:
-* [[Tutorial#Hello World | Hello World]] :: Basic image capturing.
-* [[Tutorial#Bitmap | Bitmap]] :: Read and write bitmap files.
-* [[Tutorial#Camera | Camera]] :: Advanced capturing using multiple frame buffers.
-* [[Tutorial#Dma | Dma]] :: Dma transfers.
-* [[Tutorial#Support | Support]] :: Watchdog timer and cycle count.
-* [[Tutorial#Config | Config]] :: Read/Write your own config files.
-* [[Tutorial#Alarm | Alarm]] :: Building a very basic alarm system.
+* [[Tutorial#wiki-Hello_World | Hello World]] :: Basic image capturing.
+* [[Tutorial#wiki-Bitmap | Bitmap]] :: Read and write bitmap files.
+* [[Tutorial#wiki-Camera | Camera]] :: Advanced capturing using multiple frame buffers.
+* [[Tutorial#wiki-Dma | Dma]] :: Dma transfers.
+* [[Tutorial#wiki-Support | Support]] :: Watchdog timer and cycle count.
+* [[Tutorial#wiki-Config | Config]] :: Read/Write your own config files.
+* [[Tutorial#wiki-Alarm | Alarm]] :: Building a very basic alarm system.
 
 All the corresponding files can be found in the examples/tutorial folder. There is also a makefile which allows to compile everything easily by issuing the command:
  $ make all

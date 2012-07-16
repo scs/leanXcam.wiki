@@ -4,7 +4,7 @@ Out of the box, leanXcam comes with a preconfigured fixed IP address:
  Address:      192.168.1.10
  Network Mask: 255.255.255.0
 
-The address can be changed in the U-Boot [[Users Guide Using uClinux#wiki-U-Boot environment variables | environment variables]]
+The address can be changed in the U-Boot [[Users Guide Using uClinux#wiki-U-Boot_environment_variables | environment variables]]
 
 == Console access ==
 There are two options to log into a running Linux and execute commands.
@@ -41,7 +41,7 @@ To terminate the remote connection again type:
 More tips on SSH, like how to open a shell on your board without typing a password, can be found in the [[Documentation/SSH introduction|SSH section]]
 
 == Serial interface (UART) ==
-The serial interface provides access to the root shell of the Linux running on the camera, or to the U-Boot console. Alternatively it can be used to save a board with corrupted flash contents by booting over UART. Details on how to get access to the serial port of the camera are explaind [[Users Guide/Using uCLinux#Getting access to the serial port of the camera|here]].
+The serial interface provides access to the root shell of the Linux running on the camera, or to the U-Boot console. Alternatively it can be used to save a board with corrupted flash contents by booting over UART. Details on how to get access to the serial port of the camera are explaind [[Users Guide/Using uCLinux#wiki-Getting_access_to_the_serial_port_of_the_camera|here]].
 
 ==== Terminal configuration ====
 * Baudrate: 115200 Bit/s
@@ -69,7 +69,7 @@ This is demonstrated by [http://download.origo.ethz.ch/leanxcam/1588/i2c.c this]
 There are a number of possibilities to transfer files from and to the board
 
 === TFTP ===
-The TFTP protocol works over UDP and can, with a correctly configured U-Boot image, also be used to [[Users Guide/Using uCLinux#Making the camera boot over the network|boot a Linux image lying on the host machine over the network]]. The Linux on the board features a TFTP client and there exist free TFTP servers for the Windows host machine. As the VirtualBox Linux image resides behind a NAT, the board can not directly access a server running in Linux. See [[Users Guide/Using uCLinux#TFTP|this section]] for instructions on how to install a TFTP server and use TFTP on your camera.
+The TFTP protocol works over UDP and can, with a correctly configured U-Boot image, also be used to [[Users Guide/Using uCLinux#wiki-Making_the_camera_boot_over_the_network|boot a Linux image lying on the host machine over the network]]. The Linux on the board features a TFTP client and there exist free TFTP servers for the Windows host machine. As the VirtualBox Linux image resides behind a NAT, the board can not directly access a server running in Linux. See [[Users Guide/Using uCLinux#wiki-TFTP|this section]] for instructions on how to install a TFTP server and use TFTP on your camera.
 
 === FTP ===
 The preinstalled Linux image contains an FTP server that allows access to the whole root file system. It can be accessed with the FTP client of your choice. 
@@ -90,5 +90,5 @@ To get a file from the board, type:
 The password that has to be supplied is the root password (same as for SSH access).
 
 == Micro-SD Card ==
-Micro-SD cards are supported since the uClinux version v2.0. A detailed description how to use such a card can be found in the [[Users Guide/Using uClinux#SD-Card|uClinux Users Guide]].
+Micro-SD cards are supported since the uClinux version v2.0. A detailed description how to use such a card can be found in the [[Users Guide/Using uClinux#wiki-SD-Card|uClinux Users Guide]].
 

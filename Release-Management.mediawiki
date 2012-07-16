@@ -55,7 +55,7 @@ New Minor versions of the framework are released regularly or exceptionally on a
 * Update the [[Downloads]] page in the wiki by adding your new version
 
 === Release new Major version ===
-* Do all the things described in [[Release Management#Release new Minor version]]
+* Do all the things described in [[Release Management#wiki-Release_new_Minor_version]]
 * Migrate all bundled applications to the changes in the framework and make a new release version.
 * Document the migration process for the end-users.
 

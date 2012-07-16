@@ -29,7 +29,7 @@ In Windows XP, this can be done as follows:
 * Click [OK] to close the configuration windows
 * Connect  the leanXcam to a power plug and connect the Ethernet cable between leanXcam and your computer. It might take 60 to 90 seconds for the leanXcam to start up and connect to the Ethernet.
 * Now, you can open a browser and enter the address of your leanXcam (192.168.1.10) to get your first picture from the camera!
-* If you loose internet connection on your host computer when connecting to the leanXcam: Your internet connection (e.g. WLAN) might use the same IP address as leanXcam. Then change the IP address of the leanXcam as described [[Users Guide/Using uClinux#U-Boot environment variables | here]], e.g. to 192.168.2.10.
+* If you loose internet connection on your host computer when connecting to the leanXcam: Your internet connection (e.g. WLAN) might use the same IP address as leanXcam. Then change the IP address of the leanXcam as described [[Users Guide Using uClinux#wiki-U-Boot_environment_variables | here]], e.g. to 192.168.2.10.
 * After you worked with leanXcam, you might want to set back the IP address to Obtain IP address automatically in the last window in order to connect to a DHCP server or your gateway
 
 

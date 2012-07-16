@@ -64,7 +64,7 @@ This section gives a brief quickstart on how to do this. For more detailed infor
 Consequently, to change the user-space configuration, use:
  uclinux$ make config_menuconfig
 Both will bring up a selection dialog which allows you to tick on or off the different options.
-* After making your changes, recompile uImage with 'make', and, if successful, try it out on your camera. Since overwriting your operating system without knowing if it is going to work is risky, it might be wise to try out the new image by [[Users Guide/Using uCLinux#Making the camera boot over the network|making the camera boot over TFTP]] from your host PC. 
+* After making your changes, recompile uImage with 'make', and, if successful, try it out on your camera. Since overwriting your operating system without knowing if it is going to work is risky, it might be wise to try out the new image by [[Users Guide/Using uCLinux#wiki-Making_the_camera_boot_over_the_network|making the camera boot over TFTP]] from your host PC. 
 * If you would ever like to go back to the default configuration, simply discard all configuration changes and reconfigure the target board:
  uclinux$ make distclean
  uclinux$ make SCS/BF537_LEANXCAM_config

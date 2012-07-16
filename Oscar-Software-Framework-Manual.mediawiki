@@ -25,6 +25,6 @@
 ** [[Oscar Software Framework Manual Vision Module|<b>vis</b>: Vision Module]]
 ** [[Oscar Software Framework Manual Hierarchical State Machine|<b>hsm</b>: Hierarchical State Machine]]
 ** [[Oscar Software Framework Manual General Purpose Input Output Module|<b>gpio</b>: General Purpose Input Output Module]]
-* '''[[Software#Oscar_Template_Applications|Example/Template applications]]'''
+* '''[[Software#wiki-Oscar_Template_Applications|Example/Template applications]]'''
 * [[Oscar Software Framework Manual Upgrading Oscar|Upgrading your application to a new version of Oscar]]
 

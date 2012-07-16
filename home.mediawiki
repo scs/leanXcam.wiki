@@ -21,11 +21,11 @@ Be sure to regularly check out the [http://leanxcam.origo.ethz.ch/blog Blog] pag
 == Overview ==
 [[/images/leanXcam-case-and-board2_small.jpg|LeanXcam]]
 
-The [[Hardware#leanXcam|leanXcam]] is an intelligent camera running uClinux on an Analog Devices Blackfin DSP ADSP BF-537 with 500 MHz. The camera has a global shutter CMOS-Sensor with WVGA (752x480) resolution and up to 60 frames/s. The [[Hardware#leanXcam|leanXcam]] is available with a color or a monochrome sensor from this [http://www.systronics.ch/eng/vision-systems_76674.shtml Web Shop]. More technical information can be found in the [http://www.scs-vision.ch/download/leanxcam/20100610_SCS_leanXcam_datasheet_E.pdf leanXcam Datasheet].
+The [[Hardware#wiki-leanXcam|leanXcam]] is an intelligent camera running uClinux on an Analog Devices Blackfin DSP ADSP BF-537 with 500 MHz. The camera has a global shutter CMOS-Sensor with WVGA (752x480) resolution and up to 60 frames/s. The [[Hardware#wiki-leanXcam|leanXcam]] is available with a color or a monochrome sensor from this [http://www.systronics.ch/eng/vision-systems_76674.shtml Web Shop]. More technical information can be found in the [http://www.scs-vision.ch/download/leanxcam/20100610_SCS_leanXcam_datasheet_E.pdf leanXcam Datasheet].
 
 The leanXcam is running an adapted version of Linux, called [http://www.uclinux.org uClinux], optimized for use on a DSP. The distribution contains many of the well-known Linux tools and applications and is distributed under the [http://www.gnu.org/copyleft/gpl.html GPL].
 
-This project develops and maintains the [[Oscar Software Framework Manual/Description|Oscar Software Framework]], which allows the programmer to easily access the hardware of the [[Hardware#leanXcam|leanXcam]] and provides many useful tools that make application development on the camera a lot easier. The software framework and accompanying template applications are licensed under the [http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU Lesser General Public License, version 2.1]. All documentation and specifications are distributed under the [http://creativecommons.org/licenses/by-sa/2.0/ Creative Commons Attribution-Share Alike 2.0 License].
+This project develops and maintains the [[Oscar Software Framework Manual/Description|Oscar Software Framework]], which allows the programmer to easily access the hardware of the [[Hardware#wiki-leanXcam|leanXcam]] and provides many useful tools that make application development on the camera a lot easier. The software framework and accompanying template applications are licensed under the [http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU Lesser General Public License, version 2.1]. All documentation and specifications are distributed under the [http://creativecommons.org/licenses/by-sa/2.0/ Creative Commons Attribution-Share Alike 2.0 License].
 
 The board schematics, layout and components are also published in the '''[[Downloads|Download]]''' area and are licensed under an open source hardware license.
 
@@ -83,7 +83,7 @@ Does your application require some adaptations to the leanXcam? Maybe you need a
 Do you have a complex vision problem you are not sure how to solve? Does your code on the leanXcam not meet the performance requirements? Our vision experts have years of experience in tackling advanced vision problems and our DSP specialists are happy to help you reach your implementation goals. [http://www.scs-vision.ch/en/leanxcam/service.html Contact us here].
 
 ===Training/Workshops===
-[http://www.scs-vision.ch/en/index.html Supercomputing Systems] regularly hosts Workshops teaching basic skills for developing on the [[Hardware#leanXcam|leanXcam]] as well as advanced courses treating a select topic in more depth. Subscribe to the [[leanXcam User Group]] mailing list to be notified of upcoming events. We also offer problem-specific consulting on request.
+[http://www.scs-vision.ch/en/index.html Supercomputing Systems] regularly hosts Workshops teaching basic skills for developing on the [[Hardware#wiki-leanXcam|leanXcam]] as well as advanced courses treating a select topic in more depth. Subscribe to the [[leanXcam User Group]] mailing list to be notified of upcoming events. We also offer problem-specific consulting on request.
 
 <br />
 [[/images/scs-logo.gif|center|400px]]

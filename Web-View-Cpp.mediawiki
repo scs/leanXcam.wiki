@@ -7,7 +7,7 @@ With a browser you can see a live image stream from the leanXcam:
 
 
 == Dependencies ==
-* uClinux v2.0-p1 or higher (how to find out the currently installed version and how to update uClinux you find in the [[Users Guide Using uClinux#Installed_uClinux_version|uClinux users guide]])
+* uClinux v2.0-p1 or higher (how to find out the currently installed version and how to update uClinux you find in the [[Users Guide Using uClinux#wiki-Installed_uClinux_version|uClinux users guide]])
 * Oscar v2.1 or higher
 * OSC-CC module [[LeanCV]]
 Get the packages on the [[Downloads]] page.
@@ -40,7 +40,7 @@ Choose for every module in Osc-CC whether you want to enable it. For Web-View-Cp
 
 Now your application is configured and you should see the necessary steps to compile the application on the output:
 
-If you enabled OpenCV then make sure it is [[OpenCV#Configuration_.26_compilation|compiled]]. You can do that with:
+If you enabled OpenCV then make sure it is [[OpenCV#wiki-Configuration_.26_compilation|compiled]]. You can do that with:
  $ make opencv
 Build the Oscar Framework:
  $ make oscar
@@ -73,7 +73,7 @@ Copy the application to the leanXcam:
  $ make deploy
 This command first creates the web-archive <code>www.tar.gz</code> with the html files and the cgi application. Together with the main application and the <code>run.sh</code> script, it will be sent to the LeanXcam to the folder <code>/mnt/app/<APP_NAME>.app</code>.
 <br>
-Now you can [[Users Guide Board connectivity#Login|login]] to your leanXcam with telnet or ssh and execute the application manually by starting the <code>run.sh</code> script. Another way is to directly execute the application:
+Now you can [[Users Guide Board connectivity#wiki-Login|login]] to your leanXcam with telnet or ssh and execute the application manually by starting the <code>run.sh</code> script. Another way is to directly execute the application:
  $ make run
 The <code>run.sh</code> script first terminates the application if it is already running. Then it extracts the html files to the webserver's root directory <code>/home/httpd</code> and starts the application.
 

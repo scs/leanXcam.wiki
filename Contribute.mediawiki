@@ -1,5 +1,5 @@
 == Oscar and template applications ==
-If you found a bug in either the [[Oscar Software Framework Manual Description|Oscar Software Framework]] or one of the accompanying [[Software#Template Applications|Template Applications]] and know how to fix it, please be so kind as to share your improvement with the world. Simply send the patch by [[Contribute#wiki-Contact|E-Mail]] and we will see to it being incorporated in the source code.
+If you found a bug in either the [[Oscar Software Framework Manual Description|Oscar Software Framework]] or one of the accompanying [[Software|Template Applications]] and know how to fix it, please be so kind as to share your improvement with the world. Simply send the patch by [[Contribute#wiki-Contact|E-Mail]] and we will see to it being incorporated in the source code.
 The same holds true for new or improved functionality. Everything will have to be reviewed before being accepted. Please note that there apply strict guidelines to coding style and documentation level in the [[Oscar Software Framework Manual/Description|Oscar Software Framework]].
 
 == Applications, hardware plans, documentation, drivers ==
