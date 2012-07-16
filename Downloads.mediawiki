@@ -172,7 +172,8 @@
 |}
 
 == System ==
-<span style="color:red">'''Careful: When up- or downgrading Linux the matching [[Users Guide Development#Toolchain|Toolchain]] (cross-compiler) MUST also be installed to compile all applications for that operating system.'''</span>
+<span style="color:red">'''Careful: When up- or downgrading Linux the matching
+[[Users Guide Development#wiki-Toolchain|Toolchain]] (cross-compiler) MUST also be installed to compile all applications for that operating system.'''</span>
 {| class="wikitable" border="1px solid darkgray" cellpadding="2" width=100%
 |-
 !  Name 
