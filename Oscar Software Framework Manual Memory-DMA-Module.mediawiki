@@ -10,8 +10,8 @@ The DMA chains support 2D operation and consist of chains of several moves which
 Uses the onboard DMA controller of the Blackfin DSP. Specifically, it reserves the source and destination channel of the second Memory DMA (<tt>MDMA_S1</tt> and <tt>MDMA_S2</tt>).
 
 === Dependencies ===
-* [[Oscar Software Framework Manual/Logic Module|log]]: For logging.
-* [[Oscar Software Framework Manual/Support Module|sup]]: For cache coherency functions.
+* [[Oscar Software Framework Manual Logic Module|log]]: For logging.
+* [[Oscar Software Framework Manual Support Module|sup]]: For cache coherency functions.
 
 === Usage ===
  void *hChain; /* Handle to the DMA chain. */
