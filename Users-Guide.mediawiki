@@ -8,8 +8,8 @@ Keep in mind that when developping the leanXcam you have actually 2 Linux machin
 All the compiling and so on is done on the VirtualBox machine. After compiling, you copy the compiled program to the leanXcam and run it on the camera.
 
 == Table of contents ==
-* [[Users Guide/Board connectivity|Board connectivity]]
-* [[Users Guide/Using uClinux|Using uClinux]]
-* [[Users Guide/Development|Development]]
-* [[Users Guide/Git Tutorial|Git Tutorial]]
+* [[Users Guide Board connectivity|Board connectivity]]
+* [[Users Guide Using uClinux|Using uClinux]]
+* [[Users Guide Development|Development]]
+* [[Users Guide Git Tutorial|Git Tutorial]]
 
