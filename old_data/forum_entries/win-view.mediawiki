@@ -1,0 +1,14 @@
+Hallo an alle,
+
+habe leichte Anlaufschwierigkeiten und  bin für ein paar Tipps dankbar 
+
+Ich möchte die LeanXcam für eine Anwendung in meiner Diplomarbeit nutzten.
+Habe das tutorial durchgespielt und versuche jetzt das Wissen in dem win-viewer anzuwenden.
+In dem App-Template gibt es ja bereits einen Einsprung-Punkt für eigenen Code.
+Funktion MainState_CaputerColor() -> FRAMEPAR_EVT -> ProcessFrame().
+
+Kann der gleiche Einsprung-Punkt in der win-view Anwendung genutzt werden.
+
+Danke im Voraus
+
+Roman

@@ -1,0 +1,1 @@
+what does a green/red/off status led-mean in the software as shipped with a brand new leanXcam?

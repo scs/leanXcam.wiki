@@ -1,0 +1,7 @@
+Hello!Since the description is not enough clear,I want to ask some questions about saving a image.
+
+1.I want to take a photo and save it to the SD-card,it seems that the function OscBmpWrite(const struct OSC_PICTURE  *pPic,const char *strFileName)is the best way to do it.
+  Can I use this function and the 'strFileName' contains the path? Are there any better solution to deal with it?
+
+2.I read a article about saving image,it mention that saving image in the flash will be too slow that may call a collapse.
+   Are there any experiments can provide some data that in which speed the camera can handle in this situation (capture and save the image in the SD-card or flash).

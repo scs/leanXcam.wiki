@@ -1,0 +1,6 @@
+Would it be possible to get an iso image of the ubuntu SDK, so I can install this directly on my computer instead of running it in a virtual machine on VirtualBox? It runs a bit slow (and especially, everything else runs a bit slow) with VirtualBox open.
+
+Alternatively, which packages are needed for the SDK?
+openCV, eclise (or other IDE), and?
+
+thanks in advance

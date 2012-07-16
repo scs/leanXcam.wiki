@@ -1,0 +1,28 @@
+Hi,
+
+i have a problem with debayering the raw-image in the web-view-cpp.
+I just placed the lcvDebayerGray-function into the DoProcess-method and always
+get :
+<code>
+/home/oscar/osc-cc/modules/leancv/debayer.c:40: undefined reference to `__DebayerBilinearBGR'
+collect2: ld returned 1 exit status
+</code>
+I recompiled and reconfigured the whole project without any results.
+Is the IplImage in the DoProcess-Method already debayered?
+It would be great if someone could help me :-)
+<code>
+int CImageProcessor::DoProcess(IplImage** image) {
+	
+	if(!image || !*image) return(EINVALID_PARAMETER);
+	
+	IplImage* img=*image;
+
+	//do something with img
+   lcvDebayerGray(img, ROW_BGBG, workingCopy);
+	
+	
+	return(SUCCESS);
+}
+</code>
+
+Johan

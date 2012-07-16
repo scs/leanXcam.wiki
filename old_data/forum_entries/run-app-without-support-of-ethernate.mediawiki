@@ -1,0 +1,6 @@
+    I just want to know how can i run my application in leanxcam without support of ethernet.
+    When i connect the thernate cable and start camera my application runs properly. But
+when i removed ethernate cable and start camera it dosent get start. in my application 
+there is no any socket function.i use simple image capture and generate one gpio output. 
+plz help me to solve my problem.
+

@@ -1,0 +1,104 @@
+When I run my application I get this result:
+<code>
+root:/mnt/app> ./run.sh
+Killing other instances of the application ...
+Running the application...
+0: 1167619499
+Encoding JPEG image ...
+Illegal instruction
+The application quit with an exit status of 132.
+root:/mnt/app> 
+</code>
+I can't see exactly what is wrong with my call to OscJpgEncode, so you get the complete source here:
+<c>
+#include <time.h>
+#include <unistd.h>
+
+#include <oscar.h>
+
+#define WIDTH  752
+#define HEIGHT 480
+#define IMAGE_COUNT 300
+
+#define FRAME_COUNT 2
+#define TEST_IMAGE_FN "test.bmp"
+
+int main(int argc, char ** argv) {
+   OSC_ERR   Status;
+   int       Index;
+   uint8_t   Frame_Buffer[FRAME_COUNT][WIDTH * HEIGHT]; /* The frame buffers used. */
+   uint8_t   Buffer_IDs[FRAME_COUNT]; /* The frame buffer IDs of the frame */
+   uint8_t * Current_Image;
+   uint8_t   Colour_Image_Buffer[(int)((WIDTH + 1) / 2) * (int)((HEIGHT  + 1)/ 2) * 3];
+   uint8_t   JPEG_Buffer[sizeof(Colour_Image_Buffer)];
+   uint8_t * End_Of_JPEG_Buffer;
+
+   struct OSC_PICTURE Bayered_Image;
+   struct OSC_PICTURE Colour_Image;
+
+   Status = OscCreate(&OscModule_cam, &OscModule_gpio, &OscModule_jpg, &OscModule_vis);
+   if (Status != SUCCESS) { printf("OscCREATE failed.\n"); return 1;};
+
+   Status = OscLogSetConsoleLogLevel(INFO);
+   if (Status != SUCCESS) { printf("OscLogSetConsoleLogLevel failed.\n"); return 1; };
+   Status = OscLogSetFileLogLevel(WARN);
+   if (Status != SUCCESS) { printf("OscLogSetFileLogLevel failed.\n"); return 1; };
+
+#if defined(OSC_HOST) || defined(OSC_SIM)
+   {
+      void * hFileNameReader;
+
+      Status = OscFrdCreateConstantReader(&hFileNameReader, TEST_IMAGE_FN);
+      if (Status != SUCCESS) { printf("OscFrdCreateConstantReader failed.\n"); return 1; };
+      Status = OscCamSetFileNameReader(hFileNameReader);
+      if (Status != SUCCESS) { printf("OscCamSetFileNameReader failed.\n"); return 1; };
+   }
+#endif /* OSC_HOST or OSC_SIM */
+
+   Status = OscCamPresetRegs();
+   if (Status != SUCCESS) { printf("OscCamPresetRegs failed.\n"); return 1; };
+   Status = OscCamSetAreaOfInterest(0, 0, WIDTH, HEIGHT);
+   if (Status != SUCCESS) { printf("OscCamSetAreaOfInterest failed.\n"); return 1; };
+
+   for (Index = 0; Index < FRAME_COUNT; Index++) {
+      Status = OscCamSetFrameBuffer(Index, sizeof Frame_Buffer[Index], Frame_Buffer[Index], TRUE);
+      if (Status != SUCCESS) { printf("OscCamSetFrameBuffer failed.\n"); return 1; };
+      Buffer_IDs[Index] = Index;
+   }
+   Status = OscCamCreateMultiBuffer(FRAME_COUNT, Buffer_IDs);
+   if (Status != SUCCESS) { printf("OscCamCreateMultiBuffer failed.\n"); return 1; };
+
+   Status = OscSimInitialize();
+   if (Status != SUCCESS) { printf("OscSimInitialize failed.\n"); return 1; };
+   for (Index = 0; Index < IMAGE_COUNT; Index++) {
+      printf("%d: %d\n", Index, (int)(time(NULL)));
+      Status = OscCamSetupCapture(OSC_CAM_MULTI_BUFFER);
+      if (Status != SUCCESS) { printf("OscCamSetupCapture failed.\n"); return 1; };
+      Status = OscGpioTriggerImage();
+      if (Status != SUCCESS) { printf("OscGpioTriggerImage failed.\n"); return 1; };
+      Status = OscCamReadPicture(OSC_CAM_MULTI_BUFFER, &Current_Image, 0, 0);
+      if (Status != SUCCESS) { printf("OscCamReadPicture failed.\n"); return 1; };
+
+      Bayered_Image.data   = &Current_Image;
+      Bayered_Image.width  = WIDTH;
+      Bayered_Image.height = HEIGHT;
+
+      Colour_Image.data   = &Colour_Image_Buffer;
+
+      Status = OscVisFastDebayerBGR (&Bayered_Image, &Colour_Image);
+      if (Status != SUCCESS) { printf("OscVisFastDebayerBGR failed.\n"); return 1; };
+
+printf("Encoding JPEG image ...\n");
+      End_Of_JPEG_Buffer = OscJpgEncode (&Colour_Image,
+                                         JPEG_Buffer,
+                                         1024);
+printf("done.\n");
+
+      Status = OscSimStep();
+      if (Status != SUCCESS) { printf("OscSimStep failed.\n"); return 1; };
+   }
+
+   Status = OscDestroy();
+   if (Status != SUCCESS) { printf("OscDestroy failed.\n"); return 1; };
+}
+</c>

@@ -1,0 +1,13 @@
+Hello,
+
+I would like to use the leanXcam to collect data synchronously from an I2C device at 1 ms intervals.  I would like to collect this data for a duration of several hours at a time.
+
+One way to do this that I can think of is to speed up the system timer from the default rate of 250 Hz to 1000 Hz, and then use the Linux kernel's timer API to schedule I2C reads.
+
+Another way is to use the Blackfin's general-purpose timers.
+
+Which of the above timing mechanism's would you recommend using here?
+
+
+Thanks,
+MP

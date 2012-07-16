@@ -1,0 +1,21 @@
+Hello!
+
+Now I try to compile my own u-boot.ldr, however, some problems happen. 
+
+I use the command in the terminal: 
+
+make bf537-leanxcam_config
+
+It shows:
+
+rm: cannot remove `board/*/config.tmp': Protocol error
+
+rm: cannot remove `board/*/*/config.tmp': Protocol error
+
+make: *** [unconfig] Error 1
+
+What's wrong!
+
+Best regards!
+
+luoanlin

@@ -1,0 +1,14 @@
+Hi, Now I intall the newest version of leanXcam SDK, but I can't connect the leanXcam with the method of 'telnet'.
+
+<code>
+oscar@oscar:~$ telnet 192.168.1.10
+Trying 192.168.1.10...
+telnet: Unable to connect to remote host: Network is unreachable
+</code>
+I can connect the leanXcam using the old SDK.
+
+What's wrong? 
+
+Thank you very much!
+
+luoanlin

@@ -1,0 +1,4 @@
+hello all,
+in my graduation project befor we got leanXcam we start to write code with opencv.. and now we should convert this code to run on camera .. so, can we deal directly by opencv with the camera ?and if not , are there in oscar library functions that can help us to subtract two image from each other and also convert image RGB to gray or YUV it's a simple functions from our project as an example ,, but i need to know more details if realy there are this functions as opencv or not ..
+and from where can i read about those functions?
+thank you :)

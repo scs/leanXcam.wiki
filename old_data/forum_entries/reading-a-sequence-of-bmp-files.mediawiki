@@ -1,0 +1,5 @@
+Hi,
+
+Using the Host mode, one Test image can be defined, but is there an easy method to read and process a sequence of bitmaps (in my case about 100 pictures)?
+
+Regards, Tobias

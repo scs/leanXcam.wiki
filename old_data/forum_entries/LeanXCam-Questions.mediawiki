@@ -1,0 +1,16 @@
+I am considering this wonderful tool for a pet project of mine. Couple of questions hope the masters here can help me out with. 
+
+- I will use this camera in Slave Mode and we will take only a very short time period single shot. Exposure time can be between 2mSec and 10mSec. 
+
+The questions I have are:
+
+- HDR Mode: Could this be used in a single frame slave mode?
+
+- In slave mode: 
+* Similar to Simulatenous Master mode can I start a secondary exposure during the read out?
+
+* If the answer is yes to the previous question, does the system use a rolling shutter mechanism and starts integrating for the pixels that are read out or is there secondary analog buffer where the second exposure is stored? [i.e. could I use this camera to take two very fast pictures or not?]
+
+* What is the usual exposure time on a bright daylight?
+
+

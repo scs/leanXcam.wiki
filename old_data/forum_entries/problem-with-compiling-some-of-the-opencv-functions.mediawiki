@@ -1,0 +1,24 @@
+HI
+
+I have problem with compilation my application witch use opencv library. Some functions are working properly but some not for example:
+hist = cvCreateHist( 1, hist_size, CV_HIST_ARRAY, ranges, 1 ); 
+
+when I compile function cvCreateHist (in line above) I have an error:
+
+make: *** [app_target] Error1
+
+The second question is , when I put in my program some function to print a line on image 
+(For example  command cvLine(image, cvPoint(10,20), cvPoint(40,60), CV_RGB(255,0,0), 1);)
+
+I have error in leanxcam:
+
+IPC Request:GetImageInfo
+IPC Request:GetImage_1
+
+OpenCV Error: Bad flag (parameter or structure field) (Unrecognized or unsupported array type) in cvGetMat, file cxcore/cxarray.cpp, line 2470
+terminate called after throwing an instance of 'cv::Exception'
+Abort
+The application quit with an exit status of 134.
+
+thanks in advance 
+Jakub Cie?luk

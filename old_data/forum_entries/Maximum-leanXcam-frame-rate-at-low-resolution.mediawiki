@@ -1,0 +1,6 @@
+The leanXcam is specified for 60fps at full frame (752x480) resolution.
+Is there any data about the maximum frame rate for smaller ROI, and what is the smallest ROI available ?
+
+Thanks a lot, 
+
+Fabien.

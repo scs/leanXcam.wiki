@@ -1,0 +1,3 @@
+Since the leanXcam community has turned out to be very international, we are now also thinking about offering our popular [http://www.scs-vision.ch/en/leanxcam/workshop.html leanXcam workshops] in English. Before we can fix a date though, we need to get a feeling for how many people might be coming to such an event. Check out the [http://www.scs-vision.ch/download/leanxcam/leanXcam-workshop_Nov-2009_en.pdf english workshop flyer] and write us an E-Mail if you would be interested in coming to Switzerland to learn how to develop on the leanXcam first-hand. 
+
+P.S.: We might also be able to work something out for groups who would prefer us visiting them instead of vice-versa.

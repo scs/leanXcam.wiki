@@ -1,0 +1,11 @@
+hallo zusammen,
+
+ich versuche gerade, die image acquisition aus main.c herauszunehmen und direkt im process_frame.c anzusteuern. dies ist mir so halb gelungen: jedes mal, wenn das programm durchläuft, wird das kamerabild gelesen (funktioniert also). jedoch möchte ich eine funktion definieren, die es mir ermöglicht, an mehreren stellen im programm ein bild zu machen. ich habe versucht, eine void-fuktion zu schreiben, die all die befehle enthält, die ohne definierte funktion (also lediglich die paar zeilen am anfang des programms, welche für das bildermachen zuständig sind) da stehen. dies gibt mir folgenden fehler:
+
+label '_osc_internal_top_' used but not defined.
+
+dieser erscheint bei OscCall( OscCamSetupCapture, 0) und OscCall( OscGpioTriggerImage).
+
+besten dank für die hilfe!
+
+daniel

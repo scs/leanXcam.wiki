@@ -1,0 +1,15 @@
+Hi
+
+Today I tried to boot the leanXcam VBox image from an USB Stick (leanXcam SDK.vmdk). I simply added a new machine to VBOX and pointed it to boot from the file on the USB stick.
+
+Linux booted but had loads of File I/O Errors which made it to remount the root partition as readonly. This prevented X from coming up.
+
+After changing the Harddisk controller to SATA in VBOX, everything works fine (and very fast!).
+
+<b>Update: It did not really work :-( After 20minutes linux switched back to readonly mode because of write errors </b>
+
+Any suggestions?
+
+Cheers, 
+
+Reto

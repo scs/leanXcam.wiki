@@ -1,0 +1,9 @@
+hallo zusammen,
+
+ich versuche gerade herauszufinden, wie man die i2c-pins ansteuert (um einen PCF8574 zu bedienen). 
+kann mir jemand weiterhelfen? oder mir sagen, wo in der documentation die infos über i2c versteckt sind? 
+oder gehört i2c in die gpio-kategorie, hat aber andere pin-nummern als die pins in den beispielen?
+
+vielen dank!
+
+daniel

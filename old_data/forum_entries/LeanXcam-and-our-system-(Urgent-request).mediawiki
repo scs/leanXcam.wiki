@@ -1,0 +1,36 @@
+Dears,
+
+I am a TA, Faculty of Computer and Information Sciences, Ain Shams university.
+We have purchased LeanXcam as one of successful tools for making Computer Vision System work standalone anywhere.
+
+We have a simple computer vision system that passes through 3 stages.
+
+1) Foreground Detection: output is binary image where white is te foreground while black is the background.
+
+2) Contour extraction : extract boundaries of white objects in the binary image O(N), where N is  number of pixels in the image.
+
+3) simple action recognition: O(K) algorithm that run on each extracted object, where K is the number of points of the contour surrounding the object.
+
+we have migrated most of the source code.
+we are testing the output the first stage (Foreground Detection)
+we are trying now to see the output of simple foreground detection by subtracting the the current frame from  
+background. if the absolute difference is greater than certain threshold,the pixel will be recognized as foreground(white) , else it will be set as background(black)
+
+we have faced two problems.
+
+1)we don know why pixel value changes its value around 10 up/down,however the scene is not changed (no new object is inserted or removed)
+
+2)we have performance problem it takes about 300ms to process each frame for that simple piece of code.
+
+Attached is the piece of code, that we are trying at the moment.
+
+Waiting for your help, Kindly please try to respond to us ASAP we have only less than two weeks to deliver the migrated version on LeanXcam.
+Thanks.
+
+Best Regards,
+Mohamed Hamdy,
+Cell: +20106774875,
+Teaching Assistant,
+Faculty of Computer and Information Sciences,
+Ain Shams university,
+Abbassia, Cairo, Egypt.

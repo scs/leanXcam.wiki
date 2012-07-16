@@ -1,0 +1,3 @@
+As a fun little demo of leanXcam's web capabilities one can now access a [http://togg.leanXcam.org live stream of the foosball table] in the break room of the office of [http://www.scs.ch Supercomputing Systems AG]. Expect the most activity in the early afternoon (GMT+1), when everyone takes their break for an intense match of table soccer.
+
+This service of course also works on mobile phones with internet capabilities. A mobile version with a lower refresh rate and therefore less bandwidth requirements can be accessed [http://togg.leanXcam.org/index_mobile.html here].

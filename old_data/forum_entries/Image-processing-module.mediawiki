@@ -1,0 +1,16 @@
+Hello,
+
+i'm a integrator of vision systems. I'm evaluating the leanXcam intelligent camera to use it in my applications.
+What normally i need is a camera that include function to acquire images, to process them and to display the results.
+
+i have some question regarding the Oscar framework image processing and display functions.
+
+1) wich functions are included in the module? Example Binarization, Edge extraction, Blob analisy, Line find, etc.
+   Do you have a list please of main functions? 
+
+2) do the framework include functions to display in a remote PC through Ethernet, images with in Overlay some blob areas coulored and some box rapresenting the zone of inspection with diferent colours (like rectangle, circles, lines)?
+
+Thank'you very much for your support.
+
+Best regards,
+                       Lupen

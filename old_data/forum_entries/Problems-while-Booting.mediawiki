@@ -1,0 +1,18 @@
+Hallo zusammen,
+
+ich arbeite an einer LeanXcam, die gemeinsam mit einem Sensor der kontiniuierlich ein daten via RS232 sendet, betrieben wird.
+Der Sensor beginnt unmittelbar nach dem Einschalten der Versorgungsspannung zu senden. 
+
+Das scheint den Bootvorgang erheblich zu stören. Wenn der Sensor bereits beim Bootvorgang angeschlossen ist, erhalte ich keinen Zugriff auf den Ethernet Port. Auch die rote Signal LED, welche anzeigt dass eine Applikation läuft, erlischt nicht. Ich vermute das Board hängt sich bereits beim Booten auf.
+Wenn der Sensor erst nach dem Booten angeschlossen bzw. mit Spannung versorgt wird, laufen sowohl die LeanXcam als auch die Applikation einwandfrei.
+
+Ich suche nun nach anderen Möglichkeiten um dieses Problem zu lösen, als den Sensor über einen der IO Ports einzuschalten. 
+Kann man den RS232 Port während des Bootvorganges deaktivieren?
+
+Ich arbeite übrigends das erste Mal mit einer LeanXcam und uclinux und bin generell noch ein Programmier-Neuling.
+Bitte verzeiht mir daher, dass ich vielleicht die eine oder andere "blöde" Frage stellen muss.
+
+MFG
+
+
+PS.: Ich kann das Ganze natürlich auch auf Englisch schildern, wenn nötig bitte einfach sagen.

@@ -1,0 +1,12 @@
+Hi, Markus!
+
+Is it possible to configure the following behavior with external flash:
+- delay between trigger to external flash and the moment when the camera start to capture (it can take some time for powerful flash to warm up);
+- invert trigger signal.
+
+I see the methods OscGpioConfigSensorLedOut() and OscCamConfigSensorLedOut() but there is nothing about the delay.
+
+May be it's not possible with the Framework but you know a way how to configure this behavior with low-level programming?
+
+Best regards,
+Andrey

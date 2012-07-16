@@ -1,0 +1,13 @@
+Hi altogether ! 
+
+can anyone explain how to access to the RS232 inteface over the browser ?
+i want to expand the webview example with 4 buttons, when i press one of the 4 buttons over the browser then leanXCam should send over the rs232 interface one byte oder two bytes to my device which is connected to my cam ! 
+
+
+
+thank for your helps 
+
+
+drbrain 
+
+

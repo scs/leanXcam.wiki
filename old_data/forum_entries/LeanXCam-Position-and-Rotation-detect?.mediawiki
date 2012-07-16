@@ -1,0 +1,7 @@
+Hello,
+
+I've got a System with a conveyer and a leanXcam which should detect all objects on the conveyer. 
+Is it possible to detect the Position of an Object?
+I want to get the angle of about 5 objects at the same time with a resolution of about 1 degree.
+I also want to do that without any PC, only the leanXcam and a PLC.
+Are there already any solutions?

@@ -1,0 +1,19 @@
+Hi,
+
+ I've installed the SDK 3.0 on my computer and I download the Oscar framework 2.1, Osc-cc and the last version of web view cpp.
+
+
+ I follow the guide and I deploy the application on my computer (the host). However, when I launch app_host, I've this message:
+
+OscGpioWrite: No file descriptor for pin 6 found. This probably means that this GPIO is not available on your hardware platform.###  web_view_cpp v1.0  OSCAR v2.1-p1  ###
+OscCamReadPicture(254, 0x0, 0, 0): Invalid parameter!
+
+ And there's nothing on localhost page.
+
+ Please help me to find a solution.
+
+ Best Regards,
+
+ Stormtrooper
+
+  

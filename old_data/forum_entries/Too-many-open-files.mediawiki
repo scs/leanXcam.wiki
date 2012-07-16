@@ -1,0 +1,9 @@
+Hi I change web-view-cpp to work without connection to web, but program stoped with this error. 
+
+ipc.cpp: handleIpcRequests(): Line 104 Error accepting a connection: Too many open files
+The application quit with an exit status of 2.
+ 
+thx for help
+
+Regards 
+Kuba

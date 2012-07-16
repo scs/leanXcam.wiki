@@ -1,0 +1,7 @@
+Hi,
+
+Is it possible to start readout image during the exposure?
+Mat be it's not possible with framework but is possible with sensor manipulation directly?
+
+Kind regards,
+Andrey

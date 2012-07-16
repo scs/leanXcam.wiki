@@ -1,0 +1,19 @@
+Some initial testing seems to indicate that the Oscar framework multi-buffer only allows you to keep up to 8 frames.  Is that intentional?  I was planning to set up a recording of ~300 images directly to RAM, and then worry about compression and image transfer afterwards.  Will I just have to point OscCamSetupCapture at the right buffer myself?  Or is it more complicated than that?
+
+It is my expectation that the following bit of code will record images into the multi-buffer as fast as they can be transfered from the camera.  Is that correct?
+<c>
+   OscCamPresetRegs();
+   OscCamSetAreaOfInterest(0, 0, WIDTH, HEIGHT);
+
+   for (Index = 0; Index < FRAME_COUNT; Index++) {
+      OscCamSetFrameBuffer(Index, sizeof Frame_Buffer[Index], Frame_Buffer[Index], TRUE);
+      Buffer_IDs[Index] = Index;
+   }
+   OscCamCreateMultiBuffer(FRAME_COUNT, Buffer_IDs);
+
+   for (Index = 0; Index < FRAME_COUNT; Index++) {
+      OscCamSetupCapture(OSC_CAM_MULTI_BUFFER);
+      OscCamReadPicture(OSC_CAM_MULTI_BUFFER, &Current_Image, 0, 0);
+   }
+</c>
+(yes, there's more code, but I don't think it is relevant)

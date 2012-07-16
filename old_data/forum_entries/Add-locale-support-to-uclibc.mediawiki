@@ -1,0 +1,6 @@
+Hi,
+
+In order to cross-compile zbar for the leanxcam, I need to have iconv supported by uclibc. A topic on blackfin tells me to add locale support to the config file of uclibc and rebuild it.
+https://docs.blackfin.uclinux.org/doku.php?id=toolchain:buildscript#building_a_toolchain_with_locale_support
+
+But I couldn't find the sources of uclibc on leanxcam's virtual machine. Is the correct way to download uclibc as a source packqge from http://uclibc.org/download.html, configure locale support and build it against the bfin-linux-uclibc target?

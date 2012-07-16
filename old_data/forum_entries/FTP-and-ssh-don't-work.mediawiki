@@ -1,0 +1,17 @@
+Hi!
+
+I've updated the uClinux image, and now I just connect to the camera, but don't transfer files anyway. I can't connect either by ssh, so I have no way to transfer files... Ofcourse I've tried using FTP but nothing...
+Why is this happening?
+
+inetd.conf
+netview stream tcp wait root /bin/netviewd
+shell   stream tcp nowait root /bin/rshd
+ssh     stream tcp nowait root /bin/dropbear -i 2 > /dev/null
+telnet  stream tcp nowait root /bin/telnetd
+~
+
+as I can see here there's nothing about ftp...
+
+Thanks
+
+Amaia

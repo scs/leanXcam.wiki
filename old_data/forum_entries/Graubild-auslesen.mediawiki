@@ -1,0 +1,33 @@
+Guten Tag
+
+Was muss ich bei diesen Programmzeilen ändern, um ein Array zu erhalten, dass nur die Grauwerte des jeweiligen Pixels (also 3mal weniger Werte) enthält und dieses Graustufenbild dann abspeichert?
+Momentan enthält das Array die Farbwerte, die ich aber nicht benötige. Meine Bildauswertung muss nur mit Grauwerten umgehen können.
+
+main.c
+-----------------------------------------------------------------
+/* Initialize picture structures */
+	data.pictureGrey.data = data.u8GreyImage;
+	data.pictureGrey.width = OSC_CAM_MAX_IMAGE_WIDTH;
+	data.pictureGrey.height = OSC_CAM_MAX_IMAGE_HEIGHT;
+	data.pictureGrey.type =   OSC_PICTURE_GREYSCALE;
+
+	data.pictureColor.data = data.u8ColorImage;
+	data.pictureColor.width = OSC_CAM_MAX_IMAGE_WIDTH;
+	data.pictureColor.height = OSC_CAM_MAX_IMAGE_HEIGHT;
+	data.pictureColor.type =  OSC_PICTURE_BGR_24;
+
+	err = OscCamReadPicture( 0, &pCurRawImg, 0, CAMERA_TIMEOUT);
+------------------------------------------------------------------
+process_frame.c
+------------------------------------------------------------------
+OscCall( OscCamGetBayerOrder, &enBayerOrder, 0, 0);
+
+//Debayern
+OscCall( OscVisDebayer, data.pictureRaw.data, OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_HEIGHT, enBayerOrder, data.pictureColor.data);
+//Rohdaten in Array schreiben
+pImg = (uint8*)data.pictureRaw.data;
+//Bild abspeichern
+OscCall( OscBmpWrite, &data.pictureColor, "/home/httpd/out.bmp~");
+-------------------------------------------------------------------
+
+mfg ueni

@@ -1,0 +1,16 @@
+Hi,
+
+I'm developing an application for LeanXCam with Oscar Framework v1.3-p1 and I'm unable to link OscVisVectorDebayerGrey. The compiler complains that it is not possible to link non-fdpic object with fdpic executable when linking vector_debayer_grey_target_target_sim.o
+
+I've tried with both libosc_target.a and libosc_target_sim.a. 
+
+Here's my command line to compile a file...
+bfin-linux-uclibc-g++ -DOSC_TARGET -I/usr/local/include/opencv -I../Oscar_v1.3-p1/include -I./include -O3 -Wall -c -fmessage-length=0 -mcpu=bf537-0.3 -MMD -MP -MF"src/processcount.d" -MT"src/processcount.d" -o"src/processcount.o" "../src/processcount.cpp"
+
+... and to link the hole project:
+bfin-linux-uclibc-g++ -L/usr/local/lib -L"./libProcessCount/Release" -mcpu=bf537-0.3 -o"processcount" ./src/config.o ./src/configFile.o ./src/log.o ./src/processcount.o ./src/record.o -lhighgui -lcv -lcxcore -lpthread -ldl ../lib/libosc_target.a
+
+It works great with OscVisDebayerGreyscaleHalfSize. Could anyone help?
+
+Thanks in advance,
+Diego.

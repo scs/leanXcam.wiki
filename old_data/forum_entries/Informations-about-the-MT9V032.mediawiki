@@ -1,0 +1,10 @@
+Hello,
+
+ For my project, I need some informations about the leanXcam that I haven't found or may be  didn't see on the datasheet.
+
+I would like to know the spatial resolution and the minimum exposure time of the MT9V032.
+
+ could you help me to find those informations ?
+ 
+thank you
+

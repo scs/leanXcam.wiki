@@ -1,0 +1,10 @@
+
+1. The User Manual for leanXcam_GUI_User_Manual (delivered with the SDK CD-Rom WinViewGUI\leanXcam) is in German, do you have English version of that?
+
+2. I copied the LeanXCam_GUI project to my desktop computer running Windows Vista, and compiled it in VS2008, I did not get any compile error. I changed the camera ip address from default to 192.168.1.101 without problem and also verified by connecting to it using the Web Browser. Then I started the application and set the IP address to 192.168.1.101, which is the leanX camera ip address , using the combobox in the dialog box, then clicked the Start button. The label of the Start button turned to green as expected, but the application failed to connect to the camera. The dialog box constantly showed "Connecting to 192.168.1.101..." in red at the bottom of the window, there is no bitmap shown in the window as shown in the screen shot. Due to the manual is in German, I am not erectly sure what I should do to make leanXcam_GUI project talk to the camera. Please advice.
+
+3. I noticed that the TCP/IP port used in the GUI project is a hard coded number - 29000, but I could not find this info in any of the camera document. Please confirm the port number used in Camera.
+
+Thanks
+
+Huimin

@@ -1,0 +1,20 @@
+Hello!
+I try to compile the u-boot-1.1.6. 
+The steps are the follows:
+<code>
+export BUILD_DIR=/tmp/build
+make distclean
+make bf537-leanxcam_config
+make all
+</code>
+then some problems happened:
+It shows 
+<code>
+/opt/toolchain-bin/bfin-uclinux/bin/bfin-uclinux-ld.real: cpu/blackfin/system_map.o: No such file: No such file or directory
+make: *** [/tmp/build/u-boot] Error 1
+</code>
+I don't know what's wrong. Who can help me?
+thank you!
+
+luoanlin 
+

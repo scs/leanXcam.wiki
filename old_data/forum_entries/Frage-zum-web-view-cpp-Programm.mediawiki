@@ -1,0 +1,51 @@
+Hallo,
+
+ich habe das web-view-cpp Programm als Vorlage für mein Programm genutzt. 
+in "image_processing.cpp" habe ich folgendes Programm:
+    	
+   //do something with img
+ 
+
+   // Debayer raw picture to BGR formated color picture
+ 	struct OSC_PICTURE pic_raw;  // source picture
+ 	pic_raw.data = img->imageData;
+ 	pic_raw.width = img->width;
+ 	pic_raw.height = img->height;
+ 	struct OSC_PICTURE pic_bgr;  // target picture
+ 	pic_bgr.data = m_tmp_img_data;
+ 	OscVisFastDebayerBGR (&pic_raw, &pic_bgr);
+ 	
+   //...................Input nutzen............
+   bool in;
+   OscGpioSetupPolarity(GPIO_IN1, TRUE);
+   OscGpioRead(GPIO_IN1, &in);
+   //............................................
+	
+   int a=0;
+   if (in==true)
+   {
+   OscGpioToggleTestLed();
+   while(a==0)
+   {
+   // Write out the color picture to file
+   pic_bgr.width = pic_raw.width/2;
+   pic_bgr.height = pic_raw.height/2;
+   pic_bgr.type = OSC_PICTURE_BGR_24;
+   OscBmpWrite(&pic_bgr, "/home/httpd/bild.bmp");	
+   a=a+1;
+   }
+   }
+   else
+   {
+   a=0;
+   }
+
+
+folgendes Problem habe ich nun:
+am Input 1 ist ein optischer Sensor angeschlossen, welcher der Kamera ein Signal geben soll, wenn sich ein Teil davor befindet, damit dann ein Bild davon gespeichert wird. Das Teil fährt an der Kamera langsam vorbei, ca. 5 sec. lang gibt der Sensor ein Signal auf den Input.
+Eigentlich möchte ich mit der Variable "int a" erreichen, das nur einmal ein Bild gespeichert wird, nämlich wenn sich das Teil am Anfang befindet.
+Leider klappt das nicht, es wird solange immer wieder ein Bild gespeichert wie der Sensor ein Signal auf IN1 gibt.
+Wird das Programm image_processing.cpp zyklisch immer wieder aufgerufen und dadurch die Variable int a immer wieder auf null gesetzt?
+Wie kann ich erreichen das nur ein Bild am Anfang gespeichert wird?
+
+Vielen Dank.

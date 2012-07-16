@@ -1,0 +1,24 @@
+Hello there ! 
+
+i have two important questions about the webvie example ! 
+
+1)
+i cant find the arguments for picutre resolution ! 
+how can i change the resolution in the webview example? which *.c file oder header file i have to change ? 
+there is no parameters like OSC_CAM_MAX_IMAGE_HEIGHT*OSC_CAM_MAX_IMAGE_WIDTH
+Is it possible to change the resolution through the webinterface ? such as in webview 
+
+2) 
+at the attachment you will find the (webviev example) index.xmtl which i have changed for my Robotic Project 
+but my problem is now i can not anymore change from Colorpicture to Sensorpicture the default setting is Sensorpicture ! 
+where is my mistake  ?
+
+best regards 
+
+Ertan 
+
+
+
+
+
+

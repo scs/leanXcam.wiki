@@ -1,0 +1,1 @@
+can we port this oscar framework to other ARM linux . such port will work .

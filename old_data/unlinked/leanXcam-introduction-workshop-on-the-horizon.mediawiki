@@ -1,0 +1,3 @@
+Learn how to use and develop on the leanXcam yourself! Let yourself be shown a few neat tricks by the developers themselves! It's the best way to get up to speed before starting your own project!
+
+The next leanXcam workshop will take place on Thursday, 23rd Semptember in Zurich, Switzerland. [http://www.scs-vision.ch/en/leanxcam/workshop.html Sign up now!]

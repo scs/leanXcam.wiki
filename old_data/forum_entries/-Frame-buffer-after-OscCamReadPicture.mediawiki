@@ -1,0 +1,90 @@
+Hi!
+
+We are using leanXcam for fast tracking and now we have encountered a problem with the captured picture.
+There is an example for single-buffer schema: We capture images in a black-room without light. If we clear frame buffer with any particular color before OscCamSetupCapture (in this example the color is 128) and after OscCamReadPicture scan the image to find this color, then we can see that the frame buffer is not owerwritten completely. As a result, algorithm founds pixels with color 128.
+
+With multi-buffer schema results are similar. The image for multi-buffer schema is attached.
+
+We have applied the patch v2.0-p3 of uCLinux for leanXcam but without success.
+Sleep for some additional ms wasn't helpful. 
+For different picture size results may differ.
+
+Could you please take a look on our example and give us some advices:
+
+<code>
+#include "oscar.h"
+#include <string.h>
+
+
+#define MAX_TIMECHECKS 256
+#define WaitForTriggerImage 222
+#define CycleTimeCheck 100
+
+uint32 timeCheckStart[MAX_TIMECHECKS];
+uint8 frame[OSC_CAM_MAX_IMAGE_WIDTH*OSC_CAM_MAX_IMAGE_HEIGHT];
+
+void BeginTimeCheck(int id){
+	timeCheckStart[id] = OscSupCycGet();
+}
+
+int EndTimeCheck(int id){
+	return OscSupCycToMicroSecs(OscSupCycGet() - timeCheckStart[id]);
+};
+
+int main(const int argc, const char * argv[])
+{
+
+	uint8 *pCurRawImg = NULL;
+	int readResult;
+	uint16 X = 0;
+	uint16 Y = 0;
+	uint16 Width = 256;
+	uint16 Height = 256;
+	int perLine;
+
+
+	OscCreate(&OscModule_cam,&OscModule_gpio,&OscModule_sup);
+	OscCamPresetRegs();
+	OscCamSetFrameBuffer(0,OSC_CAM_MAX_IMAGE_WIDTH*OSC_CAM_MAX_IMAGE_HEIGHT,frame,TRUE);
+	OscCamSetShutterWidth(1000);
+	OscCamSetAreaOfInterest(X,Y,Width,Height);
+
+	OscCamSetupCapture(0);
+	OscGpioTriggerImage();
+
+	while (TRUE) {
+		BeginTimeCheck(CycleTimeCheck);
+		while (TRUE) {
+			readResult = OscCamReadPicture(0,&pCurRawImg,0,0);
+			if (readResult == SUCCESS)
+				break;
+		}
+		BeginTimeCheck(WaitForTriggerImage);
+
+		for (int i=0;i<Height;i++) {
+			perLine = 0;
+			for (int j=0;j<Width;j++) {
+				if (*((unsigned char * )(pCurRawImg + i*Width + j))>=128)
+					perLine++;
+			}
+			if (perLine>0)
+			printf("%d:%d\n",i,perLine);
+
+		}
+		/* Clear image with color 128 */
+		memset(pCurRawImg,128,Width*Height);
+
+		/* Sleep between OscCamReadPicture and OscGpioTriggerImage */
+		while (EndTimeCheck(WaitForTriggerImage)<2000) {
+		}
+
+
+		OscCamSetupCapture(0);
+		OscGpioTriggerImage();
+		printf("Cycle time:%d mks\n",EndTimeCheck(CycleTimeCheck));
+	}
+
+	return 0;
+}
+
+</code>

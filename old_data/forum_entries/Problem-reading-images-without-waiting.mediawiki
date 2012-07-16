@@ -1,0 +1,33 @@
+Hi leanXcam team,
+
+I'm having problems reading images as fast as possible from the CMOS sensor using OSCAR
+functions. 
+
+Without waiting for a sufficient amount of time (via the usleep() function) after 
+OscGpioTriggerImage() and/or OscCamReadPicture) the while-loop will never be left.
+Instead, the following lines will be written endlessly to output:
+
+    read - no success
+    OscCamReadPicture(0, 0x60e144, 0, 1): Syncing capture on frame buffer 0.
+    OscCamReadPicture: Sync on frame buffer 0 timed out.
+
+As I understood from documentation, OscCamReadPicture()
+
+a) will not block when timeout is used / b) will block when timeout isn't used
+
+until the complete image is transferred from sensor to frame buffer. When running 
+in configuration b), it works for the first images, but will block completely for 
+further images.
+
+After checking all forum entries, it seems that I'm the only one facing this problem.
+
+I stripped down the code and attached it.
+
+The problem appears in both constellations:
+
+a) uClinux 1.2-p1 + tool-chain 0.8 + OSCAR 2.1.0  /  b) uClinux 2.0-p2 + tool-chain 1.1 + OSCAR 2.1.0
+
+Any help would be appreciated.
+
+Rolf
+

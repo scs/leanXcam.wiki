@@ -1,0 +1,11 @@
+Hello!!
+
+I'm trying to modify de leanXstream code to be able to see 2 different images at the time over the streaming server. As far as I see, in the command:
+
+ip_send_all((char*)imgOut.data,imgOut.width*imgOut.height*OSC_PICTURE_TYPE_COLOR_DEPTH(imgOut.type)/8);	
+
+it can only be entered the data of a single image. Is this wright? Or it could be posible to send de data of two different images? For example a bmp file and the live image...
+
+Thanks!
+
+Amaia

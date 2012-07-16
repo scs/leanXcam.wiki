@@ -1,0 +1,12 @@
+hello all
+
+i am trying to let run my own app in template.app at startup.
+i've changed the runscript environment variable to template.app/run.sh
+
+also changed owner and mode of template.app folder identical to the web-view folder, the same with the files within.
+
+it still doesn't work that the app will be excuted. but the app in web-view runs withour problems...
+
+any suggestions?
+
+thanks a lot

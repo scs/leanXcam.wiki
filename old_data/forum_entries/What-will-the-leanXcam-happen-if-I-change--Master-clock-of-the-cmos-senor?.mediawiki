@@ -1,0 +1,3 @@
+Hello, everyone!
+Now I am doing a board which is similar to the leanXcam. But I found the master clock of the cmos image sensor ,26.66MHz, is not easy to buy. So I want to change it to 26MHz or 25MHz. I think it will affect the performance of camera. I want to ask after I change to this frequence, if I use the the same Uboot, does it also work well? 
+Thank you! Looking forward for your reply!

@@ -1,0 +1,7 @@
+== Screenshots for the leanXcam project ==
+
+[[Image:leanXcam-2009-03-18-Bild-12.jpg|center|frame|The leanXcam board and its casing.]]
+[[Image:Screenshots/Screenshot VirtualBox with Eclipse|center|frame|Development environment running inside VirtualBox.]]
+[[Image:web-view-cpp-screenshot.png|center|frame|Web-View-cpp screenshot]]
+[[Image:Screenshots/Maintenance Tool|center|border|Maintenance Tool: Rich-Client for camera maintenance.]]
+

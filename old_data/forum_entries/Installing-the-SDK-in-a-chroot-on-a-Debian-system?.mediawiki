@@ -1,0 +1,5 @@
+Has anybody tried to install (the equivalent of) the SDK in a chroot on a Debian system?
+
+What are the contents of "/etc/apt/sources.list" of the SDK system?  And what is the output of "dpkg --get-selections"?  (I think that should be enough to test the approach.)
+
+/Jacob

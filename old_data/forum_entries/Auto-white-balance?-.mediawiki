@@ -1,0 +1,23 @@
+Hi All
+
+I set up the cam with a shutter width of 50ms and turned off all (?) calibration modules (watch code below). The main goal is to show color images on a website with auto refresh (every few "miliseconds"). The problem is, that some images are brighter than other images - even the ambient light is exactly the same.
+Which other settings could I try to avoid this problem? 
+
+Thanks, Martin
+
+
+...
+err = OscCamSetShutterWidth(50);...
+
+/* no calibration */
+
+OscClbSetupCalibrate(OSC_CLB_CALIBRATE_FPN, FALSE);
+
+OscClbSetupCalibrate(OSC_CLB_CALIBRATE_PRNU, FALSE);
+
+OscClbSetupCalibrate(OSC_CLB_CALIBRATE_FPN_PRNU, FALSE);
+...
+
+
+EDIT:
+Selected Calibration configuration not yet supported!

@@ -1,0 +1,3 @@
+I have an application where I would like to image a pattern on a moving surface. The pattern appears repeatedly in the FOV and should be imaged. Does anyone have experience in the use of shaft encoder with leanXcam. Appreciate your input and experience.
+
+sundar

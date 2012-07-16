@@ -1,0 +1,8 @@
+Im "VirtualBox Installation Guide.html" auf der Webseite wird beschrieben, wie man gemeinsame Ordner anlegen kann ("Creating Shared Folders")
+
+Ich habe die Schritte dort ausgeführt, weiss jetzt aber nicht wo im Host-Betriebssystem dieser Ordner wieder zu finden ist. Ich habe das Filesystem abgesucht, kann aber kein gleichnamigen Ordner finden. Kann mir jemand den Pfad dazu angeben?
+
+Danke
+
+
+

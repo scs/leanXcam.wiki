@@ -1,0 +1,13 @@
+Hello,
+
+I have installed and set up NFS server on Virtual Machine provided on this website (/etc/exports configured with /home/oscar/nfs-share 192.168.1.10(rw,sync)).
+The NFS server is started but when I want to mount the directory on the leanXcam I can't and I have that :
+
+root:/mnt> mkdir /mnt/nfs
+root:/mnt> mount -o nfsvers=3,tcp,rsize=1024,wsize=1024,nolock 192.168.1.2:/home/oscar/nfs-share /mnt/nfs/
+mount: mounting 192.168.1.2:/home/oscar/nfs-share on /mnt/nfs/ failed: No such file or directory
+root:/mnt> 
+
+I don't understand why it's not good. Somebody has an idea please ?
+
+Thank you.

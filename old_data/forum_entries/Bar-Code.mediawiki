@@ -1,0 +1,2 @@
+I want to implement of bar code application but i don't know where is the "image_processing.cpp" to include <zbar.h>.
+Thanks!!!

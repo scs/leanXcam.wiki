@@ -1,0 +1,23 @@
+hello all,
+I am a beginner for the leanXcam and i try to learn from your website ,, i read in this link
+http://leanxcam.origo.ethz.ch/wiki/Oscar_Software_Framework_Manual
+
+i tried to writ simple program that read and write images and i found it in this link ,,
+when i write code of (bitmap model )in my projct i followed this steps:
+1- i added this code in basic_templet--->in process_fram
+2- also, i added picture RGB under my project
+3- then i did built to my project then run ,,,
+but i found after run it creats black image under my project,:(,,,why??
+
+also when i write this code there were error on this line
+DoFFT(pic.data, pic.width, pic.height);
+
+this error appear :
+Multiple markers at this line
+	- undefined reference to `DoFFT'
+	- implicit declaration of function ‘DoFFT’
+
+i did comment on this line to run project but why this error occure?
+
+thanks for advanced
+

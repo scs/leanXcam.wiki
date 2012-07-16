@@ -1,0 +1,10 @@
+Hi, Markus.
+
+By default the GPIO_OUT2 is on. In order to turn it off you should call OscGpioWrite(GPIO_OUT2, FALSE).
+But you can call this only after uClinux is loaded and the program is executed.
+
+It's very dangerous for our hardware that GPIO_OUT2 is on by default. How to turn it off by default? We neeed to have this port off as we turn leanXcam power on.
+
+Best regards
+Andrey
+

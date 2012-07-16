@@ -1,0 +1,54 @@
+Hi!
+
+I've been trying to debug (in fact, to run step by step) following the steps you say in the documentation, and it doesn't work. Actually when trying to debug any of the examples of the tutorial it happens that:
+
+-if I do it this way:
+
+root:/mnt/app> gdbserver 130.206.160.252:7777 bmp_target 
+
+Cannot exec bmp_target: No such file or directory.
+Process bmp_target created; pid = 163
+Child exited with retcode = 7f 
+Aborting server; child exited with 127
+
+-so I do:
+
+root:/mnt/app> gdbserver 130.206.160.252:7777 ./bmp_target 
+Process ./bmp_target created; pid = 165
+Listening on port 7777
+Remote debugging from host 130.206.172.165
+
+-and it goes...
+
+-then in my computer I do:
+
+oscar@oscar:~/examples/tutorial$ ddd alarm_target.gdb -debugger bfin-uclinux-gdb
+
+ddd: Symbol `_XmStrings' has different size in shared object, consider re-linking
+Warning: XmStringGetNextComponent: unknown type 139915072
+(Annoyed?  Try 'Edit->Preferences->General->Suppress X Warnings'!)
+Warning: XmStringGetNextComponent: unknown type 139810032
+oscar@oscar:~/examples/tutorial$ scp bmp_target root@130.206.160.252:/mnt/app
+root@130.206.160.252's password: 
+bmp_target                                    100%   32KB  31.9KB/s   00:00    
+oscar@oscar:~/examples/tutorial$ ddd bmp_target.gdb -debugger bfin-uclinux-gdb
+ddd: Symbol `_XmStrings' has different size in shared object, consider re-linking
+Warning: XmStringGetNextComponent: unknown type 139908704
+(Annoyed?  Try 'Edit->Preferences->General->Suppress X Warnings'!)
+Warning: XmStringGetNextComponent: unknown type 139908728
+
+
+-But then ddd opens oscar.c...
+-There I do:
+
+ 130.206.160.252: No such file or directory.
+
+(gdb) target remote 130.206.160.252:7777
+0x00600044 in _stext ()
+(gdb) 
+
+-And so, I cannot reach the program I wanted...
+
+Am I doing something wrong?
+
+Amaia

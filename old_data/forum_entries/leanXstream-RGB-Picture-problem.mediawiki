@@ -1,0 +1,9 @@
+Hello Everybody,
+
+I want to send an RBG-Picture via the leanXstream application but I do not quite understand the mechanism of debayering implemented in the software. 
+
+The most logic thig seemed to be setting the variable rawpic.type in leanXmain.c to OSC_PICTURE_RGB_24, because the Picture type is used in the calculation of the number of bytes to be send. but that did not work. leanXstream doesn't display the message "Sent picture" then so it hang up before.
+
+Can anyone help me?
+
+Cheers Andreas

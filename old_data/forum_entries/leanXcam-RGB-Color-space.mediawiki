@@ -1,0 +1,14 @@
+Hi,
+
+I currently doing the image processing pipeline of a digital still camera on my computer using raw image of my LeanXcam for the input of the pipeline.
+I would like to know in which RGB color space leanXcam works ?
+And if it's a RGB color space that depend of the sensor, does someone have the the transformation matrix from the leanXcam RGB color space to XYZ color space ?
+
+Thank you for the attention you bring to this topic. I hope to have an answer soon.
+ 
+Yours faithfully,
+  
+Julien
+
+
+ 

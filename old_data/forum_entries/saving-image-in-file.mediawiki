@@ -1,0 +1,7 @@
+hello
+i've been doing some tries because i need to read a RGB image from camera then save it in file.
+in wort my code in process fram function ().in basic template project.
+i wort in it OscBmoWrit(&data.Picturecolor,"captureimage");
+but i have problem when i run my code the capture image not saved under my project ,but it save test.bmp 
+picture which already found under my project ...
+

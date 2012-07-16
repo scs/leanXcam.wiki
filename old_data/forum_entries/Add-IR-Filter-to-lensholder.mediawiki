@@ -1,0 +1,3 @@
+There is no IR-Filter in the current leanXcam. This produces faulty colors in daylight or warm light conditions.
+Please use a lensholder with IR-Filter from now on.
+(Marshall V-LH4-IR instead of V-LH4 )

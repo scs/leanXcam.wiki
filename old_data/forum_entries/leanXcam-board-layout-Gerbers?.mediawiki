@@ -1,0 +1,7 @@
+Hello,
+
+I see that the leanXcam board layout is available as a PDF file in the downloads area.  Is it possible to make this file available as a Gerber or other machine readable format?
+
+
+Thanks,<br/>
+MP

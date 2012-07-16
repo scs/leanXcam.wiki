@@ -1,0 +1,10 @@
+Hi
+
+i should have the ability of the current date and time on the camera. as i know, you can set time and date with the linux command.
+if you disconnect the power cord, and plug in again, the date an time is lost.
+
+is anywhere an option for a system battery or could i use ntpdate or something like this?
+
+thank you if you know more
+
+raphael

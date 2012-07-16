@@ -1,0 +1,5 @@
+Salut alle
+
+Ich habe soeben das erste Bild meiner Kamera bewundert und zwar als JPEG. Ich habe libjpeg von blackfin.uclinux.org ausgecheckt und im Makefile die leanXcam Toolchain eingetragen. Es gibt ein Demo-C-File im libjpeg folder, das habe ich mit der app-template zusammengebaut. Damit kann man schon Bilder encodieren. Ich will nun herausfinden, wie lange der Blackfin zum encodieren hat.
+
+Gruss Florian

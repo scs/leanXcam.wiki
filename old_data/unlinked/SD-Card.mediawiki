@@ -1,0 +1,58 @@
+The leanXcam memory can be extended with a Micro SD-Card. With standard configuration you can simply insert the SD-Card and it will be mounted to the folder <b>/mnt/sdcard</b>. Additionally the device <b>/dev/mmcblk0</b> and it's partition <b>/dev/mmcblk0p1</b> will appear. With <code>dmesg</code> you should see an output like this:
+ mmc_spi spi0.2: requested mode not fully supported
+ mmc_spi spi0.2: can't change chip-select polarity
+ mmc0: host does not support reading read-only switch. assuming write-enable.
+ mmc0: new SD card on SPI
+ mmcblk0: mmc0:0000 SU02G 1.84 GiB
+  mmcblk0: p1
+If you can see this output but the folder /mnt/sdcard does not exist you need to format the card first. Type
+ mkfs.vfat /dev/mmcblk0p1
+and reinsert the card. Now it should be mounted to /mnt/sdcard.
+
+===Mount option===
+By default, the card is mounted with the option <code>sync</code>. This option disables the uClinux write cache and every change will be written immediately to the card. The advantage of <code>sync</code> mode is that you can remove the card without explicitly unmounting it.<br>To mount the SD-Card in <code>async</code> mode (with more than double the writing performance), you can set the U-Boot variable <code>sd_mount_opt</code> to <code>async</code> with the command:
+ fw_setenv sd_mount_opt async
+Be careful: if you remove the card in async mode without manually unmounting, it can lead to data loss!
+
+You can manually unmount the card with
+ umount /mnt/sdcard
+
+===Supported Cards===
+Most of the Micro SD-Cards and also Micro SDHC (SD High Capacity) should work, but it is not guaranteed that every Card is supported. To be on the save side, use a SanDisk Micro SD-Card.
+
+===Performance===
+The performance was tested with a SanDisk Micro SD-Card with 2GB.
+
+With mount option sync:
+ $> <b>bonnie++ -d /mnt/sdcard -u root</b>
+ 
+ Version  1.94       ------Sequential Output------ --Sequential Input- --Random-
+ Concurrency   1     -Per Chr- --Block-- -Rewrite- -Per Chr- --Block-- --Seeks--
+ Machine        Size K/sec %CP K/sec %CP K/sec %CP K/sec %CP K/sec %CP  /sec %CP
+ blackfin       300M    47  90   <b>634</b>   3   377   3   149  83   <b>935</b>   3  55.8   2
+ Latency               812ms    3948ms    4639ms     184ms   31999us     792ms
+ Version  1.94       ------Sequential Create------ --------Random Create--------
+ blackfin            -Create-- --Read--- -Delete-- -Create-- --Read--- -Delete--
+              files  /sec %CP  /sec %CP  /sec %CP  /sec %CP  /sec %CP  /sec %CP
+                 16     7  99  6954 100   110  98    10  99  8770  99    21  93
+ Latency               660ms    4000us     127ms     632ms    4000us     779ms
+
+
+Write performance (write a 500MB file):
+
+ $> <b>time dd if=/dev/zero of=big_file.tmp bs=1M count=500</b>
+ real    38m 12.08s				-> <b>223 kB/s</b>
+ user    0m 0.02s
+ sys     1m 6.26s
+
+with mount option async:
+ $> <b>time dd if=/dev/zero of=big_file.tmp bs=1M count=500</b>
+ real    13m 35.40s				-> <b>628 kB/s</b>
+ user    0m 0.01s
+ sys     0m 31.66s
+
+Comparison with the internal flash:
+ $> <b>time dd if=/dev/zero of=file.tmp bs=1M count=10</b>
+ real    0m 16.58s				-> <b>618 kB/s</b>
+ user    0m 0.00s
+ sys     0m 3.11s

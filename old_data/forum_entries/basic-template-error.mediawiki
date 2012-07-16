@@ -1,0 +1,38 @@
+It works OK after "make" and "make deploy" and "make run".
+In putty I can see "Count is xxx".
+
+But when I delete the line:
+  OscCall( OscVisDebayer, data.pictureRaw.data, OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_HEIGHT, enBayerOrder, data.pictureColor.data);
+
+when run,I can't see "Count is xxx" in putyy.
+
+Can someone tell me why? 
+Thanks !
+
+Below is my "process_frame.c", and I didn't change the main.c.
+
+#include "template.h"
+int s16MyCount=0;
+OscFunction(ProcessFrame)
+	enum EnBayerOrder enBayerOrder;
+
+	/* Debayer to full size color image. Color sensor assumed. */
+     OscCall( OscCamGetBayerOrder, &enBayerOrder, 0, 0);// get the raw datas RGB order
+     //OscCall( OscVisDebayer, data.pictureRaw.data, OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_HEIGHT, enBayerOrder, data.pictureColor.data);
+    
+
+	/* Or debayer to quarter size grey image. Color sensor assumed. */
+   OscCall( OscVisVectorDebayerGrey, &data.pictureRaw, &data.pictureGrey);
+    s16MyCount ++;
+    if( (s16MyCount & 0x00ff) ==0x0000ff)
+    {
+      printf("\n Count is %d",s16MyCount);
+
+    }
+
+	/* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
+	/* |                                                                 */
+	/* |                    Add your code here                           */
+	/* |                                                                 */
+	/* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
+OscFunctionEnd()

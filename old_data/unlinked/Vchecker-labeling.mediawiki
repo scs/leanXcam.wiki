@@ -1,0 +1,23 @@
+== Overview ==
+Finds regions in a binary (black/white) input image and calculates labels as well as bounding rectangles around them.  
+Comments in the code are in german.
+Uses the same structs as [[vchecker_desc]].
+
+== Credits ==
+Implemented by Martin Kurmann and Sandro Gort as part of a Bachelor Thesis.
+
+== Dependencies ==
+-
+
+== API ==
+=== regionLabeling ===
+Calculates the perimeter of an object in the given image region.
+
+Arguments:
+* uint8* pBw: Image region to analyze.
+* uint32 width: Width of the image region.
+* uint32 height: Height of the image region.
+* struct G_BOUNDINGBOX *bb: Resulting bounding boxes around the objects and their label.
+
+Return value:
+* void

@@ -1,0 +1,9 @@
+Hello,
+
+I was looking for the source-code for the uClinux driver for the MT9V032 imager.  I was pointed to the Software/src/uClinux_v1.2-p1.tar.gz file on the DVD-ROM which accompanied the leanXcam, but all I find in this file is a kernel config file which enables the driver (CONFIG_VIDEO_MT9V032=y).
+
+Can somebody point me to the actual source-code for the MT9V032 driver that is running with the the uClinux supplied with the leanXcam?
+
+
+Thank you,
+MP

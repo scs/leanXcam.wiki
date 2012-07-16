@@ -1,0 +1,43 @@
+I want to install a SD-card in Leanxcam.The uclinux version is V2.0-p4.
+
+I insert the SD-card and /mnt/sdcard wasn't appeared.
+so I typed dmesg to see the message:
+--------------------------------------------------
+ mmc_spi spi0.2: requested mode not fully supported
+
+ mmc_spi spi0.2: can't change chip-select polarity
+
+....
+
+ mmc0: problem reading switch capabilities,performance might suffer.
+
+ mmc0: host does not support reading read-only switch. assuming write-enable.
+
+ mmc0: new SD card on SPI
+
+ mmcblk0: mmc0:0000 SMI 121MiB
+
+ mmcblk0:
+
+---------------------------------------------------
+nothing following 'mmcblk0'.This is not match with the user's guide as it should show 'mmcblk0: p1'.
+
+/mnt/sdcard wasn't exist,so I tried to format the card. Type: 
+
+mkfs.vfat /dev/mmcblk0p1
+but it returned:
+--------------------------------------------------
+
+mkfs.vfat 3.0.2 (28 Feb 2009)
+
+/dev/mmcblk0p1:No such file or directory
+
+---------------------------------------------------
+
+Obviously,it didn't work and /mnt/sdcard wasn't exist.
+
+
+How can I solve this problem?
+
+
+

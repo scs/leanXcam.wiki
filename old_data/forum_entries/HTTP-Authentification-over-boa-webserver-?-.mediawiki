@@ -1,0 +1,18 @@
+Hello there ! 
+
+
+i want to use HTTP authentification for the index.xhtml 
+
+i have changed the following part in the the boa.conf 
+
+#Auth /etc /etc/passwd -> Auth /etc /etc/passwd 
+
+but the access did not changed 
+
+and i dont know also how to save the conf permanently on the CAM
+
+who can help me what i have to do exactly ? 
+
+best regards 
+
+Ertan 

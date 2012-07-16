@@ -1,0 +1,5 @@
+Curious about what projects are currently under way on leanXcam? Interested in what other people have already achieved? 
+
+Then the new [[Projects on leanXcam]] page is the right place for you. Learn about how leanXcam is used for [[Projects on leanXcam|Visual inspection in a bowl feeder]] or how it can [[Projects on leanXcam#Robotics competition (RoboCup)|help robots]] to navigate safely and to complete rescue missions.
+
+We intend to keep this page up to date with the most outstanding applications on leanXcam. Let us know if you have something interesting!

@@ -1,0 +1,3 @@
+Can I run web_view_cpp example in Leanxcam board without connect to the webserwer. The application don't work when no connect with web. I whant that the aplication works all the time but sometimes i can preview the webserwer. I use leanxcam to obstacle avoidance UAV flying. When I lose my wifi range of earth station (computer PC) program will stops working. 
+
+Regards Kuba

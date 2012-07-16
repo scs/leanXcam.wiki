@@ -1,0 +1,17 @@
+Hi there,
+
+I started playing around with the leanXcam.
+
+First point is that I think the links for downloading the newest operating system are wrong. If I click on the link for the source code I get the image and if I click on the link for the image I get the source.
+
+While configuring the camera for our network I discovered a strange behavior:
+I tried to set a default gateway ip. I did this with the following command:
+
+fw_setenv gatewayip x.x.x.x
+
+I can read it back with the fw_printenv command. But after a restart of the camera there is no entry in the routing table for the default gateway. It looks like the camera ignores this u-boot environment variable. I have to add the default gateway with the "route add default gw x.x.x.x"  command.
+
+Does someone else have that problem or did I do something wrong?
+
+Thank you very much!
+

@@ -1,0 +1,7 @@
+I am trying to change the frame rate at which the leanXcam operates to a specified frame rate.
+
+I have stumbled across the Sensor Registers in the documentation and the OscCamSetRegisterValue()/OscCamGetRegisterValue(), but all I could see was how to set shutter speed (OscCamSetShutterWidth()) and not specifically how to set frame rate.
+
+So, 1) is this possible, and 2) how can it be done?
+
+Thanks.

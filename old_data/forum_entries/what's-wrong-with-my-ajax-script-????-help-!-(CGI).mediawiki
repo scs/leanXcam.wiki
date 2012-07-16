@@ -1,0 +1,235 @@
+hi there ! 
+
+first of all a brief explanation about the project ! 
+
+i want to control my robot over the browser with 4 buttons (forward,right,backward and left) for this goal i have expand the webview example ! 
+
+when the user is pressing one of the 4 buttons an Ajax function will be called which sends the value of the pressed button to the CGI file on the webserver.
+
+The CGI tries to read out the send values with the function getenv("QUERY_STRING") and writes it into fifo file on the cam ! 
+Another Daemon which runs in the background on the cam reads the fifo file and sends to the UART some command bytes !
+
+
+
+
+my problem is when i press any button the function does not send to the cgi file the value of the button ! what is wrong ? 
+
+i have compilied the files with this combination 
+1) daemon.c with ipc.c to -> daemon (which runs on the cam in loop)
+2) IOfifo.c ipc.c -> roboto.cgi     (is in the cgi-bin\ directory on the cam) 
+
+(all files are attached) who can help me ? 
+
+
+
+
+here is my java script code ! 
+
+/////////////////////////////////////////////////////////////////////////////////////////
+function GetXmlHttpObject()
+{
+	
+	if(windows.XMLHttpRequest)
+      return new XMLHttpRequest();
+		
+	if(windows.ActiveXObject)
+	  return new ActiveXObject("Microsoft.XMLHTTP");  		
+			
+  	alert("Your Browser does not support Ajax sorry du Depp ");
+	
+}	
+	
+
+function process_mouse_down(pos)
+{
+
+
+	xmlhttp = GetXmlHttpObject();
+	
+	if(!xmlhttp)
+	 return null
+	 
+	var url ="cgi-bin/control_robot_3PI.cgi";
+	url=url+"?pos="+pos;
+	xmlhtml.onreadystatchange = state_changed;
+	xmlhttp.open(("GET",url,true);
+	xmlhttp.send(null);
+
+}
+		
+			 
+function state_changed()
+{
+	
+	if(xmlhttp.readyState ==4)
+	alert("HTTP Request Anfrage wurde erfolgreich gesendet mit "+xmlhtml.readyState + " "+ xhtmlhttp.status);
+	else if(xmlhttp.readyState ==3)
+	alert("Daten werden empfangen");
+	else if(xmlhttp.readyState ==2)
+	alert("Daten wurden gesendet");
+	else if(xmlhttp.readyState ==1)
+	alert("Objekt ist bereit, keine daten gesendet");
+	else if(xmlhttp.readyState ==0)
+	alert("nicht initialisiert");
+					 
+}	
+////////////////////////////////////////////
+
+here are some parts of the index.xhtml the rest of it is in the attachment ! 
+
+ <input type="button"  id="left" value="links" onmousedown="process_mouse_down(this.value)"/>
+ <input type="button" value="rechts"  id="rechts" onmousedown="process_mouse_down(this.value)"/>
+
+///////////////////////////////////////////////////
+
+her is the cgi file which tries to read out the value ! 
+
+#include <stdio.h>
+#include <unistd.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h> 
+#include <sys/types.h>
+#include <errno.h>
+#include <fcntl.h>
+#include "ipc.h"
+
+
+int main(void)
+{
+
+	char *env;
+	int fd1;
+	int err;
+	char buf[255];
+
+	env = getenv("QUERY_STRING");
+
+	if(!env)
+	{
+		printf("Error in passing data to script\n");
+		return 0;
+	}
+
+	openfifo_(&fd1);
+
+	if(fd1==-1)
+	{
+		printf("open() error %i: %s \n",errno,strerror(errno));
+		return 0;
+	}
+
+	err= write(fd1,env,strlen(env));
+
+	if(err ==-1)
+		printf("open() error %i: %s \n",errno,strerror(errno));
+
+    closefifo_(fd1);
+
+	return 0;
+}
+
+
+////////////////////////////////////////////////////////////////////////////////
+
+here is my daemon which runs in the background !
+
+#include <stdio.h>
+#include <unistd.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h> // beinhaltet die mkfifo()  Funktionen
+#include <sys/types.h>
+#include <errno.h>
+#include <fcntl.h>
+#include "bf_232_3pi.h"
+#include "ipc.h"
+
+int main(void)
+{
+
+	int fd1;
+	int err;
+	char buf[255] ;
+	// bool stay = true;
+
+	openfifo_(&fd1);
+
+
+	// printf("open() error %i: %s \n",errno,strerror(errno));
+
+	while(1)
+	{
+
+		err = read(fd1,buf,sizeof(buf)-1);
+
+		if(err > 0)
+		{
+			buf[err]=0;
+			printf("folgende Daten liegen an %s\n",buf);
+
+			if(buf=="vor")
+			   send_data_UART((char*)65);
+			else if(buf=="rechts")
+			   send_data_UART((char*)66);
+			else if(buf=="zurück")
+			   send_data_UART((char*)67);
+			else if(buf=="links")
+			   send_data_UART((char*)68);
+
+			else if(buf=="up")
+			   send_data_UART((char*)65);
+			else if(buf=="right")
+			   send_data_UART((char*)66);
+			else if(buf=="down")
+			   send_data_UART((char*)67);
+			else if(buf=="links")
+			   send_data_UART((char*)68);
+
+
+		}
+		else if((err==-1))
+		{
+
+			if(errno==EAGAIN)
+				usleep(10000);
+
+		}
+		else
+		{
+			printf("red() error %i: %s \n",errno,strerror(errno));
+		}
+
+
+	 }
+	closefifo_(fd1);
+	return 0;
+
+}
+/////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+Ertan ! 
+
+
+
+
+
+
+
+
+
+
+
+
+
+							
+				
+			
+

@@ -1,0 +1,9 @@
+Due to the great success of past events, we are pleased to announce a new edition of our leanXcam start-up workshops. The courses will take place on the following dates at Supercomputing Systems AG in Zurich:
+
+* Thur November 26 2009
+* Fri February 26 2010
+* Thur May 27 2010
+
+The target audience of these workshops are technically versed people new to leanXcam. The course gives a practical introduction to the development methods and tools on the leanXcam, ranging from camera configuration over programming with the [[Oscar Software Framework Manual | Oscar]] software framework to debugging on the hardware. Thus it is a great tutorial for anyone starting development on the leanXcam. The course language is german.
+
+Consult our [http://www.scs-vision.ch/download/leanxcam/leanXcam_Workshop_Flyer.pdf Flyer] for more information and to enroll.

@@ -1,0 +1,7 @@
+Hello,
+
+Has anybody measured the leanXcam's power-consumption off the 5V DC input?  I couldn't find any numbers in the HW manual.
+
+
+Thanks,
+MP

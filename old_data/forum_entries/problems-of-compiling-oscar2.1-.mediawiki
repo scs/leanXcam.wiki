@@ -1,0 +1,43 @@
+Hello! Now I want to compile the web-view-cpp in the terminal, however, some problems happened. 
+<code>
+root@oscar:/home/oscar/web-view-cpp# ./configure
+Is the Oscar Framework already in the folder ./oscar? (y/n) [n]: 
+Enter the path to the Oscar Framework. [/home/oscar/oscar2.1]: 
+Enter the IP Address of the target device. [192.168.1.10]: 
+Do you want to enable debugging symbols? (y/n) [y]: 
+Do you want to enable IO simulation on the target? (y/n) [n]: 
+Use g++ compiler instead of gcc? Say no if this is a C only project. (y/n) [y]: 
+Are you using OpenCV? (y/n) [n]: 
+Are you using Oscar Code Collection? (y/n) [y]: 
+Enter the path to the Oscar Code Collection. [/home/oscar/osc-cc]: 
+cd /home/oscar/osc-cc && ./configure CONFIG_CC_PRIVATE_FRAMEWORK=n CONFIG_CC_FRAMEWORK_PATH='/home/oscar/oscar2.1'
+Select the board you are using (Mesa-SR4k/leanXradio/leanXcam/indXcam). [leanXcam]: 
+make[3]: Nothing to be done for `reconfigure'.
+
+Configuration finished
+
+Now do the following steps to build the application:
+   $ make oscar
+   $ make osc-cc
+   $ make
+root@oscar:/home/oscar/web-view-cpp# make oscar
+make -RL --no-print-directory -C oscar
+make -RL --no-print-directory -f Makefile_module host
+gcc -c -std=gnu99 -Wall  -fgnu89-inline -DOSC_HOST -O2 -MD oscar.c -o build/oscar_host.o
+make -RL --no-print-directory -C  bmp host
+make[2]: *** No rule to make target `host'.  Stop.
+make[1]: *** [bmp/host] Error 2
+make: *** [oscar] Error 2
+
+</code>
+What's wrong? 
+
+Does it need g++ to comopile the oscar?
+
+You know now I fail to inatll g++. Can I install g++ with another method except using "sudo apt-get install liblzo2-dev g++"?
+
+Thank you very much!
+
+Best regards!
+
+luoanlin

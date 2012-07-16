@@ -1,0 +1,9 @@
+Hallo,
+
+seit kurzem bin ich stolzer Besitzer einer leanXcam und experimentiere damit ein bisschen rum.
+
+Letztens habe ich das "Users Guide" durchstöbert und Punkt für Punkt abgearbeitet. Als ich die Applikation mit ./template_host auf dem host starten wollte, wurden die im Bild angehängten Fehler ausgespuckt. Kann mir jemand behilflich sein?
+
+Danke im voraus
+
+P.S. Existieren Applikationen, die die mit der Kamera aufgenommenen Bilder manipulieren (z.B. Tiefpassfiltern o.a.) und auf dem Web-Interface ausgeben? Das würde mir den Einstieg um ein vielfaches erleichtern.

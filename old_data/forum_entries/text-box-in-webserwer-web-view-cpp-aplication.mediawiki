@@ -1,0 +1,18 @@
+Hi I want to use a webserwer from web-view-cpp program, to set a brightness threshold value. In html i use text box to write value,
+
+  <input type="text" class="input" id="threshold" name="threshold"  size="4" value = ""/>
+
+and in ipc.cpp i read message. 
+
+if (strcmp(key, "threshold") == 0){
+long int threshold = strtol(value, NULL, 10);		
+}
+
+But the application does not see that the values ??entered. What am I doing wrong?
+
+Regards 
+Jakub Ciesluk
+
+
+
+

@@ -1,0 +1,2 @@
+Anyone, try to use the leanXcam for high-speed ball tracking application?  I am considering using this platform to track tennis ball movements on the court.
+-sanjay

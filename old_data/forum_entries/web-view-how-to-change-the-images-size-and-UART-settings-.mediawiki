@@ -1,0 +1,12 @@
+hi there ! 
+
+i have three questions about the "web-view example" ! 
+
+1) where is the argument to change the images size for example to 640 x 480
+2) where is the arguemnt or function to switch between color and grayscale picture ? 
+3) i want to set Baudrate to 57600 where can i do this for ever ? 
+
+
+thanks for your reply ! 
+
+Ertan 

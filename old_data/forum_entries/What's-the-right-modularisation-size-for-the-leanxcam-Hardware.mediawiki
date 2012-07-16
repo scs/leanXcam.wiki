@@ -1,0 +1,13 @@
+Hi!
+
+Gus suggested to make the board more modular. For example:
+
+- Ethernet could be a plug in.<br>
+- Opto DIO can be a plugin.<br>
+- MAX232 could be a plugin.<br>
+
+In my opinion, the current design is not so bad in terms of cost efficiency.
+Having these three plugins instead, would make the whole thing quite a bit more expensive.
+If somebody really wants to save more money, why not simply populating only the needed parts on the PCB?
+
+Reto

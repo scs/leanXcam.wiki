@@ -1,0 +1,23 @@
+Hi?everyone?
+Unfortunately, U-Boot on the flash has been corrupted. So I have to load the U-Boot to the flash via the serial port.
+However, I come across some problems.
+I take the measures according to leanXcam website. I can use the terminal program (hypertermianl in windows) to use the boot, but it only place the bootloader to the ram. Then I use the command "setenv" to set some permeters. But I can't set the ethaddr. it always shows:
+
+Can't overwrite "ethaddr"
+
+What's wrong!
+
+I skip that problem, and go on. use the "run upduboot", the screen shows:
+
+Using Blackfin EMAC device
+TFTP from server 192.168.1.1; our IP address is 192.168.1.10
+Filename 'u-boot.ldr'.
+Load address: 0x1000000
+Loading: T T T T T T T T T T
+Retry count exceeded; starting again
+
+I can't load the U-Boot to the flash. Additionaly, I have opened the TFTP.
+Who can help me ?
+Thank you very much!
+
+luoanlin

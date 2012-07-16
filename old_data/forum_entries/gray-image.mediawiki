@@ -1,0 +1,17 @@
+hello,
+
+i'm trying to convert capture image to grey using OscVisDebayerGreyscaleHalfSize but when running my program the image duplicated 8 time as in attach file here and in code i do that:
+
+greyPic.width = OSC_CAM_MAX_IMAGE_WIDTH/2;
+greyPic.height = OSC_CAM_MAX_IMAGE_HEIGHT/2;
+greyPic.type = 0;
+static uint8 grey_arr[OSC_CAM_MAX_IMAGE_WIDTH * OSC_CAM_MAX_IMAGE_HEIGHT/4]
+
+err2=OscVisDebayerGreyscaleHalfSize(rawPic.data, OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_HEIGHT, enBayerOrder,grey_arr);
+
+greyPic.data=grey_arr;
+
+
+i'm also trying to use these functions OSC_ERR OscVisFastDebayerGrey, and OSC_ERR OscVisVectorDebayerGrey but they not work
+
+i don't know what is the problem why the image duplicated 8 times in this code?

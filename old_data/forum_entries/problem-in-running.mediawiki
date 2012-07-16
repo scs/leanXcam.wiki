@@ -1,0 +1,12 @@
+hello,
+
+i have a problem when running my program , when i run it nurmally in telnet it write to me
+
+root:/mnt/app/Myproj.app> ./run.sh
+Killing other instances of the application ...
+Setting up the web interface ...
+Running the application...
+OscCamSetupCapture: No area of interest set!
+
+what about this problem ?
+thanks

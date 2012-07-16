@@ -1,0 +1,12 @@
+I tried to start the example script alarm_target from the tutorial. To start, I put the following line in the runapp.sh script
+[ -x alarm_target ] && ./alarm_target
+
+The script works (we put two led's on gpio) but now, every connection will be refused
+x@x:/tutorial$ ssh root@192.168.1.10
+ssh: connect to host 192.168.1.10 port 22: Connection refused
+
+FTP doesn't work either. Is there any other way to connect to the camera and remove the execution line from the runapp.sh script except this try: http://leanxcam.origo.ethz.ch/wiki/users_guide_using_uclinux#Recovering_a_corrupted_system
+
+Thx a lot
+
+Martin

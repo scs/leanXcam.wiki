@@ -1,0 +1,5 @@
+Would you like a practical introduction to the development methods and tools on the leanXcam? Do you need a quick boost for your skills in programming with the Oscar framework or debugging programs on your camera? Are you just starting with leanXcam development and would like to get some pointers how to start and learn many useful tricks in a minimum of time?
+
+Then the leanXcam Introduction workshops are just the right kind of venue for you. The next event is scheduled on '''Thur May 27 2010''' here at Supercomputing Systems AG in Zurich.
+
+Check out the [http://www.scs-vision.ch/download/leanxcam/leanXcam-workshop_Nov-2009_en.pdf Workshop Flyer] for more information!

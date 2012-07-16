@@ -1,0 +1,3 @@
+An update (v1.2-p2) of the µClinux operating system for the leanXcam is available and supports automatic time synchronization with an NTP server on startup. With this new feature, the leanXcam should always have a valid and quite precise system, which is of course extremely useful for time stamping and task scheduling.
+
+As always, you can get it from the '''[[Downloads|Download page]]'''. Instruction on how to activate this handy feature can be found in our [[Users Guide/Using uClinux#Time (NTP)|documentation section]].

@@ -1,0 +1,11 @@
+hello,
+plz i want to know how to run any program on leanXcam, for example when i do program in basic-template project which capture images from the camera and do process on those images how can i run this project to see vedio after processing?
+
+i tried to use commands that in application documentaion here http://leanxcam.origo.ethz.ch/wiki/applications#Installation_and_usage
+
+but when i try to strat this lines appear :in attach file..(why this errors appear and how can i avoid this errors?)
+
+
+another question, i wrote my code in process_fram() in basic-template, is there any diffant to wite code in basic-template project or in app-template project?? which is the best??
+
+ thank you 

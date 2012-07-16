@@ -1,0 +1,6 @@
+hallo,
+
+gibt es eine möglichkeit, die ausgabe, welche in uxterm angezeigt wird zu speichern? mein programm zeigt bildhelligkeitswerte an, die ich gerne weiterverwenden würde, jedoch verschwinden sie, wenn ich das programm abbreche. könnte man nicht ein .dat-file erstellen? ich habe es mit OscLogSetFileLogLevel versucht, das log-file enthält die daten jedoch nicht.
+
+danke und gruss,
+daniel

@@ -1,0 +1,10 @@
+Hi,
+ 
+Through your camera SDK,we want an application developed that could do the following;
+
+1.) Capture a predefined object in the image i.e. an unattended luggage bag 
+2.) Capture images that are repetitive i.e. a security personnel conducting body search and if it misses a search,camera should be able to identify this due to lack of repetitive action in the image
+3.) Capture repetitive/similar movements i.e. person hovering around an area in repetitive motion i.e. back and forth or in circles
+ 
+Could you please provide your feedback based on the camera feature in relation to the above and if its built to address the above requirements?
+ 

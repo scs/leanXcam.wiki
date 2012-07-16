@@ -1,0 +1,12 @@
+Hello 
+I have tried to get the leanxcam as fast as possible.
+I disabled snapshot mode, I set the ROI to 752x60. Then I reduced the vertical blank to 4.
+With that I reached about 1.96ms/frame.
+With a width of 600 I even reached 1.6ms/frame.
+I tried to set the height of the ROI to less than 60, but I could not.
+Neither the command for the ROI worked nor the direct writing to the register.
+Where is the built in limit? Can I change it?
+
+Can anyone help me with that.
+
+Klaus

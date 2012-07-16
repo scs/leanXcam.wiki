@@ -1,0 +1,3 @@
+In the long term I want to learn how to install Gforth on the LeanXcam platform.  I love protyping using the Forth language.  I think Gforth would be great for controlling i2c devices. ( stepper motors, sensors, etc. )  Since I am not very brilliant with software, I am going to be looking for some advice.  What Forum should this topic be under ?
+
+Gus

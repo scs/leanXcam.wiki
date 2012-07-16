@@ -1,0 +1,6 @@
+Hello all,
+
+I just configured the environment variable ntpserver to a ntp server and rebooted leanXcam. The command date still returns a completely incorrect value. I am running uCLinux v2.0-p4. Are there additional steps needed to get the right time on the leanXcam?
+
+Thanks and regards,
+Reto

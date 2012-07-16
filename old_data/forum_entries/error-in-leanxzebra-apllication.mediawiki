@@ -1,0 +1,17 @@
+Hi i am new to linux and linuxcam , i have started with an leanxzebra app. 
+
+ when i connect to server (leanxcam) it sends the data and images to client. but when twice or thrise reconnection (on disconnect event) the application gets exit and stops the program. i observe that it gets out from do_ip_work() function. i think the send() function have some err.
+
+while(true)
+{
+  takeimage();
+  prosessing();
+  send_to_all(data,len);
+  do_ip_work();
+}
+
+
+why this is hapening. plz help me to get out of this err.
+
+
+Nilesh

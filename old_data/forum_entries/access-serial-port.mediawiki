@@ -1,0 +1,12 @@
+Hello everbody,
+
+For my current project i have to send and receive data over the serial interface of the leanxcam board. 
+
+To do that i want use the open, read and write unix commands.
+
+May anyone write a short c-example how to access the RS232 port of the board.
+
+Thanks
+Thomas
+
+

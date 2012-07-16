@@ -1,0 +1,6 @@
+== Screenshots for the leanXcam project ==
+
+[[Image:Screenshots/Screenshot-VirtualBox-with-Eclipse-2|center|thumb|480px|Development environment running inside VirtualBox.]]
+[[Image:Screenshots/Web-Live-View|center|thumb|480px|Demonstration application with live view inside the web-browser.]]
+[[Image:Screenshots/Maintenance-Tool|center|thumb|480px|Maintenance Tool: Rich-Client for camera maintenance.]]
+

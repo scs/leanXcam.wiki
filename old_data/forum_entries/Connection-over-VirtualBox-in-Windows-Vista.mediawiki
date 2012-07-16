@@ -1,0 +1,7 @@
+Hello!
+
+I've installed virtualbox in my windows vista, and cannot connect over the net with the camera. Does any one know If I should do any kind of special configuration?
+
+Thanks,
+
+Amaia

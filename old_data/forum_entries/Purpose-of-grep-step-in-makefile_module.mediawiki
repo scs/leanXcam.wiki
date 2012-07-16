@@ -1,0 +1,11 @@
+Hello,
+
+I am currently working at a company that uses Windows for all development.  To this end, I spent some time hacking the oscar Makefiles to compile under MSYS so that I don't need run VirtualBox to compile leanXcam firmware that uses the oscar library.  I have this mostly working, except for the following "grep" line in Makefile_module:
+
+   grep -oE '[^ \\]+' ...
+
+It appears this command rewrites the *.d dependency files to have only one dependency per line instead of using backslashes to have one long dependency line.  What does this help?
+
+
+Thanks,
+MP

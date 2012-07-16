@@ -1,0 +1,15 @@
+Hallo,
+
+ich möchte mit der leanXcam ein Farbauswertung durchführen.
+(entspricht die aufgenommene Farbe des Teils der vorgegebenen, oder sind Verschmutzungen vorhanden?)
+
+Dazu möchte ich gerne die OpenCV Bibliothek verwenden.
+
+Wie läuft die Übertragung eines Programms auf die Cam ab?
+- ich schreibe das Programm auf der virtuellen Maschine
+- dann speichere ich das Programm, (Kompilieren?) und übertrage es (wie? über telnet und den entsprechenden Befehl?) auf die Cam ?
+- muss ich das Programm dann noch extra aufrufen auf der Cam (über die telnet-Verbindung)?
+
+Muss ich die openCV Bibliothek extra aufrufen?
+
+Gruß

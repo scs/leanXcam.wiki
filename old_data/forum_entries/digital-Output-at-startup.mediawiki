@@ -1,0 +1,8 @@
+Hallo,
+
+ich nutze die digitalen Ausgänge der Kamera in meinem Programm.
+Es läuft alles so weit so gut, doch beim Starten der Cam (power on) werden die Ausgänge gleich durchgesteuert, bevor ich mein Programm gestartet habe.
+Gibt es eine Möglichkeit die digitalen Ausgänge beim Starten der Kamera auszuschalten?
+
+Roman
+

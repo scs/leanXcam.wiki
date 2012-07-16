@@ -1,0 +1,3 @@
+have you tested any image processing library that can be used with this . i.e OpenCV or Mvtec Halcon. 
+
+I am interested in running them of this plateform. 

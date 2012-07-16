@@ -1,0 +1,7 @@
+hello all,
+i wanna to know which function in oscar library can help me to extract image from camera and then deal with this fram and do process on it,,
+in (cam model) function of oscCamReadPicture after it i have only refrence of address of image in buffer ,,how can i when get the image from the address deal with it's pixels ?
+
+
+srry coz i am a student and it is a first time i deal with ucleanux and leanXcam and it's diffecult to me to deal with them
+thank you for advanced

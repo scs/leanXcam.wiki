@@ -1,0 +1,9 @@
+Hi, Markus!
+
+I have a question regarding using of DMA.
+Is it possible to customize oscar framework application so that instead of read of whole picture to off-chip memory just make several small reads of regions using DMA, map it to L1 memory and process data from L1? Are there any examples for this scenario?
+May be I don't understand correctly how DMA works, and you can say what is possible and what is not.
+
+Best regards,
+Andrey
+

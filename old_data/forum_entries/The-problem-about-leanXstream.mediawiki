@@ -1,0 +1,5 @@
+Hi everyone!
+Today I run the leanXstream. I can run the writebmps.sh and play.sh, but after that I can't run the record.sh. It shows:
+(UNKNOWN) [192.168.1.10] 8111 (?) : Connection timed out
+what's wrong with it. I can connect to leanXcam, but why it shows connection timed out.
+Thank you!

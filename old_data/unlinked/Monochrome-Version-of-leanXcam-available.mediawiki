@@ -1,0 +1,5 @@
+A monochrome version of the leanXcam smart camera is available for purchase now. Like the version with a color sensor, it can be ordered through the WebShop of our partner Systronics here: 
+
+http://www.systronics.ch/wwwdeutsch/produkte/vision/frame_vision.html
+
+This is great news since many applications in computer vision do not require color information. With the new monochrome leanXcam, you are also able to work at a higher effective resolution when only requiring greyscale image data. 

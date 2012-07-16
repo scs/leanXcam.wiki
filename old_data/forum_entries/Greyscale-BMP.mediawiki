@@ -1,0 +1,1 @@
+Do anyone have written a Function instead of the debayer a debayer for Greyscale picture? To have out of the raw picture a greyscale picture.

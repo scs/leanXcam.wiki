@@ -1,0 +1,9 @@
+I want to use this function.and I know there are three Arguments:
+
+    IplImage* img_in: pointer to the input image.
+    LCV_REGIONS regions: pointer to a regions data struction.
+    const char* color: the drawing color. size must be img_in->nChannels * image depth/8 
+I spend lots of time but cannot input the correct form!!
+please help !
+
+By zcyhansen

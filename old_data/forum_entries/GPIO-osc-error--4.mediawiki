@@ -1,0 +1,30 @@
+Hi,
+
+Having once succeeded in setting the GPIO outputs to desired values (with a LED as output "consumer"), I now for some reason am unable to do it again, neither on my B&W nor on my color camera. I know there is an issue about need for pull-up resistor (other thread), but here, I even have a software error when calling osc functions. I cannot find any information about error codes or this particular error. Could you help me find out what is this -4 error? Here is a portion of executed code and the output:
+
+	{ "gpio", OscGpioCreate, OscGpioDestroy } has been added to the OSC_DEPENDENCY struct and OscLoadDependencies() has been called.
+
+CODE:
+<code>
+	OSC_ERR err = OscGpioWrite(GPIO_OUT1, 1);
+	if( err != SUCCESS ) printf("error GPIO_OUT1 %d\n", err);
+	err = OscGpioWrite(GPIO_OUT2, 0);
+	if( err != SUCCESS ) printf("error GPIO_OUT2 %d\n", err);
+	bool value = 0;
+	err = OscGpioRead (GPIO_IN1, &value);
+	if( err != SUCCESS ) printf("error read GPIO_IN1 %d\n", err);
+	printf( " GPIO_IN1 =  %d\n", (int)value);
+	err = OscGpioRead (GPIO_IN2, &value);
+	if( err != SUCCESS ) printf("error read GPIO_IN2 %d\n", err);
+	printf( " GPIO_IN2 =  %d\n", (int)value);
+</code>
+
+OUTPUT:
+<pre>
+error GPIO_OUT1 -4
+error GPIO_OUT2 -4
+error read GPIO_IN1 -4
+ GPIO_IN1 =  0
+error read GPIO_IN2 -4
+ GPIO_IN2 =  0
+</pre>

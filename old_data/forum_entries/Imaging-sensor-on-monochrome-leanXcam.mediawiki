@@ -1,0 +1,5 @@
+I have the BW version of the leanXcam, and wanted to find out if there is a Bayer filter on the imaging sensor.  If the BW version has a MT9V032C12STC part, then I would guess yes, but if the part is instead the MT9V032C12STM, I would guess no.
+
+
+Thanks,
+MP

@@ -1,0 +1,25 @@
+Hallo alle zusammen,
+
+wir machen im Rahmen unseres Studiums ein Projekt mit der leanXcam. Davor hatten wir leider noch nichts mit Bildverarbeitung am Hut...
+Wir bräuchten ein Differenzbild. Die daten von OSC_PICTURE voneinander abzuziehen funktioniert nich (haben wir uns schon fast gedacht aber probieren kann man ja mal). Da wir neu auf dem Gebiet sind haben wir jetzt aber keinen anhaltspunkt wie man es noch Probieren kann. Oder gibt es vieleicht schon eine Funktion in einem der Module? Ansonsten wäre vieleicht die Hilfreich zu wissen was genau in den daten drinsteht und wie man dann z.B. jedes Pixel ansprechen kann.
+
+Außerdem haben wir noch ein paar Fragen bezüglich einigen Funktionen des Oscar Frameworks:
+
+OscCall:<br>
+	- Was macht die Funktion genau? Was ist der Unterschied wenn ich z.B. OscCall(OscBmpWrite,....) oder OscBmpWrite(...) aufrufe? Was ist besser?
+
+OscFunktion:<br>
+	- Wie kann man Werte zurück geben?
+Kann man eigentlich auch normale c-Funktionen schreiben oder giebt das Probleme? Ich mal schon eine ausprobiert da gabs Fehler. Muss man da dann irgendwas beachten falls es geht?
+
+OscErode/OscDilate:<br>
+	- Wie genau benutzt man diese Funktionen? Ich hab zwar den link hier gelesen (http://leanxcam.origo.ethz.ch/wiki/oscar_software_framework_manualvision_module) aber warum kommt da zwei mal &picBW und was ist pTempBufferHalf und &DISK8/&DISK2.
+
+Zu den Funktionen hab ich leider auch nichts im doxygen gefunden... weiß jemand warum die da nicht drin stehen?
+Wir bräuchten nämlich eventuell noch andere Funktionen aus dem Vis-Modul. Kann man irgendwo den Kompletten Funktionsumfang von den Modulen einsehen?
+
+Und zu guter letzt:<br>
+	- Hier (http://leanxcam.origo.ethz.ch/wiki/Tutorial#Camera) steht, dass wenn man bei OscCamSetShutterWidth 0 angibt, dass die Belichtungszeit dann automatisch eingestellt wird. Ist das nur in dem Beispiel so oder allgemein, bei uns funktioniert das nämlich nicht. Da kommt dann immer nur Schwarz/Weißes Rauschen. Oder geht das irgendwie über ein Funktion?<br>
+	- Und was auch merkwürdig ist: wenn ich die ShutterWidth neu setze, dann bleibt es, nach dem Compilieren und übertragen, beim ersten durchlauf, die alte Belichtungszeit und erst beim zweiten wirkt die neue. Weiß jemand womit das Phänomen zusammenhängt?
+
+vielen dank schonmal für eure Hilfe.

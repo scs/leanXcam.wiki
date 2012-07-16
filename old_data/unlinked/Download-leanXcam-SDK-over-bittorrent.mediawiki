@@ -1,0 +1,2 @@
+The leanXcam SDK is now available for download [[Downloads|here]] as a torrent file for people who lost their DVD or would like to upgrade the development environment from an old version. It contains everything on the leanXcam DVD except, for reasons of size, some of the big software source packages that are available separately in the [[Downloads|download area]]. 
+To download the SDK, a bittorrent client like [http://www.utorrent.com/ uTorrent] is required. Happy downloading!

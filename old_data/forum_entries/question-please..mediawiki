@@ -1,0 +1,3 @@
+please I want to know if image has several objects and I need to deal with specific contour of an object,are their afunction in oscar framework to deal with specific contour?
+and can i access contour by contour? 
+please reply me,very thanks.

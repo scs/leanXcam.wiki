@@ -1,0 +1,11 @@
+Hello, 
+
+I've written a program which runs pretty slow (approx. 150s/picture taken) this seems to lead to following problem: 
+The picture in the browser app doesn't get updated anymore and the webpage in whole doesn't take any more commands (e.g. turn autoexposure on, etc...). 
+I've investigated the matter and came to the conclusion that it is probably due to a timeout in the compiled cgi file (because other timeouts don't seem to do the trick, I also fiddled with my browsers timeouts). 
+Also the problem only shows on the cam, not on the host (with app_host). 
+Has anyone made any similar observations? Is there a way to get to the uncompiled cgi to investigate further?
+
+Thank you in advance, 
+
+Simon Egli

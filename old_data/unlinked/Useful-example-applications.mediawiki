@@ -1,0 +1,11 @@
+As the leanXcam community starts building applications, we're happy to host them here and to promote them. Please contact the project managers if you would like to contribute your application to our community and help us to boost the usability of leanXcam. All applications can be found on the Applications page. Recent additions are:
+
+* leanXstream: A simple image sequence storing and video streaming server
+* leanXzebra: A very fast and efficient barcode reader for leanXcam.
+* leanXalarm: A simple but fun surveillance tool which takes pictures whenever something moves and presents these pictures on a web interface. 
+
+If you want to download or contribute, go to this page: [http://leanxcam.origo.ethz.ch/wiki/applications Applications]
+
+Enjoy!
+
+Reto

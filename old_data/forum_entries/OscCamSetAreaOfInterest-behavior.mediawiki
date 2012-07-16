@@ -1,0 +1,8 @@
+Hi, 
+
+Why does OscCamSetAreaOfInterest take so much time (according our measurements about 3500-4000 mks)? 
+We call this function between ReadPicture and SetupCapture so there is no any active capture. 
+We are surprised why this call takes several ms. Is this standard behavior for this function?
+
+Best regards,
+Andrey

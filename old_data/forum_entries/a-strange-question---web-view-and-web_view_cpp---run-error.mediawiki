@@ -1,0 +1,131 @@
+My device and software 's information:
+
+web-view-cpp  version V1.0-p1
+web-view      version v2.1
+
+basic-template V1.2-p1
+oscar   v2.1-p2
+OSC-CC  v1.0-p1 
+OpenCV  v2.0.0
+toolchain   V1.1
+
+linux version
+root:/mnt/app/web_view_cpp.app> uname -a
+Linux leanxcam 2.6.28.10-ADI-2009R1.1-Git_v2.1 #2 PREEMPT Wed Sep 29 08:51:22 CEST 2010 blackfin unknown
+
+
+root:/mnt/app/web_view_cpp.app> cat /proc/version
+Linux version 2.6.28.10-ADI-2009R1.1-Git_v2.1 (oscar@oscar) (gcc version 4.1.2 (ADI svn)) #2 PREEMPT Wed Sep 29 08:51:22 CEST 2010
+
+/*****************************************************/
+
+I have rebuild all the application ,and OpenCv,oscar, uClinux image with new toolchain.
+but when I run web-view on LeanXcam , Terminal display:
+
+root:/mnt/app/web-view.app> ./run.sh
+Killing other instances of the application ...
+Setting up the web interface ...
+Running the application...
+mainstate.c: stateControl(): Line 146 : OscCamReadPicture(): Error -6
+main.c: mainFunction(): Line 72 : stateControl(): Error -6
+The application quit with an exit status of 1.
+
+
+and when I run web_view_cpp on LeanXcam,  Terminal display:
+
+
+root:/mnt/app/web_view_cpp.app> ./run.sh
+Killing other instances of the application ...
+Setting up the web interface ...
+Running the application...
+###  web_view_cpp v1.0-p1  OSCAR v2.1-p2  ###
+OscCamSetupCapture: Unable to set up capture on framebuffer 0:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 0:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 0:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 0:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 0:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 1:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 1:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 1:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 1:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 1:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 1:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 0:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 0:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 0:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 0:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 0:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 1:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 1:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 1:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 1:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 1:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 1:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 0:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 0:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 0:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 0:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 0:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 0:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 1:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 1:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 1:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 1:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 1:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 1:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 0:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 0:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 0:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 0:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 0:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+OscCamSetupCapture: Unable to set up capture on framebuffer 0:                 IOCTL failed with 16.
+OscCamSetupCapture: Camera device is busy.
+
+
+
+when I run basic-template, It's OK. I have modified the main.c,and I can get some bmp pictures and review on my PC.
+
+I reboot the LeanXcam many times and re-download the applications many times,but the question remains.
+
+Who can tell me why ?  Thanks .
+
+The attachment is my basic-template's main.c file, I change the camera options two times and get two pictures and save them to bmps.

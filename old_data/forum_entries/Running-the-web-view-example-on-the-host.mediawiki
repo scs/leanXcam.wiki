@@ -1,0 +1,16 @@
+Hi,
+
+I've a problem running the web-view example on the host side.
+The web application (http://localhost/index.xhtml)
+says "Application is offline, trying to connect to the application"
+
+ - I'm using the standard SDK-VM
+ - I copied the web stuff to /var/www using "make install"
+ - I changed #define HTTP_DIR in ipc.c to "/var/www"
+ - I started ./app_host
+ - In firefox "http://localhost"
+
+Is there anything else to do?
+Thanks for your help...
+
+

@@ -1,0 +1,53 @@
+i add some code in the function DoProsess .however when i make  all and  make deploy. there is nothing dtifference. the follow is my code:
+int CImageProcessor::DoProcess(IplImage** image) {
+	
+	if(!image || !*image) return(EINVALID_PARAMETER);
+	
+	IplImage* img=*image;
+	
+	
+	//do something with img
+	
+	//IplImage* img1=lcvCreateImage(cvSize(OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_HEIGHT), IPL_DEPTH_8U, 1);
+
+	OscLog(INFO, "true1\n");
+	OscLog(INFO, "tru\n");
+
+	//struct LCV_REGIONS *img0;
+	//img0->noOfObjects=100;
+	//img0->noOfRuns=10;
+	//img0->objects=500;
+	//img0->runs=1000;
+	//const char * clo;
+	//SC_ERR 
+	//OscVisSobel(img,img1,img->width,img->height,100);
+	//img=img1;
+    //lcvDrawBoundingBox(img,img0,clo);
+	//*image=img1;
+	//OscLog(INFO, "fause:%d\n",img->height);
+
+	usleep(500);
+	
+	return(SUCCESS);
+}
+
+i want the terminal to output true1 and tur.but it didnot work. something very strange is that,when i add the same code befor and after the DoProsess, the terminal output what i want. the code as follow:
+if(img) {
+			
+			++img_count;
+			
+			uint32 startCyc=OscSupCycGet();
+
+			//OscLog(INFO, "tru\n");
+			
+			m_img_process.DoProcess(&img);
+			//OscLog(INFO, "truuuu\n");
+			uint32 delta_time_us=OscSupCycToMicroSecs(OscSupCycGet() - startCyc);
+			OscLog(INFO, "Image processing required %uus\n", delta_time_us);
+			
+			if(WriteBMP(img) !=SUCCESS) {
+				OscLog(ERROR, "Image could not be sent\n");
+			}
+
+so ,i think the DoProsess can compile...please help !!!I had spend a long time ,and did many change about the DoProsess.but not work !  and now I think this is the real reason!!!!!  but i can not solve!!1
+yours!!!

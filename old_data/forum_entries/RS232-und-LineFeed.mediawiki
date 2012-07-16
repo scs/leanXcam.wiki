@@ -1,0 +1,12 @@
+Hallo
+
+Also ich habe folgendes Problem. Ich programmiere gerade an einer Punktverfolgung und gebe die berechneten Werte über die Serielle aus.
+Zum synchronisieren mit dem nachstehenden Regler schicke ich auch noch den Timerwert vom Watchdog mit, den ich natürlich vorher in 4 Byte zerlegt habe.
+
+Jedes mal wenn nun eine dieser Byte Gruppen den Wert 0x0A annimmt, also ASCII "line feed", dann schickt er mir vorher immer ein "carriage return".
+
+Kann ich es irgendwie verhindern dass er mit das CR-byte schickt? 
+
+Ich vermute mal dass das daran liegt, dass die Serielle ja auch als root Konsole für uCLinux benutzt, bzw der "write" Befehl das automatisch vorschiebt.
+
+MfG Christian

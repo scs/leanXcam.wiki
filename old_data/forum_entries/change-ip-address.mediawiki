@@ -1,0 +1,7 @@
+Hello!
+
+i want to change the ip address of the leanxcam from 192.168.1.10 to 192.168.10.10...
+
+with ifconfig the address isn't save permanently and so at the next start up the ip is reset to 192.168.1.10 again.
+is there an interfaces-file (like in "normal" linux) or must i change something in the bootloader?
+ 

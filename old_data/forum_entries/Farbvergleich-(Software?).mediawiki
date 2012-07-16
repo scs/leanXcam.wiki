@@ -1,0 +1,11 @@
+Hallo zusammen.
+
+Ich bin ein absoluter XCam-Neuling und blicke auch leider noch nicht so ganz durch...
+
+Ich muss mit der XCam eine Farbauswahl (schwarz oder weiss) treffen um das Signal danach weiter zu verarbeiten. Das Programm hierzu sollte wenn möglich schon vorhanden sein. (Freeware?)
+
+Nun meine Frage: Gibt es zur Farbauswahl schon eine fertige Software zum Download. Oder hat jemand auf diesem Gebiet schon Erfahrungen gesammelt?
+
+Für jede Hilfe wäre ich sher dankbar und hoffe auf viele, viele Antworten...;-)
+
+Gruß, tmo.

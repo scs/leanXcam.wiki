@@ -1,0 +1,12 @@
+Hallo
+
+Es handelt sich um folgendes... Ich verarbeite Bilder der leanXCam in einem Java Program. das Bild hol ich über FTP von der Kamera.
+Zurzeit macht das javascript der standard webseiter der kamera die bilder. es wäre aber toll wenn mein programm über ein embedded system laufen könnte... und da kann ich keine browser mit dem JS laufen lassen.
+
+Hab mich ma n bissle ins tutorial eingelesen und die programme bmp.c und cam.c gesehen. ich würde gerne diese beiden kombinieren. d.h. alle 500ms ein bild auf die kamera speichern. eigentlich das selbe wie sonst das JS macht.
+
+Nun hab ich aber im sdk die Datei cam.c nicht gefunden, nur die bmp.c
+Hinzu kommt, dass ich noch nie C programmiert habe :D
+Gibt es vill schon ein programm, welches diese funktion ausführt? oder kann ich zumindest irgendwo die cam.c datei runteladen?
+
+greez evul

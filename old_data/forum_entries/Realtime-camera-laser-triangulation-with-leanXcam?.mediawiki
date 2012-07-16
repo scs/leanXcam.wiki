@@ -1,0 +1,10 @@
+Hello everyone!
+
+I came across the leanXcam while I was looking for smart cameras on google. I'd like to use leanXcam for
+camera triangulation - calculating distance for multiple points from a projected laser line and outputting 
+distance information via UART.
+
+I haven't done any video processing before, so this topic is new to me. I'm just wondering if the DSP will be
+capable of doing such calculations at a rate > 25Hz?
+
+Thanks in advance!

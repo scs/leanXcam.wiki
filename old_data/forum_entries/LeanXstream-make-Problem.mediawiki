@@ -1,0 +1,16 @@
+Hola,
+für ein Projekt an der der Fachhochschule haben wir uns die LeanXcam besorgt und sind nun dabei die ersten Gehversuche zu starten. Letztendlich soll die Kamera beim drücken eines schalters auslösen, das Bild verarbeiten und eine Aktion ausführen...
+
+Jetzt haben wir uns, um uns einzuarbeiten, mit dem -> http://leanxcam.origo.ethz.ch/wiki/applications beschäftigt. Wir scheitern aber schon dabei, mangels Linux kenntnissen das "Programm" zu installieren. 
+
+oscar@oscar:~/Desktop/leanXstream$ make config
+Enter the path to the framework you want to use, [../../oscar]: 
+Enter the IP address of the target device [192.168.1.10]: 
+Configured Oscar framework.
+oscar@oscar:~/Desktop/leanXstream$ make
+make: *** No rule to make target `inc/*.h', needed by `target'.  Stop.
+oscar@oscar:~/Desktop/leanXstream$ 
+
+weiter sind wir nicht gekommen :(
+
+lg 

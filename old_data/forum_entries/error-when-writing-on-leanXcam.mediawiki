@@ -1,0 +1,20 @@
+hello i`m beginner in using leanXcam ,i want ur help with it
+when running my application on cam i have this error and i don`t know 
+how to solve it can anyone help?!
+
+and i want to know is the serial port important to me or there is any way 
+to handle the startup variables and access to bootloader console with the ethernet caple??
+
+really i want ur helps (as fast as u can) in detailes cause i have no knowledge 
+
+
+the error
+
+--------------------
+oscCamReadPicture: no filename reader set !
+capturing to different frame buffer (0). 
+capturing to different frame buffer (1). This may ot be possible on the target
+
+--------------------
+
+thx

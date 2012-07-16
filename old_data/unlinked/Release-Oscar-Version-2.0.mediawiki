@@ -1,0 +1,41 @@
+The leanXcam team is glad to announce the release of version 2.0 of the Oscar framework. We have used the recent months to make the framework even easier to use and to add many new features. Here's a short summary: 
+
+=== Changes ===
+Framework:
+* Totally reworked build process to be able to use the same Makefiles for all modules.
+* Added support for the black-and-white version of leanXcam
+* Easier support of additional board types
+* New macros to help with common problems
+** Memory management in pools
+** Object lists
+** Error handling in TRY-CATCH-like blocks
+
+Module clb:
+* Has been removed for now, due to being in an unusable state.
+
+Module vis:
+* Added assembler-optimized functions for bilinear debayering. These are much faster than the previously used debayering methods.
+* Added debayering to YUV, chrominance and HSL output images
+* Added very fast debayering methods to half-size.
+* Added many more useful vision functions for:
+** Generic 2D Filters
+** Sobel Filtering
+** Erosion and dilation.
+** Binary Labeling
+
+New module jpg:
+* JPEG encoding
+
+Due to the fundamental rework in some parts of the framework the new version is not fully backwards compatible, which is also reflected in this release receiving a new major version number. The compatibility breaks between v1.3 and v2.0 are restricted to only a few areas though. These are:
+
+=== Incompatibilities ===
+* Building and linking: 
+The output of the framework build process has been moved from oscar/staging/inc and oscar/staging/lib to just oscar/library and oscar/include. This unfortunately necessitates changes to the Makefile of applications that link to the framework. The Makefiles of the bundled applications have been reworked to incorporate these changes.
+* Framework creation and instantiation:
+The desired modules can now be declared directly during framework creation in OscCreate without manually loading dependencies afterwards. Also, the framework handle is not necessary anymore. This change requires to adapt the framework and module instantiation code of depending applications.
+
+The modules themselves are fully backwards compatible, so the changes that have to be made are limited to the framework creation. The bundled applications (app-template, basic-template and web-view) have all been updated to work together with the new framework version and can be used as reference for developers desiring to migrate. Applications that use app-template as a code base are most easily ported by downloading the newest app-template and reapplying the changes made to the original app-template onto it.
+
+
+Now, head on over to the '''[[Downloads]]''' page and give the new features a spin. 
+

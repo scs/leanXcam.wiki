@@ -1,0 +1,5 @@
+The leanXcam will be featured prominently at Supercomputing Systems AG's presence at the Embedded World Fair (www.embedded-world.de) in Nürnberg, from the 2nd to the 4th of March 2010. There we will have the opportunity to present leanXcam to a broad audience and answer questions from the public. For this purpose, we will have some demonstrators at our booth: The original leanXcam as well as some customized hardware adaptations to show the broad spectrum of applications for this amazing platform.
+
+[[Image:Logo Embedded World 2010|link=|center|]]
+
+You find us at the booth of AnalogDevices: Hall 12 - Booth 322. Come by and have a look!

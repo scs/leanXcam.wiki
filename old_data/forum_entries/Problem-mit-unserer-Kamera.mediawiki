@@ -1,0 +1,17 @@
+Hallo,
+
+First of all please tell us if we have to ask our question in english.
+
+wir sind eine Gruppe von Studenten, welche sich seit heute als Projekt mit der LeanXCam beschäftigt.
+Beim anschließen konnte mana uf die Kamera zugreifen, allerdings konnte kein Bild angezeigt werden. Unser prof hat uns gesagt, dass jemand an der Software rumgespielt hat und deshalb wahrscheinlich nichts funktioniert.
+Jemand kam dann auf die grandiose Idee mit dem befehl root:> eraseall /dev/mtd6 alles application flashs zu löschen.
+Jetzt konnten wir auch nicht mehr über den Browser auf die Kamera zugreifen.
+Wir haben jetzt versucht mit Filezilla also über FTP Web-View wieder zu installieren. Runtergeladen haben wir Version 1.1 von hier http://leanxcam.origo.ethz.ch/wiki/downloads
+Die Dateien haben wir in /mnt/app/ eingefügt und den ordner www in den ordner /httpd/ eingefügt.
+Jetzt wird auf jeden Fall wieder eine Webmaske angezeigt(vorher 2 Zeilen jetzt eine optisch schöne mit scs logo und einstellmöglichkeiten) Dort wo alleridngs das Bild sein sollte ist nichts zu sehen.
+
+Jetzt stellen wir uns die Frage ob wir web-view richtig installiert haben bzw was noch zu tun ist. Genauso fragen wir uns ob wir weitere Apps für den weiteren Verlauf des projektes benötigen( Als Projekt möchten wir gerne eine Art Barcodeleser oder ähnliches integrieren)
+
+wir haben auch schon über eine virtuelle maschine mit der beigelegten DVD kubuntu gestartet und amit auf die kamera zugegriffen.
+
+Für Antworten, hilfreiche Links und weitere Hilfen auch über die Grundlagen wären wir sehr dankbar.

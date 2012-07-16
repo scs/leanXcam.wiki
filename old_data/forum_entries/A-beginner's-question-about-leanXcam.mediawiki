@@ -1,0 +1,5 @@
+Hello everyone!
+   I am a beginner for the leanXcam and have no experience about the linux and blackfin. So when I start the leanXcam for the first time, I come across some problems. 
+   Firstly,I want to compile the application in eclipse according to the Users Guide/Development, but I find that I don't know where I can write these instructions such as "$ make all","$ cd /mnt/app" and so on. I have ever written them in the terminal ,but the system cann't find them. So I don't know how I can use them and compile the application.
+   Secondly, you know, I am beginner and have no experience about linux, So I want to know if there is more detailed information about how to start the leanXcam.
+   Thank you very much!

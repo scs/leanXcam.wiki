@@ -1,0 +1,42 @@
+I was getting unexpected errors in my program so have stripped back to a basic setup/trigger/read loop.
+
+<code>
+	uint8 frameBuffer0[ OSC_CAM_MAX_IMAGE_WIDTH*OSC_CAM_MAX_IMAGE_HEIGHT ];
+
+        uint8 *buf = NULL;
+
+	OSC_ERR err = SUCCESS;
+
+	OscCamSetupCapture( 0 );
+        OscGpioTriggerImage();
+	OscCamReadPicture( 0, &buf, 0, 0 );
+	
+        for( int i = 0; i < 100; i++ )
+	{
+		err = OscCamSetupCapture( 0 );
+		err = OscGpioTriggerImage();
+		
+		char array1[OSC_CAM_MAX_IMAGE_WIDTH+1];
+		char array2[OSC_CAM_MAX_IMAGE_WIDTH+1];
+
+		strncpy(array1, (char*)buf+50*OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_WIDTH);
+
+		usleep(2000);
+
+		strncpy(array2, (char*)buf+50*OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_WIDTH);
+
+		if(strncmp(array1, array2, OSC_CAM_MAX_IMAGE_WIDTH))
+		{
+			fprintf(stderr, "********************** Arrays not equal\n");
+		}
+
+		err = OscCamReadPicture( 0, &buf, 0, 0 );
+		
+		usleep(2000);
+	}
+</code>
+
+I am finding that sometimes "Arrays not equal" is printing out which implies that the OscCamReadPicture operation has not been completed and memory is still being changed or something strange is going on.  I was wondering if you could shed any light on this.
+
+Thanks.
+

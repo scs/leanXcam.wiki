@@ -1,0 +1,4 @@
+please help me,how get countours of obiects in oscar library?
+ are there built in functions to get countours of object?
+if no,please tell me how get the countour.
+please reply for me,very thanks. 

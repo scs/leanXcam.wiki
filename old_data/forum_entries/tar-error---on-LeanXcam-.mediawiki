@@ -1,0 +1,24 @@
+I want to copy a folder return to the host ,so I used tar command . But it runs error!
+
+Terminal information:
+root:/tmp> cd template.app/
+root:/tmp/template.app> ls
+app             modified.bmp    modified3.bmp   run.sh
+imgCapture.bmp  modified2.bmp   modified4.bmp
+
+
+root:/tmp> ls
+app1.tar      template.app
+root:/tmp> rm app1.tar
+root:/tmp> tar -zcvf /tmp/mytar.gz  /tmp/template.app
+tar: removing leading '/' from member names
+tmp/template.app/
+tmp/template.app/app
+tmp/template.app/run.sh
+tmp/template.app/imgCapture.bmp
+tmp/template.app/modified.bmp
+tmp/template.app/modified2.bmp
+gzip: short write
+tar: write error: Broken pipe
+
+who can tell me why or tell me a way to tar the folder to a file? Thanks.

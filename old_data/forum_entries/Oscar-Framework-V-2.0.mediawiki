@@ -1,0 +1,14 @@
+Hi @ all,
+
+I just downloaded the newest version of the oscar framework (v2.0)
+I tried to compile the framework, then the following message has appeared:
+
+make -RL --no-print-directory -f Makefile_module host
+gcc -c -std=gnu99 -Wall -fgnu89-inline -DOSC_HOST -02 -MD oscar.c -o build/oscar_host.o
+make -RL --no-print-directory -C bmp host
+Makefile:24: Makefile_config: No such file or directory
+make[1]: *** No rule to make target 'Makefile_config'. Stop.
+make: *** [bmp/host] Error 2
+
+Does anybody know what's wrong? Thanks for every hint.
+Cheerio

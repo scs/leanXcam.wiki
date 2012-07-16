@@ -1,0 +1,5 @@
+Hi
+
+I have a problem with my leanxcam. I can't connect to the device. Pings dont work at 192.168.1.10. I tried to do factory reset the device and nothing helped. When i do factory reset i can only ping 192.168.1.1 but I cant connect with board. Please help. ( It is hardware problem??) 
+
+Regards, kuba 

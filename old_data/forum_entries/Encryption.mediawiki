@@ -1,0 +1,5 @@
+Having established that the leanXcam does not offer code protection, we were wondering a few things.  We have come up with a few alternatives to keep our code protected.  First is it possible to sniff internal RAM as we thought we could stream the code over a secure link so it is not in flash.  Also, is it possible to disable the debugger?
+
+Thanks,
+
+Dominique

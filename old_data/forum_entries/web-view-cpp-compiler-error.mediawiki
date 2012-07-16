@@ -1,0 +1,16 @@
+Hello all,
+
+when I try to compile web-view-cpp using '''make''' I get the following error:
+
+ $ make
+ g++ -fPIC -o app_host build/camera_host.o build/image_processing_host.o build/ipc_host.o
+ build/main_class_host.o build/main_host.o oscar/library/libosc_host_dbg.a -Losc-cc/library -lm -losc
+ cc_leancv_host_dbg -losc-cc_leanXoverlay_host_dbg -losc-cc_vchecker_host_dbg 
+ /usr/bin/ld: cannot find -losc-cc_leancv_host_dbg
+ collect2: ld returned 1 exit status
+ make: *** [app_host] Error 1
+ $
+
+Can someone help?
+
+Reto

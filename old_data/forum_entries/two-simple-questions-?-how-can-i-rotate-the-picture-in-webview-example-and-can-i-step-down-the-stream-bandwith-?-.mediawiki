@@ -1,0 +1,14 @@
+
+Hello ! 
+
+i have two simple questions 
+
+1) which function i have to use to to rotate the picture in webview example (in which file ?) 
+2) is it possible beside increasing the resolution to step down the stream bandwitch between webview example and the cam ? 
+   such as using another capturing method or something in this way 
+
+
+with best Regards 
+
+Ertan 
+

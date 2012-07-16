@@ -1,0 +1,34 @@
+Hi there
+
+Is there any unregister method for configuration files? I get this log-entry in /var/log/log (Jan  1 03:03:16 leanxcam user.err OSC: OscCfgRegisterFile: too many handles open (3=3) ! )
+I'll write some parameters in a config file - from different contents and thats why I want to close the file every time and I don't want to handle a global config-file variable.
+As you see I destroy the Cfg, but the RegisterFile can't be closed.
+
+Thanks
+
+Martin
+
+
+Code-Schnipp:
+function_x {
+...
+    CFG_FILE_CONTENT_HANDLE hCfg;
+    const char fileName[] = GLOBAL_CONFIG_FILE;
+
+    /* Initialize config module */
+    OscCfgCreate(&data.hFramework);
+
+    /* Register config file */
+    OscCfgRegisterFile(&hCjupfg, fileName, 1024);
+...
+
+    err = OscCfgFlushContent(hCfg);
+    if (err != SUCCESS) {
+        OscLog(DEBUG, "CGI: Error flush Content in setRefPoints in cfg.c! (%d)\n", err);
+        return err;
+    }
+
+    /* Destroy support module */
+    OscCfgDestroy(&data.hFramework);
+...
+} /*end function_x*/

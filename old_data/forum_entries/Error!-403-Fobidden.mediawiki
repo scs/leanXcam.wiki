@@ -1,0 +1,10 @@
+Hi!
+
+When I try to enter the camera IP on the browser it appears this error:
+
+403 Forbidden
+Your client does not have permission to get URL / from this server. 
+
+Why may this happen?
+
+Thanks

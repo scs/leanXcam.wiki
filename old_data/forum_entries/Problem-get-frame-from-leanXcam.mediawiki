@@ -1,0 +1,74 @@
+I wrote a function that takes a frame and sends it. It often happens that after the first acquisition that returns an image is not perfect and the subsequent acquisition stops. In particular, checking the output of the program on cam through ssh after statement
+
+printf("Istruzione trigger eseguita\n");
+
+ssh connection is automatically closed. If I try to contact the cam does not work with ssh and ping.
+
+Can anyone help me?Thanks
+
+<code>
+
+		//Imposto il frame dichiarato come frame di registrazione
+		err = OscCamSetFrameBuffer(0, 752*480, frameBuffer, TRUE);
+
+		if(err == SUCCESS)
+		{
+			printf("Frame buffer set\n");
+			//Acquisizione immagine
+			err = OscCamSetupCapture(0);
+			
+			if(err == SUCCESS)
+			{
+				printf("Capture setup done\n");
+				err = OscGpioTriggerImage();
+				printf("Istruzione trigger eseguita\n");
+				usleep(2000);
+				printf("GpioTrigger successful");		
+				//Lettura immagine
+				err = OscCamReadPicture(0, (void*) &rawPic.data, 0, 0);
+			
+				//Verifico che l'operazione di acquisizione del frame sia andata a buon fine
+				if(err != SUCCESS)
+				{	
+					printf("Picture Read error\n");	
+
+					error.errCode = ERR_SENS_CAPTUREFAIL;
+
+					sprintf(error.errDescription, "wPeopleCounter_sensor;ProcessMsgGetFrame;ERR_SENS_CAPTUREFAIL");	
+					memcpy(rplyMsg.header.id_sender, adminConfig.serialNumberCam, 64);
+
+					rplyMsg.header.id_class = CLASS_CAM;			
+					rplyMsg.header.msg_code     = RPL_ERROR;
+					rplyMsg.header.payload_size = sizeof(error);
+
+					memcpy(&rplyMsg.payload, &error, rplyMsg.header.payload_size);
+
+					SendMsg(sock, &rplyMsg);
+				}
+				else
+				{
+	
+					memcpy(FrameInfo.id_Cam, adminConfig.serialNumberCam, 64);
+					memcpy(FrameInfo.id_Controller, adminConfig.serialNumberController, 64);
+		
+					FrameInfo.frameSize   = 752*480;
+
+					//Messaggio di risposta da inviare al wPeopleCounter_sensor
+					memcpy(rplyMsg.header.id_sender, adminConfig.serialNumberCam, 64);
+					rplyMsg.header.id_class = CLASS_CAM;			
+					rplyMsg.header.msg_code     = RPL_FRAMERAW;
+					rplyMsg.header.payload_size = sizeof(FrameInfo);
+	
+					memcpy(&rplyMsg.payload, &FrameInfo, rplyMsg.header.payload_size);
+
+					//Invio messaggio di risposta con le informayioni sul frame
+					SendMsg(sock, &rplyMsg);
+
+					//Invio frame
+					SendRawData(sock, 752*480, (char*)frameBuffer);
+				}
+				
+				
+			}
+		}	
+	</code>

@@ -1,0 +1,29 @@
+Hello everybody,
+
+I have been working on various scientific application of video imaging for quite a few years now.
+The main application is to observe luminescence via image capture, analyze the image frames, calculate
+some things in an ROI and send the result to a client via UDP.
+The (monochrome) camera and the acquisition control is done via GIU (Windows XP) that also shows the actual image.
+Up to this point I have been working mainly with analog cameras with USB capture device (Sensoray)
+and I wrote the software for acquisition, control, data analysis and data trafficing.
+I am thinking to move toward an intelligent solution where most of the data crunching
+(intensity centroid and FWHM calculation, median filtering done over averaged frames in a ROI, etc.)
+is done in camera (DSP/FPGA/uProcessor or something) and the result of calculations is sent the client via TCP/UDP.  The image is also sent, but only a limited number of frames per second, so the network bandwidth is not becoming a limiting factor.
+
+This solution seems to be preferable because:
+(1) No analog signal - no interference effect, groud loops, etc. which is a major issue for analog solutions (the cameras are often send video signals over 100s of feet from the experimental stations to the computer with the video capture device.)
+(2) The problem above can be solved by using digital cameras, however, sending all frames to a client for data crunching is bandwidth limited  esp. when multiple cameras used on the same network.
+
+So my questions are:
+(1) Does leanXcam sound as the right choice for the above project?
+(2) What is the S/N of the pixel readout for CMOS chip?
+(3) What monochrome CMOS chip is used?
+(4) Is similar intelligent system (with embedded Linux) available with CCD chip?
+(5) According to the specs says the resolution is 10-bit per pixel. Is this the actual 
+ADC resolution? What is the full well capacity  and the dark noise of the pixels? 
+How the 10-bit data pixel data is stored in the buffer?
+
+
+Thank you all for your advice and insight.
+    Peter
+    pr20@cornell.edu

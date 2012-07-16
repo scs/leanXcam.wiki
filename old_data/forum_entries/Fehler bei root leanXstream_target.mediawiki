@@ -1,0 +1,20 @@
+Hallo suzammen,
+
+es klappt jetzt mit make-Befehl. 
+Da ich Bilder speichern wollte habe ich das Programm im Ordner leanXstream leanXstream_target im Kamera kopiert.
+Aber wenn ich nach der Befehl root:/mnt/app> killall *target, root:/mnt/app> ./leanXstream_target ausführe bekomme ich diese Fehlermeldung:OscCamCreate: 
+Error: Unable to open video device file /dev/video0 (Too many open files).
+OscLoadDependencies: ERROR: Unable to load dependency module cam! (-100)
+OscCamSetRegisterValue: Unable to set register 0xc to 0x3:                              IOCTL failed with 22.
+OscCamSetRegisterValue: Unable to set register 0x7 to 0x398:                            IOCTL failed with 22.
+OscCamSetRegisterValue: Unable to set register 0xf to 0x15:                             IOCTL failed with 22.
+
+Sobald ich eine zweite Befehlanforderung öffne und die Befehl  
+oscar@oscar:~/Desktop/leanXstream$ nc 192.168.1.10 8111 | ./writebmps
+Wrote file movie000000.bmp
+Wrote file movie000001.bmp
+wurde dann die Grauwertbilder gespeichert. Leider sind sie kaum zu erkennen.(Um das Bild hochzuladen, habe ich es in jpeg-Bild konvertiert) 
+
+Siehe angehängte Daten.
+
+Ich bedanke mich im Voraus.

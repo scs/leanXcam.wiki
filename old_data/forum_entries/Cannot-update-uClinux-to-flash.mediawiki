@@ -1,0 +1,109 @@
+Hello,
+
+I have been playing around with recompiling the uClinux kernel and loading it via TFTP for the last two weeks.  Everything has been going well - loading and running over TFTP is no problem.
+
+Today I decided to update the leanXcam boot-flash, so that the camera can load my custom kernel without needing a TFTP server.  I used "scp" to copy my custom uImage to "/tmp", and then used the "imgupd" command to copy the new uImage to flash.  However, I am getting "Bad Data CRC" error on boot.  Over an RS-232 connection, I have also tried using "run updlinux" from the u-boot prompt, and get the same error.
+
+Here is a log of the leanXcam output to RS-232 when it boots from the uImage in flash:
+
+<pre>
+U-Boot 1.1.6 (ADI-2008R1.5) (Feb  6 2009 - 17:42:31)
+
+CPU:   ADSP bf537-0.3 (Detected Rev: 0.3)
+Board: LEANXCAM, SCS AG open source camera
+       Support: http://leanxcam.ch/
+Clock: VCO: 500 MHz, Core: 500 MHz, System: 125 MHz
+RAM:   64 MB
+In:    serial
+Out:   serial
+Err:   serial
+Net:   Blackfin EMAC
+MAC:   00:A0:10:00:7D:F7
+Hit any key to stop autoboot:  0
+## Booting image at 10028000 ...
+   Image Name:   uClinux Kernel and ext2
+   Image Type:   Blackfin Linux Kernel Image (gzip compressed)
+   Data Size:    2818495 Bytes =  2.7 MB
+   Load Address: 00001000
+   Entry Point:  001c4000
+   Verifying Checksum ... Bad Data CRC
+</pre>
+
+If I subsequently boot from TFTP, the same uImage runs fine:
+
+<pre>
+u-boot> run tstlinux
+Using Blackfin EMAC device
+TFTP from server 192.168.1.2; our IP address is 192.168.1.30
+Filename 'uImage'.
+Load address: 0x2000000
+Loading: #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         ###############################
+done
+Bytes transferred = 2818559 (2b01ff hex)
+## Booting image at 02000000 ...
+   Image Name:   uClinux Kernel and ext2
+   Image Type:   Blackfin Linux Kernel Image (gzip compressed)
+   Data Size:    2818495 Bytes =  2.7 MB
+   Load Address: 00001000
+   Entry Point:  001c4000
+   Verifying Checksum ... OK
+   Uncompressing Kernel Image ... OK
+Starting Kernel at = 1c4000
+Linux version 2.6.22.19-ADI-2008R1.5-Git_v1.2-p2-svn (oscar@oscar) (gcc version 4.1.2 (ADI svn)) #6 PREEMPT Sun Mar 14 19:11:21 PDT 2010
+Hardware Trace Active and Enabled
+Blackfin support (C) 2004-2007 Analog Devices, Inc.
+Compiled for ADSP-BF537 Rev 0.3
+[... and so on ...]
+</pre>
+
+Here is an output from "printenv" at the u-boot prompt.  I have modified the IP address, the "bootcmd" variable, and disabled the default run script:
+
+<pre>
+u-boot> printenv
+bootargs=root=/dev/mtdblock0 rw console=ttyBF0,115200
+bootdelay=2
+baudrate=115200
+loads_echo=1
+autoload=no
+rootpath=/romfs
+netmask=255.255.255.0
+hostname=bf537-leanXcam
+loadaddr=0x1000000
+flash_base_linux=0x10028000
+flash_base_monitor=0x10000000
+loadaddr-linux=0x2000000
+boot=bootm $(flash_base_linux)
+nokgdbargs=setenv bootargs root=/dev/mtdblock0 rw console=ttyBF0,115200
+nfsargs=setenv bootargs root=/dev/nfs rw
+nfsroot=$(serverip):$(rootpath) console=ttyBF0,57600
+upduboot=tftp $(loadaddr) u-boot.ldr; cp.b $(loadaddr) $(flash_base_monitor) $(filesize)
+updlinux=tftp $(loadaddr-linux) uImage; cp.b $(loadaddr-linux) $(flash_base_linux) $(filesize)
+tstuboot=tftp $(loadaddr) u-boot.bin; go $(loadaddr)
+tstlinux=tftp $(loadaddr-linux) uImage; bootm $(loadaddr-linux)
+serverip=192.168.1.2
+gatewayip=192.168.1.2
+ethaddr=00:a0:10:00:7d:f7
+hwrev=LX_1.1_C
+ipaddr=192.168.1.30
+bootcmd=run boot
+stdin=serial
+stdout=serial
+stderr=serial
+ethact=Blackfin EMAC
+
+Environment size: 954/16380 bytes
+</pre>
+
+Any ideas what the problem could be?
+
+
+Thanks,<br/>
+MP

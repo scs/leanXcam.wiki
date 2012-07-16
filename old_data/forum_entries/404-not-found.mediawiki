@@ -1,0 +1,2 @@
+when I change a little about the web-view-cpp,the Firefox reply "404 not found " ..But the web-view works as normal ...can someone tell me some reasons..
+thank you very much..

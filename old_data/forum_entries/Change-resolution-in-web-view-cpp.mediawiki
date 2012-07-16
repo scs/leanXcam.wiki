@@ -1,0 +1,5 @@
+Hi 
+
+I want to change the image resolution in web-view-cpp to a resolution 320x240 pix. I changed the settings in OSC_CAM_MAX_IMAGE_WIDTH and HIGHT but it only cut my part of the picture. 
+
+Regards, kuba

@@ -1,0 +1,13 @@
+hello all ,,
+this is the first time i deal with leanXcam ,, and i face a lot of problems,,in it...plz i need any help in it..
+
+1-commends like (make all) or (make confige) and all commands that found in troital documentation ,,where i should write these commands?? (in terminal or where??) when i try to write it in terminal this commands not  found :(...
+
+2-i know that only example should run in eclipse is web-view project ,,,how can i run it ?? and what is the function of this project???
+
+3-if i want to add my code to deal with camera ,, i should copy this programs in new project and add my code in app-template
+in process_frame.c ??
+
+4-how can i run any program in eclipse ,,,
+
+really i need this first steps to allow me to continue in my project ,, i try to read all documentations that were downloaded here but i can't understand from where i should to start ,, this is a big problem 

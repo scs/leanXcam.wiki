@@ -1,0 +1,63 @@
+I want to save images on the camera and use them in a simulation after wards. I tried to do this using the app-template shell and the OscBmpWrite() function. But when the OscBmpWrite() function is called the hole camera gets locked up a needs to be restarted. I don't know what I'm doing wrong. Here is my ProcessFrame() function.
+
+void ProcessFrame(uint8 *pRawImg)
+
+{
+	OSC_ERR err;
+
+	enum EnBayerOrder enBayerOrder;
+
+	int i;
+
+	uint16 lowX, lowY, pWidth, pHeight;
+
+	struct OSC_PICTURE pic;
+
+
+	err = OscCamGetAreaOfInterest(&lowX, &lowY, &pWidth, &pHeight);
+	
+	printf("size: %i %i %i %i\n", lowX, lowY, pWidth, pHeight);
+
+	err = OscCamGetBayerOrder(&enBayerOrder, 0, 0);
+
+	if (err != SUCCESS)
+
+	{
+		OscLog(ERROR, "%s: Error getting bayer order! (%d)\n", __func__, err);
+
+		return;
+
+	}
+	
+	/* Use a framework function to debayer the image. */
+
+	err = OscVisDebayer(pRawImg, OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_HEIGHT, 
+enBayerOrder, data.u8ResultImage);
+
+	if (err != SUCCESS)
+
+	{
+
+		OscLog(ERROR, "%s: Error debayering image! (%d)\n", __func__, err);
+
+		return;
+
+	}
+
+
+	pic.width = pWidth;
+
+	pic.height = pHeight;
+
+	pic.data = data.u8ResultImage;
+
+	pic.type = OSC_PICTURE_BGR_24;
+
+
+	printf("before\n"); fflush(stdout);
+
+	OscBmpWrite(&pic, "my.bmp");
+
+	printf("after\n"); fflush(stdout);
+
+}

@@ -1,0 +1,40 @@
+Hallo Zusammen
+
+Beim compilieren auf dem target erscheinen die unten stehenden Fehlermeldungen. Wenn ich den gleichen Code für den host compiliere funktioniert die Software einwandfrei.
+
+Folgende Includes werden verwendet:
+
+#include <cv.h>
+#include <cxcore.h>
+#include <stdio.h>
+#include <cxtypes.h>
+#include <cvtypes.h>
+#include <leancv.h>
+#include "oscar.h"
+
+
+Danke für eure Hilfe.
+
+
+Fehlermeldungen:
+
+./opencv-2.x.x/build-target/src/.libs/libcxcore.a(lib_cxcore_la-cxpersistence.o): In function `icvClose(CvFileStorage*)':
+
+cxcore/cxpersistence.cpp:(.text+0xbce): undefined reference to `_gzclose'
+./opencv-2.x.x/build-target/src/.libs/libcxcore.a(lib_cxcore_la-cxpersistence.o): In function `icvEof(CvFileStorage*)':
+
+cxcore/cxpersistence.cpp:(.text+0x40ce): undefined reference to `_gzeof'
+./opencv-2.x.x/build-target/src/.libs/libcxcore.a(lib_cxcore_la-cxpersistence.o): In function `icvGets(CvFileStorage*, char*, int)':
+
+cxcore/cxpersistence.cpp:(.text+0x42c6): undefined reference to `_gzgets'
+./opencv-2.x.x/build-target/src/.libs/libcxcore.a(lib_cxcore_la-cxpersistence.o): In function `icvPuts(CvFileStorage*, char const*)':
+
+cxcore/cxpersistence.cpp:(.text+0x47cc): undefined reference to `_gzputs'
+./opencv-2.x.x/build-target/src/.libs/libcxcore.a(lib_cxcore_la-cxpersistence.o): In function `icvRewind(CvFileStorage*)':
+
+cxcore/cxpersistence.cpp:(.text+0x1930e): undefined reference to `_gzrewind'
+./opencv-2.x.x/build-target/src/.libs/libcxcore.a(lib_cxcore_la-cxpersistence.o): In function `_cvOpenFileStorage':
+
+cxcore/cxpersistence.cpp:(.text+0x19a42): undefined reference to `_gzopen'
+collect2: ld returned 1 exit status
+make: *** [app_target] Error 1

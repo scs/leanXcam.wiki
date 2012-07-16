@@ -1,0 +1,13 @@
+Hi,
+
+there seems to be a bug in the Hardware_Manual (pdf, V1.2.2):
+
+Section 4 (Mechanical Dimension), p.21:
+
+The board size and distance values of the mounting holes don't add up to the correct values:
+2x 2.5mm + 67.5mm =? 70mm
+
+I guess, 67.5mm should rather read 65mm (same issue at vertical coordinates).
+
+Best regards,
+Kay-Uwe

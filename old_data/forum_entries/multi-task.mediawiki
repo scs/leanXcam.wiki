@@ -1,0 +1,5 @@
+is there facility of multi processing in linxcam.
+is the thread or fork function in uclinux. if yes is there any example.
+
+
+Nilesh

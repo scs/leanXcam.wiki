@@ -1,0 +1,6 @@
+I have bought a leanXcamera camera and trying to do the "get started" using the 4 page tutorial which came with it. Is the camera shipped with pre-installed software loaded at factory? Does the un-packed camera ready to go as the tutorial describes. 
+
+Is there any document describing the software structure contained in the SDK shipped? I see a lot of stuff on the SDK but need help to understand the contents.
+
+sundar
+

@@ -1,0 +1,6 @@
+Hello,
+
+I want to use digital output of leanXcam. How can I access into ?
+Is there a function to change states of digital output from OSCAR please ?
+
+Thank you.

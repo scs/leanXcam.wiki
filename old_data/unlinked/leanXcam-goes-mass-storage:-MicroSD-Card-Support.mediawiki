@@ -1,0 +1,5 @@
+The new version (v2.0) of the uCLinux operationg system is available in the [[Downloads|Download]] section. The most notable upgrade is support for the MicroSD-Card slot equipped on all newer leanXcams. And the best thing is: You don't even need to buy a new camera. All LX1B/C revision leanXcams already are fully equipped hardware-wise and ready after a uCLinux-update. The most recent version of the camera also features a special opening in the casing, so cards can be inserted without opening up the camera.
+
+This is major good news as this enables a whole new range of applications, for example in surveillance. You can find a manual on how to use the leanXcam with MicroSD-Cards [[Users Guide/Using uCLinux#SD-Card|here]].
+
+P.S.: If you upgrade the uCLinux on the camera, make sure to also upgrade the [[users guide/development#Toolchain|cross-compiler toolchain]] in the leanXcam SDK and recompile your applications.

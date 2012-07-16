@@ -1,0 +1,7 @@
+Hallo Zusammen,
+
+mit dem Framework oscar1.3 haben wir die Programmme leanXstream und leanXalarm zum Laufen bekommen. Jetzt da wir mit dem neuen Framework oscar2.0 arbeiten wollen (zB. wegen General purpose Input Output Module (GPIO)) hätten wir gern gewusst, wie man es mit dem aktuellen Framework leanXstream zum Laufen  bringen kann. Gib es irgendwas, das zu ändern ist, damit das Kompilieren von leanXstream klappt?
+
+Vielen Dank für die Anwort.
+
+Pololo. 

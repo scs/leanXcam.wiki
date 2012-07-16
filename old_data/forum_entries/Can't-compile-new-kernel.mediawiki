@@ -1,0 +1,20 @@
+Hi Team :-)
+
+How are you doing?
+I tried to play a little bit with my new cool camera but...
+
+I'm stuck trying to compile the new kernel.
+
+Downloaded and installed the toolchain.
+Downloaded and unpacked the kernel.
+Tried to follow the documentation in 
+http://leanxcam.origo.ethz.ch/wiki/users_guidedevelopment#Compiling_the_uCLinux_sources
+
+ make SCS/BF537_LEANXCAM_config
+
+Does not work and returns "no rule to make target ..."
+Where can I find the config file?
+
+Thanks 
+
+Reto

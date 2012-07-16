@@ -1,0 +1,7 @@
+Hi,everybody
+Today I try to use the leanXalarm.I have do the step "make config" for the application and compiled the Oscar Software Framework.when I do the "make", the problem happened.In the terminal,the sreen showed 
+"make:*** No rule to make target 'inc/*.h' Needed by 'target'.stop".
+Then I found that the files, inc and lib, which are in the leanXalarm directory ,are red. The reason is that the files, staging/lib and staging/inc, which will be created when compiled the framework, don't exist.
+what's happening, I want to know. 
+Thank you for advance!
+luoanlin

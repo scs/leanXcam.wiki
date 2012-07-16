@@ -1,0 +1,29 @@
+Hey leute,
+
+also ich hab da ein kleines problem mir den oben genannten Funktionen. und zwar kommt immer wenn ich die zwei ein füge ein Fehler der so lautet:
+[c]
+SIGSEGV
+The application quite with an exit status of 139
+[/c]
+
+dannach kommt noch eine selbst geschriebene funktion die ein Bild von BW in Greayscale umwandelt und dann wird es noch als bmp gespeichert.
+
+Ich wandle das in ein Grauskalenbild um weil das speichern als Bmp sonst nicht funktioniert. Ist das normal? Oder gibt es da irgendwo noch eine Funktion dazu?
+
+die selbstgeschrieben umwandlungs Funktion. Passt bei der alles?
+[c]
+int Bw2Greyscale(struct OSC_PICTURE *img) {
+	int i;
+	uint8 *data = (uint8 *) img->data;
+
+	for(i=0; i<img->height*img->width; i++) {
+		if(data[i] == 1) {
+			data[i] = 255;
+		}
+	}
+
+	img->type = OSC_PICTURE_GREYSCALE;
+
+	return 0;
+}
+[/c]

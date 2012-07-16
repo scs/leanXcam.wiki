@@ -1,0 +1,25 @@
+i am doing exactly what the document tells me to do. and i have no Problem with "make opencv" and "make oscar".
+ then i came to "make osc-cc" and errors came out. my PATH is 
+
+oscar@oscar:~/web-view-cpp $ echo $PATH
+/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/opt/toolchain-bin/bfin-linux-uclibc/bin:/opt/toolchain-bin/bfin-uclinux/bin:/opt/toolchain-bin/bfin-linux-uclibc/bin:/opt/toolchain-bin/bfin-uclinux/bin
+
+here is the error, please help! i have worked the whole day to get it right..
+you can find the complett errorcode in the attachment
+
+oscar@oscar:~/web-view-cpp $ make osc-cc
+make -RL --no-print-directory -C ~/osc-cc 
+make -RL -C  ./modules/leancv host
+gcc -c -std=gnu99 -Wall -Wno-unused-function -Wno-unused-value -I include  -I/home/oscar/web-view-cpp /~/oscar//include -fgnu89-inline -DOSC_HOST -O2 -MD bmp.c -o build/bmp_host.o
+gcc: /~/oscar//include: No such file or directory
+In file included from bmp.c:20:
+include/leancv.h:46:19: error: oscar.h: No such file or directory
+include/leancv.h:47:17: error: cam.h: No such file or directory
+.
+.
+
+bmp.c:255: error: ‘row’ undeclared (first use in this function)
+bmp.c:193: warning: unused variable ‘pHeader’
+make[2]: *** [build/bmp_host.o] Error 1
+make[1]: *** [modules/leancv/host] Error 2
+make: *** [osc-cc] Error 2

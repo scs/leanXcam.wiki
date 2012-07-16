@@ -1,0 +1,6 @@
+Hi,
+
+ i want to establish serial communication with linxcam bord. can i use the onbord serial port uart0 for this purpuse.
+
+
+Nilesh

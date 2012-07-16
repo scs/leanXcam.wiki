@@ -1,0 +1,22 @@
+Hi,
+
+somehow i can't get those digital outputs to work properly. 
+The gpio module is loaded, the header included so these functions should do the trick or am i misunderstanding something here?
+
+//configure GPIO 
+
+OscGpioSetupPolarity(GPIO_OUT1, FALSE);
+
+OscGpioWrite(GPIO_OUT1, FALSE);
+
+//set GPIO
+
+OscGpioWrite(GPIO_OUT1, TRUE);
+
+Jumper J602 is used to connet the I/O GND to System GND btw. 
+Result: no compilation errors but also no output...
+
+
+Best regards,
+
+Tobias

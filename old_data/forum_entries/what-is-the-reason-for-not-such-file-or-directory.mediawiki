@@ -1,0 +1,2 @@
+what is the reason for "not such file or directory " I think my path is  wrong but I am new about linux  .and I had add the library and include in the project.
+please help /////

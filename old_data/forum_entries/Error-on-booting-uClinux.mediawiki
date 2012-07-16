@@ -1,0 +1,22 @@
+Hallo Zusammen,
+
+Mir wurde gestern eine leanXcam gegeben, welche ich auf den neuesten Stand (uClinux) bringen, und dann eine eigene Application entwickeln sollte.
+Nun habe ich mich daran gemacht, mich durch das Wiki, die UserGuides und das Tutorial zu arbeiten.
+Nachdem ich jedoch ein uClinux update auf v1.2-p1 machte, sprach die Camera nicht mehr auf pings und dergleichen an.
+
+Ich hing mich über RS232 auf das Board, sah mich mit putty mal etwas um.
+Was ich herausgefunden habe, ist, dass beim Booten des Kernels die Checksum-Prüfung immer fehlschlägt und die Camera deshalb gar nicht bootet. (BootPic)
+
+Hier sind alle Variablen des Bootloaders (printenv)
+Dort muss ich lediglich die ServerIp auf meinen Host umstellen, ansonsten dürfte alles korrekt sein.
+
+Nun, wenn ich "run tstlinux" ausführen, funktioniert zuerst die Checksum-Prüfung (wie beim BootPic, nur mit OK) aber beim mounten des Application Flash folgt (CRC failure (tstlinux))
+
+Ich bin ehrlich gesagt etwas ratlos, dazu kommt noch, dass ich noch ziemlicher Anfänger bin, was Linux betrifft,
+und mit dessen Eigenheiten sehr wenig vertraut bin.
+
+Ich hoffe ich konnte mein Problem vertändlich schildern, und hoffe auf baldige Antwort.
+(Falls ich das ganze ins Englishe übersetzen soll, bitte einfach sagen)
+
+Liebe Grüße
+Wolfgang

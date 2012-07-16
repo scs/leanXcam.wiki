@@ -1,0 +1,3 @@
+I am trying to look at the caching options set on the leanXcam kernel but cannot find where these are stored.  I am looking into the L1 caches and need to know if caching is turned on or not.
+
+Thanks.
