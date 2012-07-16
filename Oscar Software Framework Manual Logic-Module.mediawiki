@@ -11,13 +11,13 @@ On the host, the GPIO activity is observed/controlled with an attached stimuli r
 The lgx module is installed with the 'make config' directive. Apart from an identifier for the hardware type the OSCar framework should be compiled for, this also takes a path to the location of an implementation of the lgx module. It then sets a symbolic link to the specified path, compiles and adds the module to the library. If no lgx module is installed, the CPLD can also be accessed via the Cpld module directly without the comfort of named registers etc.
 
 === Target Hardware Resource ===
-See [[Oscar Software Framework Manual/CPLD Module|CPLD module]].
+See [[Oscar Software Framework Manual CPLD Module|CPLD module]].
 
 === Dependencies ===
-* [[Oscar Software Framework Manual/Logic Module|Logic Module]]
-* [[Oscar Software Framework Manual/Simulation Module|Simulation Module]]
-* [[Oscar Software Framework Manual/Stimuli Writer Module|Stimuli Writer Module]]
-* [[Oscar Software Framework Manual/Stimuli Reader Module|Stimuli Reader Module]]
+* [[Oscar Software Framework Manual Logic Module|Logic Module]]
+* [[Oscar Software Framework Manual Simulation Module|Simulation Module]]
+* [[Oscar Software Framework Manual Stimuli Writer Module|Stimuli Writer Module]]
+* [[Oscar Software Framework Manual Stimuli Reader Module|Stimuli Reader Module]]
 
 === Usage ===
 The pseudo code shows the order of functions issues for logic module usage.
