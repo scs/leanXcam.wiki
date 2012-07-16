@@ -12,7 +12,7 @@ Implemented by Martin Kurmann and Sandro Gort as part of their [https://tat.zhaw
 
 == Dependencies ==
 Oscar modules:
-* [[Oscar Software Framework Manual/Runtime DSP Library Module|DSPL]].
+* [[Oscar Software Framework Manual Runtime DSP Library Module|DSPL]].
 
 == API (Labeling) ==
 === regionLabeling ===
