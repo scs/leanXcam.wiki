@@ -8,7 +8,7 @@ This module allows controlling the in- and outputs of the camera boards. The lea
 Uses the GPIO pins of the Blackfin DSP. On some hardware platforms also has the ability to route external signals onto the camera sensor.
 
 === Dependencies ===
-* [[Oscar Software Framework Manual/Logging Module|log]]: For logging.
+* [[Oscar Software Framework Manual Logging Module|log]]: For logging.
 
 === Usage ===
  void *hChain; /* Handle to the DMA chain. */
