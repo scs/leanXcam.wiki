@@ -4,7 +4,7 @@ This tutorial is incompatible with the new SDK from June 2009 and is therefore n
 
 == Introduction ==
 
-This ''tutorial'' should serve as a fast and easy entry point for ''LeanXcam'' application development. Information concerning the developement environment can be found in the [[Users Guide]]. The tutorial is based on the example projects and it is therefore recommended to get the latest source code [http://leanxcam.origo.ethz.ch/download].
+This ''tutorial'' should serve as a fast and easy entry point for ''LeanXcam'' application development. Information concerning the developement environment can be found in the [[Users Guide]]. The tutorial is based on the example projects and it is therefore recommended to get the latest source code [[Downloads]].
 
 This tutorial covers the following example applications:
 * [[Tutorial#wiki-Hello_World | Hello World]] :: Basic image capturing.

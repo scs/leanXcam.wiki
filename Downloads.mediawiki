@@ -143,7 +143,7 @@
 |  LeanXcam Hardware Manual
 |  Overview over the hardware and interfaces.
 |  LX1B/C (1.2.3)
-|  [Hardware_Manual.pdf Download]
+|  [Hardware_Manual.pdf Download] TODO
 |  29.3.2010
 |-
 |  LeanXcam Hardware Layout
@@ -186,46 +186,46 @@
 | uClinux operating system
 | The operating system of the camera
 | v2.1
-| [http://download.origo.ethz.ch/leanxcam/2107/uClinux_leanXcam_v2.1.tar Download] <br> [http://download.origo.ethz.ch/leanxcam/2108/uClinux_v2.1.tar.gz Source]
-| [http://download.origo.ethz.ch/leanxcam/1871/toolchain-bin_v1.1.tar.gz Download v1.1]
+| [https://github.com/scs/uclinux-bin/zipball/leanXcam/v2.1 Download] <br> [https://github.com/scs/uclinux/zipball/release/v2.1 Source]
+| [https://github.com/scs/toolchain-bin/zipball/release/v1.1 Download v1.1]
 | 30.9.2010
 |-
 | 
 | 
 | v2.0-p4
-| [http://download.origo.ethz.ch/leanxcam/2038/uCLinux_leanXcam_v2.0-p4.tar Download] <br>
-[http://download.origo.ethz.ch/leanxcam/2039/uCLinux_v2.0-p4.tar.gz Source]
+| [https://github.com/scs/uclinux-bin/zipball/leanXcam/v2.0-p4 Download] <br>
+[https://github.com/scs/uclinux/zipball/release/v2.0-p4 Source]
 | 
 | 5.8.2010
 |-
 | 
 | 
 | v1.2-p2
-| [http://download.origo.ethz.ch/leanxcam/1469/uClinux_leanXcam_v1.2-p2.tar Download] <br>
-[http://download.origo.ethz.ch/leanxcam/1471/uClinux_leanXcam_v1.2-p2.tar.gz Source]
-| [http://download.origo.ethz.ch/leanxcam/1872/toolchain-bin_v0.8.tar.gz Download v0.8] 
+| [https://github.com/scs/uclinux-bin/zipball/leanXcam/v1.2-p2 Download] <br>
+[https://github.com/scs/uclinux/zipball/release/v1.2-p2 Source]
+| [https://github.com/scs/toolchain-bin/zipball/release/v0.8 Download v0.8]
 | 16.10.2009
 |-
 | 
 | 
 | v1.2-p1
-| [http://download.origo.ethz.ch/leanxcam/1230/uClinux_leanXcam_v1.2-p1.tar Download]
+| [https://github.com/scs/uclinux-bin/zipball/leanXcam/v1.2-p1 Download]
 | 
 | 16.06.2009
 |-
 | U-Boot
 | The boot loader of the camera
 | v1.0-p1
-| [http://download.origo.ethz.ch/leanxcam/946/U-Boot_leanXcam_v1.0-p1.tar Download] <br>
-[http://download.origo.ethz.ch/leanxcam/946/U-Boot_v1.0-p1.tar.gz Source]
+| [https://github.com/scs/u-boot-bin/zipball/leanXcam/release/v1.0-p1 Download] <br>
+[https://github.com/scs/u-boot/zipball/release/v1.0-p1 Source]
 | -
 | 12.12.2008
 |-
 | 
 | 
 | v1.0
-| [http://download.origo.ethz.ch/leanxcam/880/U-Boot_leanXcam_v1.0.tar.gz Download] <br>
-[http://download.origo.ethz.ch/leanxcam/880/U-Boot_v1.0.tar.gz Source]
+| [https://github.com/scs/u-boot-bin/zipball/leanXcam/release/v1.0 Download] <br>
+[https://github.com/scs/u-boot/zipball/release/v1.0 Source]
 | -
 | 14.11.2008
 |}
@@ -242,13 +242,13 @@
 |  leanXcam Software Development Kit
 |  All the tools required to develop on leanXcam in a virtual machine image. Cross compiler version 1.1 for uCLinux v2.XX. Downloadable with a bittorrent client, like for example [http://www.utorrent.com/ uTorrent].
 |  v3.0
-|  [http://download.origo.ethz.ch/leanxcam/2089/leanXcam_SDK_v3.0.torrent Download]
+|  [http://download.origo.ethz.ch/leanxcam/2089/leanXcam_SDK_v3.0.torrent Download] TODO
 |  19.9.2010
 |-
 |  leanXcam Software Development Kit
 |  All the tools required to develop on leanXcam in a virtual machine image. Cross compiler version 0.9 for uCLinux v1.XX. Downloadable with a bittorrent client, like for example [http://www.utorrent.com/ uTorrent].
 |  v2.0
-|  [http://download.origo.ethz.ch/leanxcam/1578/leanXcam_SDK_v2.0.torrent Download]
+|  [http://download.origo.ethz.ch/leanxcam/1578/leanXcam_SDK_v2.0.torrent Download] TODO
 |  June 2009
 |}
 

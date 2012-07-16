@@ -7,7 +7,7 @@
 * osc-cc scs-osc-cc-56b3154
 * libiconv 1.14
 * libzbar 0.10
-* web-view-cpp example code from http://leanxcam.origo.ethz.ch/wiki/web_view_cpp
+* web-view-cpp example code [https://github.com/scs/web-view-cpp]
 
 ===== Compilation steps =====
 1) Build libiconv. Zbar uses libiconv for Qr code decoding. If you don't use QR, you might want to skip this step.
@@ -59,7 +59,7 @@ ln -s /home/oscar/zbar-0.10/build-leanxcam zbar
 </pre>
 * include <zbar.h> (or zbar/include/zbar.h) in image_processing.cpp. Don't forget do add
  using namespace zbar;
-* configure with your preferred options (see http://leanxcam.origo.ethz.ch/wiki/web_view_cpp)
+* configure with your preferred options (see https://github.com/scs/web-view-cpp)
 <pre>./configure</pre>
 * hack Makefile to add libzbar and libiconv:
 ** add zbar include path ( i used CFLAGS var): ''CFLAGS := -c -Wall -Ioscar/include -Izbar/include''

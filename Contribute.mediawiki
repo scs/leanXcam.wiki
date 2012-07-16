@@ -10,7 +10,7 @@ Patches for existing community applications are also welcome, although we can ma
 If you have an interesting project going, but either it is not finished yet or you would like to keep the code closed, you can also contact us and we will consider adding it to the [[Projects on leanXcam]] page.
 
 == Others ==
-Found out how to interface leanXcam with a specific hardware device? Ported an existing program, library or framework to leanXcam? Figured out a clever trick for how to make something work (better)? Write a few lines of instructions and post it in the [http://leanxcam.origo.ethz.ch/forum Forum] or directly write an [[Contribute#wiki-Contact|E-Mail]]. This know-how can then be incorporated into our existing documentation.
+Found out how to interface leanXcam with a specific hardware device? Ported an existing program, library or framework to leanXcam? Figured out a clever trick for how to make something work (better)? Write a few lines of instructions and write an [[Contribute#wiki-Contact|E-Mail]]. This know-how can then be incorporated into our existing documentation.
 
 == Contact ==
 E-Mail: leanXcam@scs.ch
