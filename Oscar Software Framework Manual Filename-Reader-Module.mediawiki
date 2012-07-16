@@ -16,8 +16,8 @@ This module is usually not used directly by the application, but rather other mo
 Not hardware resource related.
 
 === Dependencies ===
-* [[Oscar Software Framework Manual/Simulation Module|sim]]: To get the current time step.
-* [[Oscar Software Framework Manual/Logging Module|log]]: For logging.
+* [[Oscar Software Framework Manual Simulation Module|sim]]: To get the current time step.
+* [[Oscar Software Framework Manual Logging Module|log]]: For logging.
 
 === Usage ===
 Following code segment demonstrates the usage of the frd module. For the sake of simplicity, error checking as well as framework creation and destruction are neglected.
