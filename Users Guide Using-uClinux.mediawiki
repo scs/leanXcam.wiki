@@ -175,17 +175,17 @@ If you are making a lot of changes to the uCLinux boot image, or would like to t
 If ever the Linux or even U-Boot partition on the boot flash becomes corrupted, you most likely will need access to the serial port (RS232) on the board to restore it. 
 
 == Diagnosing the type of failure ==
-# Try a ping to the camera. If there are still replies but the camera is not reachable over higher level protocols (telnet/SSH/FTP) you probably have run into the problem described in [http://leanxcam.origo.ethz.ch/node/113 this forum post]. This means that the boot loader (and actually Linux as well) still works and the camera just hangs during the startup script for your application due to a shell bug. This should only occur on uClinux versions 1.0-p4 or lower. Proceed with [[Users Guide/Using uClinux#Disabling automatic application startup]].
+# Try a ping to the camera. If there are still replies but the camera is not reachable over higher level protocols (telnet/SSH/FTP) you probably have run into the problem described in [http://leanxcam.origo.ethz.ch/node/113 this forum post]. This means that the boot loader (and actually Linux as well) still works and the camera just hangs during the startup script for your application due to a shell bug. This should only occur on uClinux versions 1.0-p4 or lower. Proceed with [[Users Guide Using uClinux#Disabling automatic application startup]].
 # If pinging does not work but the bi-color on-board LED turns off or changes to green after a while, Linux still boots and starts your application. Make sure that you are trying the correct IP address and that your network setup is correct. 
-#*  If you are running uClinux version v1.2 or greater, you can simply unplug the network and let the camera boot. It will reset to the default IP configuration (192.168.1.10) and not start any applications (see [[Users Guide/Using uClinux#Disabling automatic application startup temporarily]] and [[Users Guide/Using uClinux#Resetting the IP address of the camera]]). You have 10 minutes to connect to the camera and resolve the problem before it reboots.
-#*  If you have an old uClinux version, and are sure that you are trying the correct IP address, the application that is automatically launched may somehow lock up the operating system. Proceed with [[Users Guide/Using uClinux#Disabling automatic application startup in U-Boot]].
-# If you came to this step, at least uClinux is corrupted on the flash and you will need to execute the steps described in [[Users Guide/Using uClinux#Getting access to the serial port of the camera]]. Then, open a terminal connection to the camera during bootup and analyze what you are seeing.
-#*  No output: Either the hardware is broken, the serial cable connection is not working properly or U-Boot on the flash has been corrupted. Try to make the camera boot over the serial port as described in [[Users Guide/Using uClinux#(Re-)load bootloader onto camera]]. 
-#*  U-Boot starts booting and after a very short while you see the prompt: 'Press any key to stop booting  5' and a small countdown. Proceed to [[Users Guide/Using uClinux#(Re-)load uClinux onto camera]] to reload the Linux image onto the camera.
+#*  If you are running uClinux version v1.2 or greater, you can simply unplug the network and let the camera boot. It will reset to the default IP configuration (192.168.1.10) and not start any applications (see [[Users Guide Using uClinux#Disabling automatic application startup temporarily]] and [[Users Guide Using uClinux#Resetting the IP address of the camera]]). You have 10 minutes to connect to the camera and resolve the problem before it reboots.
+#*  If you have an old uClinux version, and are sure that you are trying the correct IP address, the application that is automatically launched may somehow lock up the operating system. Proceed with [[Users Guide Using uClinux#Disabling automatic application startup in U-Boot]].
+# If you came to this step, at least uClinux is corrupted on the flash and you will need to execute the steps described in [[Users Guide Using uClinux#Getting access to the serial port of the camera]]. Then, open a terminal connection to the camera during bootup and analyze what you are seeing.
+#*  No output: Either the hardware is broken, the serial cable connection is not working properly or U-Boot on the flash has been corrupted. Try to make the camera boot over the serial port as described in [[Users Guide Using uClinux#(Re-)load bootloader onto camera]]. 
+#*  U-Boot starts booting and after a very short while you see the prompt: 'Press any key to stop booting  5' and a small countdown. Proceed to [[Users Guide Using uClinux#(Re-)load uClinux onto camera]] to reload the Linux image onto the camera.
 #* The boot process moves past the countdown and the camera boots into Linux. If that is the case you now have a Linux console open and can undo any undesired changes you made, set the IP address to a known value etc.
 
 == Resetting the IP address of the camera ==
-If you have an uClinux image version v1.2 or greater installed on your system and it has not explicitely been disabled, booting into fallback mode is supported (see [[Users Guide/Using uClinux#Boot procedure of �Clinux]] for details). Fallback mode is entered if the network cable is not plugged in during boot.
+If you have an uClinux image version v1.2 or greater installed on your system and it has not explicitely been disabled, booting into fallback mode is supported (see [[Users Guide Using uClinux#Boot procedure of �Clinux]] for details). Fallback mode is entered if the network cable is not plugged in during boot.
 
 After ten minutes, the camera reboots automatically, so the recommended procedure is:
 * Prepare the network settings of your host to be able to reach an IP in the 192.168.1.xxx range.
@@ -196,7 +196,7 @@ After ten minutes, the camera reboots automatically, so the recommended procedur
 * Reboot camera (or let it reboot automatically). It will come up again with the IP settings configured in the environment variables.
 
 == Accessing the bootloader console ==
-Follow the procedure in [[Users Guide/Using uClinux#Getting access to the serial port of the camera]] to be able to communicate with the camera over the serial port. Make sure the boot jumper is NOT set on the camera. Open a terminal to the camera und plug it in. You will see the output from the boot process of the camera. Very early during the boot process, U-Boot will display a prompt like this
+Follow the procedure in [[Users Guide Using uClinux#Getting access to the serial port of the camera]] to be able to communicate with the camera over the serial port. Make sure the boot jumper is NOT set on the camera. Open a terminal to the camera und plug it in. You will see the output from the boot process of the camera. Very early during the boot process, U-Boot will display a prompt like this
  Press any key to stop booting  5
 and a countdown. Pressing any key during this countdown will bring you right to the bootloader console prompt.
 
@@ -211,7 +211,7 @@ Save the current state of the environment variables to flash:
  saveenv
 
 == Getting access to the serial port of the camera ==
-You will have to craft a cable to connect your camera to the PC over the serial port. See [[Users Guide/Using uClinux#Crafting a cable for serial access]] for how to do that. Additionally you will need a terminal client like Hypterterminal on Windows or minicom on Linux. Configure the terminal client like described in [[Users Guide/Board Connectivity#Serial interface (UART)]].
+You will have to craft a cable to connect your camera to the PC over the serial port. See [[Users Guide Using uClinux#Crafting a cable for serial access]] for how to do that. Additionally you will need a terminal client like Hypterterminal on Windows or minicom on Linux. Configure the terminal client like described in [[Users Guide Board Connectivity#Serial interface (UART)]].
 
 Most modern computers unfortunately do not have an exterior serial port anymore. They only have a 9-pin connector on the motherboard to which adapters exist that occupy one of the card slots on the back of your computer and contain a DB9 plug. If you need to boot over the serial port because the bootloader is corrupted, you will have to get one of these or a serial port interface card, since booting over a USB-to-serial converter does not work in our experience. If you just need to get access to the bootloader console, a USB-to-serial converter will do fine.
 
@@ -220,12 +220,12 @@ You find the position of the connector for one side of the cable [http://downloa
 
 == Disabling automatic application startup ==
 === Disabling automatic application startup temporarily ===
-For Linux version v1.2 or higher, the camera will boot in fallback mode if no network cable is attached during bootup and fallback mode has not explicitely been disabled. See [[Users Guide/Using uClinux#Boot procedure of �Clinux]] for a more elaborate explanation. Fallback mode also resets the IP address to the default address (192.168.1.10) apart from not executing the automatic startup script. After ten minutes, the camera reboots automatically, so the recommended procedure is:
+For Linux version v1.2 or higher, the camera will boot in fallback mode if no network cable is attached during bootup and fallback mode has not explicitely been disabled. See [[Users Guide Using uClinux#Boot procedure of �Clinux]] for a more elaborate explanation. Fallback mode also resets the IP address to the default address (192.168.1.10) apart from not executing the automatic startup script. After ten minutes, the camera reboots automatically, so the recommended procedure is:
 * Prepare the network settings of your host to be able to reach an IP in the 192.168.1.xxx range.
 * Unplug network cable and plug in camera.
 * Wait for one minute until the camera has booted to fallback mode.
 * Plug in the network cable and open a console (e.g. telnet 192.168.1.10) to the camera.
-* Disable application startup permanently (see [[Users Guide/Using uClinux#Disabling automatic application startup in Linux]])
+* Disable application startup permanently (see [[Users Guide Using uClinux#Disabling automatic application startup in Linux]])
 * Reboot camera (or let it reboot automatically). It will come up again with the IP settings configured in the environment variables.
 
 For older Linux versions this will not work.
@@ -239,15 +239,15 @@ If later, you would like to reenable the script, type
  fw_setenv runscript /mnt/app/<Your-application>/run.sh
 
 === Disabling automatic application startup in U-Boot ===
-For this, you need access to the bootloader console (see [[Users Guide/Using uClinux#Accessing the bootloader console]]). Then, simply type:
+For this, you need access to the bootloader console (see [[Users Guide Using uClinux#Accessing the bootloader console]]). Then, simply type:
  setenv runscript
  saveenv
-To reenable startup from Linux after the problem has been resolved see [[Users Guide/Using uClinux#Disabling automatic application startup in Linux]].
+To reenable startup from Linux after the problem has been resolved see [[Users Guide Using uClinux#Disabling automatic application startup in Linux]].
 
 == (Re-)load bootloader onto camera ==
 [http://docs.blackfin.uclinux.org/doku.php?id=bootloaders:u-boot:loading#boot_via_the_uart Bootloaders U-Boot loading] contains a manual on how to load a U-Boot image over the UART port. We found the option using the Windows program ldrviewer to work best. Make sure to place the Boot Jumper described in the hardware manual before attempting this.
 
-This just places the bootloader in RAM and stores nothing on the flash. To write it to the flash persistently, place the u-boot.ldr file in the tftp-root (see [[Users Guide/Using uCLinux#TFTP|Setting up TFTP]]) on the host and execute the following sequence of commands in the terminal connected to the UART port of the camera after loading U-Boot to RAM:
+This just places the bootloader in RAM and stores nothing on the flash. To write it to the flash persistently, place the u-boot.ldr file in the tftp-root (see [[Users Guide Using uCLinux#TFTP|Setting up TFTP]]) on the host and execute the following sequence of commands in the terminal connected to the UART port of the camera after loading U-Boot to RAM:
 
  $> setenv serverip [SERVER-IP]
  $> setenv ipaddr [BOARD-IP]
@@ -264,7 +264,7 @@ To store the changed environment variables permanently in the flash memory, writ
 == (Re-)load uClinux onto camera ==
 This requires a working boot loader. If this is not the case, see previous section.
 
-Place the uImage file in the tftp-root of the host and start the (see [[Users Guide/Using uCLinux#TFTP|TFTP]]) server. Follow the instructions in [[Users Guide/Using uClinux#Accessing the bootloader console]] to get into the bootloader console and there type:
+Place the uImage file in the tftp-root of the host and start the (see [[Users Guide Using uCLinux#TFTP|TFTP]]) server. Follow the instructions in [[Users Guide Using uClinux#Accessing the bootloader console]] to get into the bootloader console and there type:
 
  $> setenv serverip [SERVER-IP]
  $> run updlinux
