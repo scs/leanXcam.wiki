@@ -16,9 +16,9 @@ See the documentation for the frame capture device driver for specifics concerni
 ** PPI interface and PPI DMA
 
 === Dependencies ===
-* [[Oscar Software Framework Manual/Logging Module|log]]: For error logging.
+* [[Oscar Software Framework Manual Logging Module|log]]: For error logging.
 Host only:
-* [[Oscar Software Framework Manual/Filename Reader Module|frd]]: To get the current file name of the image to be read this time step.
+* [[Oscar Software Framework Manual Filename Reader Module|frd]]: To get the current file name of the image to be read this time step.
 
 === Usage ===
 Following code segment demonstrates the usage of the cam module. It is a simple example of a typical program sequence, and does not cover all the functionality of the module. For the sake of simplicity, error checking as well as framework creation and destruction are neglected.
@@ -63,7 +63,7 @@ Following code segment demonstrates the usage of the cam module. It is a simple 
 # Set the current area of interest of the camera, i.e. the rectangular section of the image transferred to the frame buffer. In this case we select 128 x 128 pixels in the lower left corner of the image.
 # Set the frame buffers used by the driver. This is where the data received by the CMOS sensor is written by the DMA. We set two frame buffers with the buffer IDs 0 and 1 to be able to do double-buffering.
 # Create an automatically managed double buffer. This is optional and can be skipped for added flexibility at the cost of less comfort.. If a double buffer is created, the application does not need to keep track of which buffer to capture to next, but can just supply <tt>OSC_CAM_MULTI_BUFFER</tt> as frame buffer ID in all following calls to cam methods.
-# Getting a picture from the camera is a two-step process. First, a new capture has to be set up. This initializes and starts the DMAs to write the next image data frame coming over the interface from the sensor to the specified frame buffer. This is a non-blocking method that does not wait until the capture is complete, so the application can do other tasks while waiting for the DMA to finish. The the [[Oscar Software Framework Manual/General Purpose Input Output Module|GPIO]] module is invoked to signal to the camera module, that a new image should be acquired.
+# Getting a picture from the camera is a two-step process. First, a new capture has to be set up. This initializes and starts the DMAs to write the next image data frame coming over the interface from the sensor to the specified frame buffer. This is a non-blocking method that does not wait until the capture is complete, so the application can do other tasks while waiting for the DMA to finish. The the [[Oscar Software Framework Manual General Purpose Input Output Module|GPIO]] module is invoked to signal to the camera module, that a new image should be acquired.
 # This is the second step of the capture process and blocks until the image is fully in RAM. Optionally a timeout can be given to still guarantee reactivity of the application, even when waiting for an external trigger. The second optional argument is the maximum age of the image returned, i.e. if this call was made considerable after the image finished transferring to RAM, it will fail.
 # If the application does not care about the actuality of the image, it can call <tt>OSCCamReadLatestPicture()</tt>, which just returns the newest valid image matching the area of interest configured.
 
