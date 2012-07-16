@@ -1,4 +1,3 @@
-Looking for something in particular? '''[http://leanxcam.origo.ethz.ch/search/node/ Search the wiki and forum]''' for keywords.
 
 This is a list of available documentation topics:
 

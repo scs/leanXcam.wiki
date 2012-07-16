@@ -29,7 +29,7 @@ This project develops and maintains the [[Oscar Software Framework Manual/Descri
 
 The board schematics, layout and components are also published in the '''[[Downloads|Download]]''' area and are licensed under an open source hardware license.
 
-For further details, check out the '''[[Documentation]]''' page or '''[http://leanxcam.origo.ethz.ch/search/node/ search the wiki and forum]'''.
+For further details, check out the '''[[Documentation]]'''.
 
 ==Software==
 All the software that is needed to develop and run software on the leanXcam can be found on the [[Software]] page. This include the U-Boot boot-loader and the &mu;Clinux operatingsystem, both as source code and binaries and the source code of the [[Oscar Software Framework Manual/Description|Oscar Software Framework]] in addition to example applications to give you a smooth start.
@@ -46,8 +46,6 @@ The leanXcam can be ordered from [http://www.systronics.ch/wwwdeutsch/produkte/v
 A great deal of the documentation of the leanXcam platform is maintained on the [[Documentation]] page.
 
 But some parts, like API descriptions are kept inside the source code of our software and put together with [http://www.doxygen.org/ Doxygen] documentation system. These parts of the documentation may be downloaded on the '''[[Downloads|Download]]''' page.
-
-If you are looking for something in particular, another easy option is to '''[http://leanxcam.origo.ethz.ch/search/node/ search the wiki and forum]'''.
 
 If you already got a camera, '''[[Getting started| get started here]]'''.
 
