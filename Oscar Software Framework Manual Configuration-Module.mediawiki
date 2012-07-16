@@ -11,7 +11,7 @@ The configuration module provides support to read/write configuration files of t
  EXPOSURE_TIME: 380
 
 === Dependencies ===
-* [[Oscar Software Framework Manual/Logging Module|log]]: For error logging.
+* [[Oscar Software Framework Manual Logging Module|log]]: For error logging.
 
 === Usage ===
 
