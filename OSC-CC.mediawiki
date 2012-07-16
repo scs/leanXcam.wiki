@@ -1,10 +1,10 @@
 == Overview ==
 OSC-CC stands for "Open Source Camera - Code Collection" and is a container for the exchange of code related to machine vision or generally useful for development on the leanXcam. It can be downloaded [[downloads#Frameworks|here]].
 
-As the name suggests, OSC-CC comes in the form of independent modules, some of which depend on the [[Oscar Software Framework Manual/Description|Oscar Software Framework]] or on other modules in the collection. To allow for a maximum of flexibility, each function block is compiled into its own small library. The result is therefore a collection of small, single-purpose C libraries, each of which can have its own license attached. Most of them are published "as-is" under an open source license ([http://www.gnu.org/copyleft/lesser.html LGPL]) and free for anyone to reuse in their own projects. 
+As the name suggests, OSC-CC comes in the form of independent modules, some of which depend on the [[Oscar Software Framework Manual Description|Oscar Software Framework]] or on other modules in the collection. To allow for a maximum of flexibility, each function block is compiled into its own small library. The result is therefore a collection of small, single-purpose C libraries, each of which can have its own license attached. Most of them are published "as-is" under an open source license ([http://www.gnu.org/copyleft/lesser.html LGPL]) and free for anyone to reuse in their own projects. 
 
 Because of this open development model, no support or guarantees whatsoever can be provided by [http://www.scs-vision.ch Supercomputing Systems AG] or this site. If you found a bug or problem in existing code, we are happy to make patches, bug fixes or additional documentation you provide available to the community for you though.
-To ensure making [[Contribute|contributions]] is as easy as possible, the development of OSC-CC is only loosely coordinated and the requirements for documentation and coding style are relaxed compared to the [[Oscar Software Framework Manual/Description|Oscar Software Framework]].
+To ensure making [[Contribute|contributions]] is as easy as possible, the development of OSC-CC is only loosely coordinated and the requirements for documentation and coding style are relaxed compared to the [[Oscar Software Framework Manual Description|Oscar Software Framework]].
 
 == Content ==
 Currently, the following modules are available:
@@ -36,7 +36,7 @@ All OSC-CC modules are self-contained, i.e. each individual library can be compi
 
 == Usage ==
 === Configure and build OSC-CC ===
-Configure OSC-CC by specifying the path to the [[Oscar Software Framework Manual/Description|Oscar Software Framework]] and running the configuration utility of Oscar:
+Configure OSC-CC by specifying the path to the [[Oscar Software Framework Manual Description|Oscar Software Framework]] and running the configuration utility of Oscar:
 
  xxx/osc-cc$ ./configure
 
