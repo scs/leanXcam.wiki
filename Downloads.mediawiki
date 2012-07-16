@@ -114,7 +114,7 @@
 |  OpenCV
 |  The official OpenCV library adapted to run on the leanXcam.<br>[[OpenCV|Documentation]]
 |  2.0.0
-|  [http://leanxcam.origo.ethz.ch/download/1892 Download]
+|  [http://leanxcam.origo.ethz.ch/download/1892 Download] TODO
 |  -
 |  21.05.2010
 |}
@@ -137,13 +137,13 @@
 |  First steps with your leanXcam
 |  Leads you through the installation and setup process of your leanXcam
 |  v1.0
-|  [http://download.origo.ethz.ch/leanxcam/1358/First%20Steps%20with%20your%20leanXcam.pdf Download]
+|  [http://download.origo.ethz.ch/leanxcam/1358/First%20Steps%20with%20your%20leanXcam.pdf Download] TODO
 |  June 2009
 |-
 |  LeanXcam Hardware Manual
 |  Overview over the hardware and interfaces.
 |  LX1B/C (1.2.3)
-|  [http://download.origo.ethz.ch/leanxcam/1520/Hardware_Manual.pdf Download]
+|  [Hardware_Manual.pdf Download]
 |  29.3.2010
 |-
 |  LeanXcam Hardware Layout
