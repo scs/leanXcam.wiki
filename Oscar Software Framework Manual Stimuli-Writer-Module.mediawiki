@@ -40,7 +40,7 @@ The stimuli writer is used inside the framework to report GPIO activity from the
 Not hardware resource related.
 
 === Dependencies ===
-* [[Oscar Software Framework Manual/Simulation Module|Simulation Module]]
+* [[Oscar Software Framework Manual Simulation Module|Simulation Module]]
 
 === Usage ===
 The pseudo code shows the order of functions issues for stimuli writer usage.
