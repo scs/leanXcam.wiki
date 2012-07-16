@@ -172,8 +172,7 @@
 |}
 
 == System ==
-<span style="color:red">'''Careful: When up- or downgrading Linux the matching
-[[Users Guide Development#wiki-Toolchain|Toolchain]] (cross-compiler) MUST also be installed to compile all applications for that operating system.'''</span>
+'''Careful: When up- or downgrading Linux the matching [[Users Guide Development#wiki-Toolchain|Toolchain]] (cross-compiler) MUST also be installed to compile all applications for that operating system.'''
 {| class="wikitable" border="1px solid darkgray" cellpadding="2" width=100%
 |-
 !  Name 
@@ -187,7 +186,8 @@
 | The operating system of the camera
 | v2.1
 | [https://github.com/scs/uclinux-bin/zipball/leanXcam/v2.1 Download] <br> [https://github.com/scs/uclinux/zipball/release/v2.1 Source]
-| [https://github.com/scs/toolchain-bin/zipball/release/v1.1 Download v1.1]
+| [https://github.com/scs/toolchain-bin/zipball/release/v1.1 Download v1.1] <br>
+[http://blackfin.uclinux.org/git/?p=readonly-mirrors/toolchain.git;a=snapshot;h=1fc5eaa605;sf=tgz Source v1.1]
 | 30.9.2010
 |-
 | 
