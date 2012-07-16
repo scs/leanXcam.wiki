@@ -5,7 +5,7 @@ Go to [[Oscar Software Framework Manual#Table of Contents|Table of Contents]].
 This module allows images to be compressed into a JPEG image. A raw image which is supplied to the module's encoding function as an <tt>OSC_PICTURE</tt> is compressed according to a quality factor and written into the supplied buffer. This data may then fe written directly into a file to form a valid JPEG image.
 
 === Dependencies ===
-* [[Oscar Software Framework Manual/Logic Module|log]]: For logging.
+* [[Oscar Software Framework Manual Logic Module|log]]: For logging.
 
 === Usage ===
  
