@@ -114,7 +114,7 @@
 |  OpenCV
 |  The official OpenCV library adapted to run on the leanXcam.<br>[[OpenCV|Documentation]]
 |  2.0.0
-|  [http://leanxcam.origo.ethz.ch/download/1892 Download] TODO
+|  [https://github.com/scs/leanXopencv Download]
 |  -
 |  21.05.2010
 |}
@@ -137,37 +137,37 @@
 |  First steps with your leanXcam
 |  Leads you through the installation and setup process of your leanXcam
 |  v1.0
-|  [http://download.origo.ethz.ch/leanxcam/1358/First%20Steps%20with%20your%20leanXcam.pdf Download] TODO
+|  [http://www.scs-vision.ch/download/leanxcam/First_Steps.pdf Download]
 |  June 2009
 |-
 |  LeanXcam Hardware Manual
 |  Overview over the hardware and interfaces.
 |  LX1B/C (1.2.3)
-|  [Hardware_Manual.pdf Download] TODO
+|  [http://www.scs-vision.ch/download/leanxcam/Hardware_Manual.pdf Download]
 |  29.3.2010
 |-
 |  LeanXcam Hardware Layout
 |  PCB Layout of the leanXcam
 |  LX1B (1.2)
-|  [http://download.origo.ethz.ch/leanxcam/875/Layout.pdf Download]
+|  [http://www.scs-vision.ch/download/leanxcam/Layout.pdf Download]
 |  13.11.2008
 |-
 |  LeanXcam Hardware Partlist
 |  Partlist (BOM) of the leanXcam
 |  LX1B (1.2)
-|  [http://download.origo.ethz.ch/leanxcam/875/Partlist.pdf Download]
+|  [http://www.scs-vision.ch/download/leanxcam/Partlist.pdf Download]
 |  13.11.2008
 |-
 |  LeanXcam Hardware Schematics
 |  Schematics of the leanXcam
 |  LX1B (1.2)
-|  [http://download.origo.ethz.ch/leanxcam/875/Schematics.pdf Download]
+|  [http://www.scs-vision.ch/download/leanxcam/Schematics.pdf Download]
 |  13.11.2008
 |-
 |  CE Declaration of Conformity (DoC)
 |  Declares that leanXcam passed the CE label conformity test
 |  LX1B/C
-|  [http://download.origo.ethz.ch/leanxcam/1437/CE-Konformitätserklärung.pdf Download]
+|  [http://www.scs-vision.ch/download/leanxcam/CE-Konformitaetserklaerung.pdf Download]
 |  01.10.2009
 |}
 
@@ -242,13 +242,13 @@
 |  leanXcam Software Development Kit
 |  All the tools required to develop on leanXcam in a virtual machine image. Cross compiler version 1.1 for uCLinux v2.XX. Downloadable with a bittorrent client, like for example [http://www.utorrent.com/ uTorrent].
 |  v3.0
-|  [http://download.origo.ethz.ch/leanxcam/2089/leanXcam_SDK_v3.0.torrent Download] TODO
+|  [http://www.scs-vision.ch/download/leanxcam/leanXcam_SDK_v3.0.torrent Download]
 |  19.9.2010
 |-
 |  leanXcam Software Development Kit
 |  All the tools required to develop on leanXcam in a virtual machine image. Cross compiler version 0.9 for uCLinux v1.XX. Downloadable with a bittorrent client, like for example [http://www.utorrent.com/ uTorrent].
 |  v2.0
-|  [http://download.origo.ethz.ch/leanxcam/1578/leanXcam_SDK_v2.0.torrent Download] TODO
+|  (Not available anymore)
 |  June 2009
 |}
 

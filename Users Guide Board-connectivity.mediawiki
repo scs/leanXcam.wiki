@@ -63,7 +63,7 @@ Be sure not to make a typo or change anything else, since the content of this va
 == I2C (Inter-Integrated Circuit) ==
 The pins required to attach I2C slave devices to the camera are available over one of the pin headers (see [[Downloads|''leanXcam Hardware Manual'']]). When knowing the address of the slave, communicating with it can then be done by reading and writing from/to the ''/dev/i2c-0'' device node, which represents the I2C adapter on the Blackfin. 
 
-This is demonstrated by [http://download.origo.ethz.ch/leanxcam/1588/i2c.c this] TODO code sample, contributed by [http://www.kiwijoghurt.org/ Team Kiwijoghurt]: '''[http://download.origo.ethz.ch/leanxcam/1588/i2c.c i2c.c]'''.
+This is demonstrated by [http://www.scs-vision.ch/download/leanxcam/i2c.c this] code sample, contributed by [http://www.kiwijoghurt.org/ Team Kiwijoghurt]: '''[http://www.scs-vision.ch/download/leanxcam/i2c.c i2c.c]'''.
 
 == File transfer ==
 There are a number of possibilities to transfer files from and to the board
