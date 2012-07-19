@@ -3,8 +3,7 @@
 LeanXstream is a very simple application for streaming Video (uncompressed).
 
 *Author: baettig baettig
-*Download: [http://download.origo.ethz.ch/leanxcam/1602/leanXstream.tgz leanXstream.tgz]
-			TODO
+*Download: [https://github.com/scs/leanXstream leanXstream]
 *License: [http://www.gnu.org/licenses/lgpl.html lgpl]
 *Oscar Version tested: v1.3-p1
 
@@ -73,8 +72,7 @@ There are nc and mplayer versions precompiled for windows. Just download them an
 A simple alarm system. Stores images as soon as something moves. Built in live video stream.
 
 *Author: baettig baettig
-*Download: [http://download.origo.ethz.ch/leanxcam/1601/leanXalarm.tgz leanXalarm.tgz]
-	TODO
+*Download: [https://github.com/scs/leanXalarm leanXalarm]
 *License: [http://www.gnu.org/licenses/lgpl.html lgpl]
 *Oscar Version tested: v1.3-p1
 
@@ -97,8 +95,7 @@ To watch live video from your cam, enter the following command in the leanXalarm
 A very fast and robust bar code reader. Watch what it does with the live video stream.
 
 *Authors: baettig baettig (leanXcam port + app), spadix (zebra library)
-*Download: [http://download.origo.ethz.ch/leanxcam/1603/leanXzebra.tgz leanXzebra.tgz]
-	TODO
+*Download: [https://github.com/scs/leanXzebra leanXzebra]
 *License: [http://www.gnu.org/licenses/lgpl.html lgpl]
 *Oscar Version tested: v1.3-p1
 
