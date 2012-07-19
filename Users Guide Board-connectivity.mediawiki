@@ -19,7 +19,7 @@ Password: oscar
 === Telnet ===
 Telnet is the easiest way to connect to Linux, since it requires no password. Both Linux as well as the DOS console in Windows feature a telnet client. Connecting from your host machine thus can be done on both platforms with:
 
- >$ telnet ''Board-IP''
+ >$ telnet Board-IP
 
 To terminate a connection simply type
 
@@ -28,7 +28,7 @@ To terminate a connection simply type
 === Secure Shell (SSH) ===
 The secure shell provides a real login on the leanXcam and thus requires a username and password. Since the Linux is compiled as a single-user operating system, the only user is root. Under Linux you can connect from your host machine with:
 
- $ ssh root@''<board-address>''
+ $ ssh root@<board-address>
 
 When asked for the password, enter:
 
