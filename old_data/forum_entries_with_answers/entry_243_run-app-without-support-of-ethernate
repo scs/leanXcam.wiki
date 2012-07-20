@@ -1,0 +1,91 @@
+title: run app without support of ethernate
+
+    I just want to know how can i run my application in leanxcam without support of ethernet.
+    When i connect the thernate cable and start camera my application runs properly. But
+when i removed ethernate cable and start camera it dosent get start. in my application 
+there is no any socket function.i use simple image capture and generate one gpio output. 
+plz help me to solve my problem.
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+By default, leanXcam enters a fallback mode if no Ethernet link can be established after startup. As described [[Users Guide/Using uClinux#Boot procedure of µClinux|here in the documentation]] this behavior can be disabled by setting a U-Boot environment variable like this:
+
+ root:> fw_setenv fallback_disable 1
+
+Kind regards
+
+Markus
+
+
+
+### comment: utopia
+##################################################
+
+if i have changed the fallback mode then how can i come back to privious mode.
+
+
+
+### comment: utopia
+##################################################
+
+  i have tryed this (disable fall back mode) but still my problem is not solved. still my application dose not started if i have not connect ethernate cable. 
+  what can i do now to run my app without support of ethernate.
+
+
+
+### comment: beat8
+##################################################
+
+Hi
+
+There's actually a typo in the previous command to disable the fallback. It should be
+ root:> fw_setenv fallback_disabled 1
+Now your application should also start without the ethernet cable plugged in.<br>
+To enable the fallback option you simply delete the fallback_disabled variable with
+ root:> fw_setenv fallback_disabled
+
+best regards
+
+beat
+
+
+
+### comment: utopia
+##################################################
+
+thank you so much. you solved my problem.
+
+
+
+one more tip i want.
+is it possible to use the uart port on linxcam bord for serial communication. if yes how.
+
+
+regards,
+Nilesh
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Nilesh
+
+Sorry about that typo before. Yes, the leanXcam is capable of communication serially with another device over the UART port. Since by default, the UART is occupied by the Linux root console though, this first has to be disabled:
+
+ fw_setenv bootargs "root=/dev/mtdblock0 rw console=null"
+
+Afterwards the char device /dev/ttyBF0 can be used to read and write over the serial port.
+
+Kind regards
+
+Markus
+
+
+

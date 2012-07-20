@@ -1,0 +1,18 @@
+title: porting Oscar framework to other ARM linux
+
+can we port this oscar framework to other ARM linux . such port will work .
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+You can certainly try to port the framework to another processor and board, but you will end up rewriting most of the code as most of it is hardware specific. Most modules provide hardware abstraction and therefore are quite specific to our board or at least the Blackfin processor. What you could reuse are some of the helper modules like cfg, bmp, vis etc.
+
+Regards
+
+Markus
+
+
+

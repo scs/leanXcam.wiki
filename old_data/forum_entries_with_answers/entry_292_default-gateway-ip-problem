@@ -1,0 +1,140 @@
+title: default gateway ip problem
+
+Hi there,
+
+I started playing around with the leanXcam.
+
+First point is that I think the links for downloading the newest operating system are wrong. If I click on the link for the source code I get the image and if I click on the link for the image I get the source.
+
+While configuring the camera for our network I discovered a strange behavior:
+I tried to set a default gateway ip. I did this with the following command:
+
+fw_setenv gatewayip x.x.x.x
+
+I can read it back with the fw_printenv command. But after a restart of the camera there is no entry in the routing table for the default gateway. It looks like the camera ignores this u-boot environment variable. I have to add the default gateway with the "route add default gw x.x.x.x"  command.
+
+Does someone else have that problem or did I do something wrong?
+
+Thank you very much!
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello and welcome
+
+First, thank you for the hint about the wrong download links. It should be fixed now.
+
+As far as I can tell you are doing everything correctly. But I just tested it again on my camera and changing the gateway seems to work without problems. 
+
+Are you sure you do not have the camera configured to get its network configuration over DHCP? In this case it will ignore the 'gatewayip' variable since this parameter should be supplied by the DHCP server. Do changes to the IP address 'ipaddr' of the camera get applied correctly?
+
+Kind regards
+
+Markus
+
+
+
+### comment: eribus
+##################################################
+
+Hello!
+
+Thank you for your response!
+
+I configured the camera with a manual ip (not DHCP). I'm using the following settings:
+
+
+root:/mnt/app> fw_printenv
+
+bootargs=root=/dev/mtdblock0 rw console=ttyBF0,115200
+
+bootcmd=run boot
+
+bootdelay=2
+
+baudrate=115200
+
+loads_echo=1
+
+autoload=no
+
+rootpath=/romfs
+
+loadaddr=0x1000000
+
+flash_base_linux=0x10028000
+
+
+flash_base_monitor=0x10000000
+
+loadaddr-linux=0x2000000
+
+boot=bootm $(flash_base_linux)
+
+nokgdbargs=setenv bootargs root=/dev/mtdblock0 rw console=ttyBF0,115200
+
+nfsargs=setenv bootargs root=/dev/nfs rw 
+
+nfsroot=$(serverip):$(rootpath) console=ttyBF0,57600
+
+upduboot=tftp $(loadaddr) u-boot.ldr; cp.b $(loadaddr) $(flash_base_monitor) $(filesize) 
+
+updlinux=tftp $(loadaddr-linux) uImage; cp.b $(loadaddr-linux) $(flash_base_linux) $(filesize)
+
+tstuboot=tftp $(loadaddr) u-boot.bin; go $(loadaddr)
+
+tstlinux=tftp $(loadaddr-linux) uImage; bootm $(loadaddr-linux)
+
+hwrev=LX_1.1_C
+
+netmask=255.255.255.0
+
+ipaddr=192.168.1.10
+
+serverip=192.168.1.250
+
+hostname=cam
+
+gatewayip=192.168.1.250
+
+
+(my gateway has the unusual adress of 192.168.168.1.250)
+
+The communication inside the subnet works fine. But I can not reach hosts outside the subnet. if i check the routing table with "route" i get the following answer:
+
+
+root:/mnt/app> route 
+
+Kernel IP routing table
+
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+
+192.168.1.0     *               255.255.255.0   U     0      0        0 eth0
+
+so one sees there is no entry for the gateway.. I added it then manually with: "route add default gw 192.168.1.150"
+afterwards the table looks like this:
+
+
+root:/mnt/app> route       
+
+Kernel IP routing table
+
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+
+192.168.1.0     *               255.255.255.0   U     0      0        0 eth0
+
+default         192.168.1.250   0.0.0.0         UG    0      0        0 eth0
+
+
+and then I can reach hosts from other subnets too...
+
+It seems that the camera is not going to add the default gateway in the routing table? Or is there something else I did wrong?
+
+Thank you again!
+
+
+
+

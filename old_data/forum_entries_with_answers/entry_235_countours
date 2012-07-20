@@ -1,0 +1,31 @@
+title: countours
+
+please help me,how get countours of obiects in oscar library?
+ are there built in functions to get countours of object?
+if no,please tell me how get the countour.
+please reply for me,very thanks. 
+
+
+### comment: beat8
+##################################################
+
+Hi
+
+Yes there are such functions in the vis-module inside the oscar framework. The function <code>OscVisSobel</code> for edge detection might be of help.
+
+Regards
+
+Beat
+
+
+
+### comment: rojy
+##################################################
+
+ 
+are there another function to deal with contour of object if image has several contours?
+mean that,can i access contour by contour?
+thanks.
+
+
+

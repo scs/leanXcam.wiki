@@ -1,0 +1,185 @@
+title: thread dies in socket receive
+
+hello everybody!
+
+i hava a big problem with my socket connection on the leanXcam!
+
+after the start of application my leanXcam opens a tcp socket with which a client can connect. then the client sends a request every second to get the value of a tilt-sensor.
+that works without any problems but after a few minutes (or hours) my receive thread dies and the connection to client will be closed. 
+
+is there anything wrong im my receive thread???
+
+[code]#include "tcpsocket.h"
+#include "template.h"
+#include <pthread.h>
+#include "tilt.h"
+#include "laser_pos.h"
+#include <errno.h>
+#include "cam.h"
+#include "lps_cfg.h"
+
+int stopListenThread;
+pthread_mutex_t mutexTcp = PTHREAD_MUTEX_INITIALIZER;
+pthread_t listenThread;
+int socket_fd;
+int responseCount;
+
+int alreadyConnected = 0;
+
+int create_socket(unsigned short port)
+{
+printf("Create tcp socket at port %d\n", port);
+serversock = socket(AF_INET, SOCK_STREAM, 0);
+if(serversock < 0)
+{
+printf("Failed to create socket at port %d. ret = %d", port, serversock);
+OscLog(ERROR, "Failed to create socket at port %d", port);
+}
+memset(&myserver, 0, sizeof(myserver)); //clear struct
+myserver.sin_family = AF_INET; //internet / IP
+myserver.sin_addr.s_addr = htonl(INADDR_ANY); //incoming addr
+myserver.sin_port = htons(port);
+socket_fd = serversock;
+OscLog(ERROR, "Bind and listen to socket. fd = %d\n", socket_fd);
+int ret = bind(socket_fd, (struct sockadr*) &myserver, sizeof(myserver));
+if(ret < 0)
+{
+OscLog(ERROR, "Failed to bind sochet. err = %d\n", errno);
+return ret;
+}
+ret = listen(socket_fd, 10);
+if(ret < 0)
+{
+OscLog(ERROR, "Failed to listen on sochet. err = %d", ret);
+return ret;
+}
+stopListenThread = 0;
+OscLog(ERROR, "Listen to socket...\n"); 
+
+responseCount = 0;
+pthread_create(&listenThread, NULL, ListenThread, (void*)&socket_fd);
+
+return serversock;
+}
+
+void *ListenThread(void* arg)
+{
+int ret = 0;
+char buf[255];
+char sendBuffer[50];
+
+int addrlen;
+int nbytes = 0;
+int fd = *((int*)arg);
+struct sockaddr_in clientaddr; //client address
+int fdmax; //maximum file descriptor number
+int listener; //listening socket descriptor
+int newfd; //newly accept()ed socket descripto
+fd_set master; //master file descriptor list
+fd_set read_fds; //temp file descriptor list for select()
+listener = fd;
+FD_SET(listener, &master); //add the listener to the master set
+
+/* keep track of the biggest file descriptor */
+fdmax = listener; /* so far, it's this one*/
+OscLog(ERROR, "start listener thread with fd = %d\n", listener);
+while(1)
+{
+read_fds = master;
+
+if(select(fdmax+1, &read_fds, NULL, NULL, NULL) == -1)
+{
+     OscLog(ERROR, "Server-select() error!");
+     close(fdmax + 1);
+}
+
+  /*run through the existing connections looking for data to be read*/
+
+for(fd = listener; fd <= fdmax; fd++)
+{
+if(FD_ISSET(fd, &read_fds))
+{ /* we got one... */
+if(fd == listener)
+{
+        /* handle new connections */
+        addrlen = sizeof(clientaddr);
+if((newfd = accept(listener, (struct sockaddr *)&clientaddr, &addrlen)) == -1)
+{
+    OscLog(ERROR, "Server-accept() error!");
+}
+else
+{
+  OscLog(ERROR, "Server-accept() is OK...\n");
+FD_SET(newfd, &master); /* add to master set */
+if(newfd > fdmax)
+{ /* keep track of the maximum */
+    fdmax = newfd;
+  }
+OscLog(ERROR, "New connection from %s on socket %d\n", inet_ntoa(clientaddr.sin_addr), newfd);
+alreadyConnected = 1;
+}
+
+}
+else
+{
+/* handle data from a client */
+if((nbytes = recv(fd, buf, sizeof(buf), 0)) <= 0)
+{
+/* got error or connection closed by client */
+if(nbytes == 0)
+{
+/* connection closed */
+printf("socket %d hung up\n", fd);
+}
+else
+{
+perror("recv() error!");
+}
+ 
+/* close it... */
+OscLog(ERROR, "close socket with fd = %d\n", fd);
+close(fd);
+/* remove from master set */
+FD_CLR(fd, &master);
+alreadyConnected = 0;
+}
+else
+{
+/* we got some data from a client*/
+buf[nbytes] = 0;
+printf("buffer: %s, count: %d\n", buf, ++responseCount);
+if(checkResponse(fd, buf, sendBuffer) < 0)
+{
+/*error in sending data*/
+OscLog(ERROR, "Error while sending data...\n");
+/* close it... */
+OscLog(ERROR, "close socket with fd = %d\n", fd);
+close(fd);
+/* remove from master set */
+FD_CLR(fd, &master);
+alreadyConnected = 0;
+}
+buf[0] = 0;
+}
+}
+}
+}
+}
+}
+[/code]
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello
+
+Have you tried running the exact same code on a PC (the host) instead of the camera? Does it show the same behavior or does it throw a segmentation fault or similar? I don't think there is something fundamentally wrong with sockets on leanXcam as we have used them many times, but, since segmentation faults are not detected on the camera, it may be possible that a dangling pointer in some other part of your code or even another program corrupts something in the TCP stack.
+
+Kind regards
+
+Markus
+
+
+

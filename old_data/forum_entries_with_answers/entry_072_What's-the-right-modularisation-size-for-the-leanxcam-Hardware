@@ -1,0 +1,62 @@
+title: What's the right modularisation size for the leanxcam Hardware
+
+Hi!
+
+Gus suggested to make the board more modular. For example:
+
+- Ethernet could be a plug in.<br>
+- Opto DIO can be a plugin.<br>
+- MAX232 could be a plugin.<br>
+
+In my opinion, the current design is not so bad in terms of cost efficiency.
+Having these three plugins instead, would make the whole thing quite a bit more expensive.
+If somebody really wants to save more money, why not simply populating only the needed parts on the PCB?
+
+Reto
+
+
+### comment: puppetboy
+##################################################
+
+I will think about it and maybe have more to say.  I do want to emphasize the i2c aspect of adding capabilities, especially when prototyping.   See i2cchips.com for add-ons.
+
+Gus
+
+
+
+### comment: baettig
+##################################################
+
+Hi Gus
+
+I2C for addons is nice. We have it on a pin header on the board. The only thing you'd have to do is to write or adapt the drivers for linux.
+
+Reto
+
+
+
+### comment: puppetboy
+##################################################
+
+based on either the AMIS30624 or the TMC223
+
+
+http://www.trinamic.com/tmc/render.php?sess_pid=394
+http://www.onsemi.com/PowerSolutions/product.do?id=AMIS-30624
+
+
+
+### comment: baettig
+##################################################
+
+Cool! A great leanXrobot platform is born!!!
+
+
+
+### comment: puppetboy
+##################################################
+
+Purportedly these two chips are made by the same foundry and are the same chip.  I have got the AMIS-30624 on a breadboard and now I will attempt to burn it up.
+
+
+

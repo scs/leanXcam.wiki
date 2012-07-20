@@ -1,0 +1,110 @@
+title: problem in leanXstream
+
+hello,
+plz i want to know how to run any program on leanXcam, for example when i do program in basic-template project which capture images from the camera and do process on those images how can i run this project to see vedio after processing?
+
+i tried to use commands that in application documentaion here http://leanxcam.origo.ethz.ch/wiki/applications#Installation_and_usage
+
+but when i try to strat this lines appear :in attach file..(why this errors appear and how can i avoid this errors?)
+
+
+another question, i wrote my code in process_fram() in basic-template, is there any diffant to wite code in basic-template project or in app-template project?? which is the best??
+
+ thank you 
+
+
+
+### comment: melesya
+##################################################
+
+I hope that the problem is obvious ,, really i need answer to my questions quickly
+thank you
+
+
+
+### comment: beat8
+##################################################
+
+Hello melesya
+It appears like you didn't compile the oscar module. Type
+ make oscar
+to build it.
+
+Regards
+Beat
+
+
+
+### comment: melesya
+##################################################
+
+sorry i don't understand , you mean that do like this
+oscar@oscar:~$ cd oscar
+oscar@oscar:~/oscar$ make
+
+if you mean that , i already did that then did the steps in attach file but still the problem occure
+-------------------------------------------------------------------------------
+
+and it another thing i did that::
+
+oscar@oscar:~$ cd oscar
+oscar@oscar:~/oscar$ make oscar
+cc     oscar.c   -o oscar
+In file included from include/pool.h:27,
+                 from include/oscar.h:36,
+                 from oscar.h:26,
+                 from oscar.c:35:
+include/support.h:36:2: error: #error "Neither OSC_HOST nor OSC_TARGET is defined as a macro."
+In file included from include/board.h:7,
+                 from include/oscar.h:106,
+                 from oscar.h:26,
+                 from oscar.c:35:
+include/dspl.h:57: error: expected ‘)’ before ‘n’
+include/dspl.h:65: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘OscDsplFloatToFr16’
+oscar.c: In function ‘loadModules’:
+oscar.c:40: error: ‘for’ loop initial declaration used outside C99 mode
+oscar.c: In function ‘unloadModules’:
+oscar.c:61: error: ‘for’ loop initial declaration used outside C99 mode
+oscar.c: In function ‘OscCreateFunction’:
+oscar.c:82: error: ‘for’ loop initial declaration used outside C99 mode
+make: *** [oscar] Error 1
+
+
+ ,plz can you tell me what you mean clear more than it ?
+
+
+
+### comment: beat8
+##################################################
+
+Make sure you have the newest oscar version. you can download it [http://leanxcam.origo.ethz.ch/wiki/downloads here].
+
+After you have unpacked it, do the following:
+ cd oscar
+ ./configure
+when asked for the board, enter leanXcam. then type
+ make
+Also configure your application with the new oscar path.
+
+
+
+### comment: melesya
+##################################################
+
+realy thank you Mr beat :)
+the problem was in the leanXstream application becouase it wasn't as the same version of oscar framwork
+
+but now when i do 
+scp leanXstream_target root@192.168.1.10
+appear :
+cp: cannot stat `leanXstream_target': No such file or directory
+why it occure??
+
+thank you for advanced :)
+
+
+
+
+
+
+

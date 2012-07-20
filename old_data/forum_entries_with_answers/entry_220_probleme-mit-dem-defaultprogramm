@@ -1,0 +1,36 @@
+title: probleme mit dem defaultprogramm
+
+hallo,
+
+ich hätte da zwei fragen:
+
+1. kann man, wenn man ein programm in eclipse laufen lässt, das uxterm fenster offenbehalten? ich habe da eben ein fehlerhaftes programm, bei dem ich gar nicht sehe was passiert, da das fenster auf- und dann nach einer viertel sekunde wieder zugeht. ich kann also nicht lesen, was geschrieben steht...
+
+2. ich habe jetzt seit einiger zeit probleme mit meinen programmen, habe aber nie wirklich herausgefunden, wo die fehler liegen. ich habe also gemäss dem vorschlag meines bachelorarbeitsbetreuers noch einmal die schritte wiederholt, wie sie im leanXcam-workshop beschrieben wurden. ich habe das basic-template aus dem netz geklont und alle schritte befolgt, habe nichts selbst programmiert, sondern das template laufen gelassen und bin auf folgende fehlermeldung gestossen:
+
+/home/oscar/maerz2010/app/app (No such file or directory)
+
+was für mich bedeutet, dass irgendwas nicht generiert wird, was generiert werden sollte. oder liegt das problem woanders? das myapp-programm, welches die bildhelligkeit ausgibt, funktioniert eiwandfrei, also ist nicht grundsätzlich was verkehrt.
+
+bei meinen eigenen programmen kommt es offenbar gar nicht soweit, dass im main.c OscCall( ProcessFrame); geladen wird, sondern es wird früher abgebrochen...
+
+vielen dank für die hilfe,
+
+daniel
+
+
+### comment: beat8
+##################################################
+
+Hallo Daniel
+
+zu deiner erste Frage: Normalerweise sollte die Programmausgabe im Eclipse-Fenster Console erscheinen, wenn du ein Programm in Eclipse startest. Alternativ kannst du das Programm auch direkt starten, wenn du per ssh auf der LeanXcam eingeloggt bist. Dann siehst du den Output ganz bestimmt.
+
+Auf die zweite Frage kann ich dir auch keine konkrete Antwort geben, ausser was dir dein Bachelorarbeitsbetreuer bereits gesagt hat. Bestimmt funktionieren sollte es, wenn du die VirtualBox neu von CD aufsetzt (natürlich den code vorher sichern). 
+
+Viel Erfolg
+
+Beat
+
+
+

@@ -1,0 +1,58 @@
+title: OpenCV can be run on this plateform 
+
+have you tested any image processing library that can be used with this . i.e OpenCV or Mvtec Halcon. 
+
+I am interested in running them of this plateform. 
+
+
+### comment: MarkusB
+##################################################
+
+Hi and welcome!
+
+No, we have not yet come around to testing OpenCV or a similar library. But as long as you have the source code, cross-compiling it to the Blackfin should of course be possible. What might be a small problem is that those libraries tend to get very big and the capacity of the on-board flash memory is rather limited. So, if possible, try to only include the functions you actually need.
+
+The following links might be of help:
+
+http://blackfin.uclinux.org/gf/project/uclinux-dist/forum/?action=ForumBrowse&forum_id=39&_forum_sort_by=message_count&_forum_sort_order=desc&_forum_action=ForumMessageBrowse&thread_id=2344
+
+http://blackfin.uclinux.org/gf/project/uclinux-dist/forum/?action=ForumBrowse&forum_id=39&thread_id=3264&_forum_action=ForumMessageBrowse
+
+
+
+
+### comment: kurmamar
+##################################################
+
+@dpat: Have you already tested openCV on leanXcam? Any interesting results or tips for us? We have to count parts on a band-conveyor (eigentlich Wendelförder, Prinzip ist jedoch dasselbe) with the leanXcam (simplified) and we have to evaluate, if we include the openCV library or write our own gp-algorithm.
+
+@Markus:
+
+root:/lib> df -h
+
+Filesystem                Size      Used Available Use% Mounted on
+
+/dev/mtdblock0            7.0M      3.4M      3.6M  49% /
+
+/dev/mtdblock6            4.0M    320.0k      3.7M   8% /mnt/app
+
+/dev/mtdblock6            4.0M    320.0k      3.7M   8% /root
+
+As you see, there's 3.6M free disk space on mtdblock0 - on mtdblock6 we'll have to save our application and debug files. Is there any reason NOT to write the openCV-library on mtdblock0 (/lib)? The size of OpenCV will be about 2.4M (http://packages.ubuntu.com/de/intrepid/libcv1)
+
+
+
+### comment: MarkusB
+##################################################
+
+You must be aware that mtdblock0 is a RAM file system and thus not persistent; all changes to it will disappear after a reboot. It is the root file system of our Linux and extracted from the compressed binary Linux image on the boot flash (4MB). So, there are three possibilities:
+
+* Generate your own Linux image with the OpenCV library in the root file system. Problem: An additional 2.4 MB will not fit (even compressed) onto the boot flash.
+* Fetch the compiled library from a remote machine at runtime (tftp or similar) and write it to the RAM file system (/lib). This could be done in a startup script. I don't know if that is an option for you.
+* Write the compiled library in compressed form to mtdblock6 (/mnt/app) and extract it to the RAM file system at boot.
+
+Personally I would recommend the third option. If you don't have any other large files (debug files?) to store on the application flash, you should easily manage to store your application in the remaining space.
+
+
+
+

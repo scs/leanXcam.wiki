@@ -1,0 +1,38 @@
+title: Can't Connect LeanXcam With the New SDK
+
+Hi, Now I intall the newest version of leanXcam SDK, but I can't connect the leanXcam with the method of 'telnet'.
+
+<code>
+oscar@oscar:~$ telnet 192.168.1.10
+Trying 192.168.1.10...
+telnet: Unable to connect to remote host: Network is unreachable
+</code>
+I can connect the leanXcam using the old SDK.
+
+What's wrong? 
+
+Thank you very much!
+
+luoanlin
+
+
+### comment: MarkusB
+##################################################
+
+Obviously you have a network problem. Try to follow the steps in the [http://download.origo.ethz.ch/leanxcam/1358/First%20Steps%20with%20your%20leanXcam.pdf| Users guide] again.
+
+
+
+### comment: phoebesos
+##################################################
+
+I met the same problem when I using uclinux v2.1.
+It's available in v2.0-p4 but when I installed v2.1 using the same method and the same connection configuration,it didn't work.
+
+I think the uboot is working ,but it can't get uclinux work well,because the output for the serial port is different from the v2.0-p4 when it is getting start.
+It doesn't output many board information and obviously the picture 'Leanxcam' is not be output.
+
+Are something change in the v2.1 or the configurations is old for this version so that I can't get it right?
+
+
+

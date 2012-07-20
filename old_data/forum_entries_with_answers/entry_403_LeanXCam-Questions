@@ -1,0 +1,70 @@
+title: LeanXCam Questions
+
+I am considering this wonderful tool for a pet project of mine. Couple of questions hope the masters here can help me out with. 
+
+- I will use this camera in Slave Mode and we will take only a very short time period single shot. Exposure time can be between 2mSec and 10mSec. 
+
+The questions I have are:
+
+- HDR Mode: Could this be used in a single frame slave mode?
+
+- In slave mode: 
+* Similar to Simulatenous Master mode can I start a secondary exposure during the read out?
+
+* If the answer is yes to the previous question, does the system use a rolling shutter mechanism and starts integrating for the pixels that are read out or is there secondary analog buffer where the second exposure is stored? [i.e. could I use this camera to take two very fast pictures or not?]
+
+* What is the usual exposure time on a bright daylight?
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi and welcome!
+
+Here's what I know from the top of my head:
+
+* HDR Mode: As I understand, this should be independent of the operation mode. HDR is not directly supported by the Oscar Software Framework - but the necessary registers can be programmed over the generic register setting function.
+* Slave mode operation of the sensor is not supported, since some of the pins would have to change direction from input to output. Do you mean Snapshot mode?
+* Simultaneous readout: The sensor uses a global shutter but supports capturing the next image while the last one is still being read out. Unfortunately this works only in master (free-running) mode, where the sensor generates its own frame timing. In snapshot mode it doesn't seem to accept a new EXPOSURE trigger signal while still outputting the last image, independent of whether simultaneous readout is enabled or not. Some parameters, e.g. area of interest cannot immediately be changed from one image to the next. 
+* In indoor office conditions the required exposure time is around 30 ms. I don't have direct experience in with good outdoor lighting, but I would therefore assume it to be less than 10 ms.
+
+Kind regards
+
+Markus
+
+
+
+### comment: ktuncer
+##################################################
+
+Dear Marcus,
+
+Thanks for the quick response.
+
+- HDR mode: Understood
+- Slave mode: Based on schematics, it may be supported, i just have to hack the drivers which I can do. If I end up doing this, I will post my patch. 
+
+- Simultaneous readout: This is the core function, I like to test. Regardless it is possible or not, I am puzzled how this is possible in simultaneous master mode. Either the sensor has to use a rolling shutter (i.e. reset the cells that are read out) or it has to have a secondary buffer (perhaps part of ADC) that can store the analog pixel value. If this is possible, once can use this camera to take two consecutive frames at an amazing speed. Like 1msec apart. However the limit will be two shots. This is the mode I am interested. 
+
+Thx.
+Kt
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Kt
+
+About simultaneous readout: 
+Keep in mind that this is a CMOS sensor, not a CCD, meaning that every pixel has circuitery to digitize the analog pixel value and thus it is at least theoretically possible to do it in parallel for the whole image. While I do not really know how it is done, I suspect the sensor has a digital 'shadow buffer' which is read out while the analog cells have already been reset and are capturing the next frame.
+
+Kind regards
+
+Markus
+
+
+

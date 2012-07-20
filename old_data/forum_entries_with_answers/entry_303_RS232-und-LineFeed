@@ -1,0 +1,102 @@
+title: RS232 und LineFeed
+
+Hallo
+
+Also ich habe folgendes Problem. Ich programmiere gerade an einer Punktverfolgung und gebe die berechneten Werte über die Serielle aus.
+Zum synchronisieren mit dem nachstehenden Regler schicke ich auch noch den Timerwert vom Watchdog mit, den ich natürlich vorher in 4 Byte zerlegt habe.
+
+Jedes mal wenn nun eine dieser Byte Gruppen den Wert 0x0A annimmt, also ASCII "line feed", dann schickt er mir vorher immer ein "carriage return".
+
+Kann ich es irgendwie verhindern dass er mit das CR-byte schickt? 
+
+Ich vermute mal dass das daran liegt, dass die Serielle ja auch als root Konsole für uCLinux benutzt, bzw der "write" Befehl das automatisch vorschiebt.
+
+MfG Christian
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Christian
+
+Hmm, ja, macht zumindest im Betriesmodus wo die serielle Schnittstelle als Konsole verwendet wird eigentlich Sinn. Ich sehe zwei einfache Möglichkeiten für eine Workaround:
+* Sende den Timerwert in ASCII anstatt in binär
+* Entferne das CR-byte auf der empfängerseitig, oder alternativ, versuche durch Bit-/Bytestufffing zu verhindern, dass das Bitmuster überhaupt auftritt. Das muss dann natürlich auch wieder empfängerseitig rückgängig gemacht werden.
+
+Was du ansonsten noch probieren könntest, wäre die Boot-Konsole von uCLinux abzuschalten ( console=/dev/null ). Die Parameter für die Boot-Konsole können in der U-Boot Variablen ''bootargs'' eingestellt werden. Siehe [[Users Guide/Board connectivity#Changing_the_default_baud_rate|Changing the default baud rate]].
+Ein System ohne Boot-Konsole hat natürlich gewisse Nachteile und ich bin ehrlich gesagt nicht einmal sicher, ob der Kernel noch bootet oder ob der Treiber für die serielle Schnittstelle trotdem geladen wird. Andererseits müsste U-Boot in jedem Fall immer noch normal benutzbar sein, falls etwas schiefgeht.
+
+Gruss
+
+Markus
+
+
+
+### comment: christian_endt
+##################################################
+
+Hallo
+
+Also erstmal möchte ich dir danken für die Vorschläge! 
+Das mit dem deaktivieren der Boot-Konsole hätte ich auch schon überlegt.
+
+Letzendlich habe ich eine Lösung gefunden, die vielleicht nicht ganz schön ist, aber funktioniert.
+Für alle die mit ähnlichen Problemen zu tun haben poste ich mal meine Lösung.
+
+Die Boot-Konsole bleibt unangetastet und beim Bootvorgang gibt er auch weiter sämtliche Meldungen aus.
+<code>
+#include <unistd.h>
+#include <fcntl.h>
+#include <termios.h>
+
+
+
+int file = 0;
+file = open("/dev/ttyBF0", O_RDWR | O_NOCTTY | O_NDELAY);
+
+struct termios  config;
+	config.c_iflag = 0;
+	config.c_oflag = 0;
+	config.c_lflag &= ~(ECHO | ECHONL | ICANON | IEXTEN | ISIG);
+	config.c_cflag &= ~(CSIZE | PARENB);
+	config.c_cflag |= CS8;
+	cfsetospeed(&config, B115200);
+	tcsetattr(file, TCSANOW, &config);
+
+
+
+write(file, serial_out, sizeof(serial_out));
+</code>
+
+Mit der termios.h ist es möglich die Parameter der Seriellen Schnittstelle einzeln zu wählen.
+In diesem Beispiel werden einfach alle automatischen Funktionen wegeschalten. Hinausgeschrieben wird wie im Beispiel hier http://leanxcam.origo.ethz.ch/node/173.
+Im Normalbetrieb stellt das kein Problem dar, da auf der Seriellen nur beim Booten etwas ausgegeben wird.
+
+Ich hoffe meine Lösung hilft auch jemanden!
+
+MfG Christian
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Christian
+
+Das scheint mir eine gute Lösung zu sein! Vielen Dank fürs Posten hier im Forum - ich bin sicher der eine oder andere wird auch einmal davon profitieren können!
+
+Gruss
+
+Markus
+
+
+
+### comment: gjp578
+##################################################
+
+hat bei mir auch geklappt, 
+herzlichen Dank!
+
+
+

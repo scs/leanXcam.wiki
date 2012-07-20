@@ -1,0 +1,129 @@
+title: How to save image to the specified path?
+
+Hello!Since the description is not enough clear,I want to ask some questions about saving a image.
+
+1.I want to take a photo and save it to the SD-card,it seems that the function OscBmpWrite(const struct OSC_PICTURE  *pPic,const char *strFileName)is the best way to do it.
+  Can I use this function and the 'strFileName' contains the path? Are there any better solution to deal with it?
+
+2.I read a article about saving image,it mention that saving image in the flash will be too slow that may call a collapse.
+   Are there any experiments can provide some data that in which speed the camera can handle in this situation (capture and save the image in the SD-card or flash).
+
+
+
+### comment: MarkusB
+##################################################
+
+# Yes, this is the recommeded way to do it. If you can live with compressed images, look at the [http://leanxcam.origo.ethz.ch/wiki/oscar_software_framework_manualjpeg_encoding_module JPEG module of Oscar] for reduced data size.
+# Writing a full image to flash takes around 1 second. If the data does not need to survive a reboot, you can save it to the RAM file system instead (basically anywhere else but to /mnt/data/)
+
+
+
+### comment: phoebesos
+##################################################
+
+Hello!
+I'm new for using LeanXcam,so I want to ask:
+
+1 How can I get the helloworld.c in the SDK? I can't find such file in the oscar/examples (it is mentioned in the tutorial).
+2 In the tutorial there is a function called OscBmpCreate(hFramework).I can't find this function through the doxygen. Is it necessary to creat that before using BmpWrite?
+3 I try to add some code in project web-view-cpp to achieve my goal (I just need one photo so I add the condition of 'a'):
+-----------------------------------------------------------------------------------------------------------------------------------
+mainclass.h:
+
+struct OSC_PICTURE ImPoint;
+
+mainclass.cpp--->mainloop:
+
+	/* read one image ahead */
+
+	if(a == 0)
+
+	{
+
+	m_camera.CapturePicture();
+
+	ImPoint.data = 	m_camera.ReadPicture()->imageData;
+
+	ImPoint.width = OSC_CAM_MAX_IMAGE_WIDTH;
+
+        ImPoint.height= OSC_CAM_MAX_IMAGE_HEIGHT;
+
+	ImPoint.type = OSC_PICTURE_BGR_24;
+
+	}
+
+	uint32 startCyc=OscSupCycGet();
+
+	while(err==SUCCESS) { /* infinite loop if no error occurs */
+
+		if(a == 0)
+
+		{
+
+		a = 1;
+
+        	OscBmpWrite(&ImPoint,"/mnt/sdcard/MyImage.bmp");
+
+        	printf("sucess to save a image\n");
+
+		}
+
+//		err=ipc.handleIpcRequests();
+
+		/* Allow other processes to run. Due to kernel tick rate of 250Hz this
+
+		 * call will return in 4ms. */
+
+		usleep(500);
+		
+		/* Advance the simulation step counter. */
+
+		OscSimStep();
+				
+		uint32 delta_time_us=OscSupCycToMicroSecs(OscSupCycGet() - startCyc);
+
+		if(delta_time_us/1000 > 1000) {
+
+			startCyc=OscSupCycGet();
+
+		if(ipc.img_count > 0)
+
+			printf("Sent %i images in %i ms\n", ipc.img_count, (int) delta_time_us/1000);
+
+			ipc.img_count=0;
+
+		}
+
+	}
+
+	return(err); 
+
+
+
+
+
+----------------------------------------------------------------------------------------------------------------
+the application exit very fast and just output:
+---------------------------------------------------------------------------------------------------------------
+
+Killing other instances of the application ...
+
+Setting up the web interface ...
+
+Running the application...
+
+###  web_view_cpp v1.0  OSCAR v2.1  ###
+
+SIGSEGV
+
+The application quit with an exit status of 139.
+
+---------------------------------------------------------------------------------------------------------------------------------
+I don't know what's wrong with it ,maybe I misunderstand the process of producing a image file. Can you give some tips for me,please?
+
+
+
+
+
+
+

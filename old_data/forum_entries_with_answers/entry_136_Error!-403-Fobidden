@@ -1,0 +1,55 @@
+title: Error! 403 Fobidden
+
+Hi!
+
+When I try to enter the camera IP on the browser it appears this error:
+
+403 Forbidden
+Your client does not have permission to get URL / from this server. 
+
+Why may this happen?
+
+Thanks
+
+
+### comment: baettig
+##################################################
+
+Hello Amaia
+
+You get this error when there is no index.html file in the directory /home/httpd of the camera. Probably you don't have an application installed.
+
+Try this: [ http://leanxcam.origo.ethz.ch/node/113#comment-80 ]
+
+Reto
+
+
+
+### comment: Amaiatxu
+##################################################
+
+Hi!
+
+You were right, I didn't have the index.html file in /home/httpd/ and either none of the files that appear when www.tar.gz is uncompressed... so I just executed runapp.sh and everything worked OK. But anyway I've noticed that after switching off, when I start again it happens the same, this is, I must execute runapp.sh or otherwise I cannot see the image... I don't know why does this happen...
+
+Thanks for all!
+
+Amaia	 
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Amaia
+
+Seems like for some reason your runapp.sh is not executed automatically at startup. Did you change anything with the environment variables? You can re-setting the environment variable that determines what to start after bootup to the default value:
+
+ fw_setenv runscript runapp.sh
+
+Hope to help.
+
+Markus
+
+
+

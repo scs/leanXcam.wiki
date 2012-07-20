@@ -1,0 +1,19 @@
+title: multi task
+
+is there facility of multi processing in linxcam.
+is the thread or fork function in uclinux. if yes is there any example.
+
+
+Nilesh
+
+
+### comment: baettig
+##################################################
+
+Yes, there is a vfork function in uclinux. Pthreads work too. Just google for phreads, uclinux an bfin.
+One example: [http://blackfin.uclinux.org/gf/project/uclinux-dist/forum/?_forum_action=ForumMessageBrowse&thread_id=345&action=ForumBrowse]
+
+Reto
+
+
+

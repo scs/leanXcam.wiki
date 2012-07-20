@@ -1,0 +1,126 @@
+title: Fehler beim compilieren auf target
+
+Hallo Zusammen
+
+Beim compilieren auf dem target erscheinen die unten stehenden Fehlermeldungen. Wenn ich den gleichen Code für den host compiliere funktioniert die Software einwandfrei.
+
+Folgende Includes werden verwendet:
+
+#include <cv.h>
+#include <cxcore.h>
+#include <stdio.h>
+#include <cxtypes.h>
+#include <cvtypes.h>
+#include <leancv.h>
+#include "oscar.h"
+
+
+Danke für eure Hilfe.
+
+
+Fehlermeldungen:
+
+./opencv-2.x.x/build-target/src/.libs/libcxcore.a(lib_cxcore_la-cxpersistence.o): In function `icvClose(CvFileStorage*)':
+
+cxcore/cxpersistence.cpp:(.text+0xbce): undefined reference to `_gzclose'
+./opencv-2.x.x/build-target/src/.libs/libcxcore.a(lib_cxcore_la-cxpersistence.o): In function `icvEof(CvFileStorage*)':
+
+cxcore/cxpersistence.cpp:(.text+0x40ce): undefined reference to `_gzeof'
+./opencv-2.x.x/build-target/src/.libs/libcxcore.a(lib_cxcore_la-cxpersistence.o): In function `icvGets(CvFileStorage*, char*, int)':
+
+cxcore/cxpersistence.cpp:(.text+0x42c6): undefined reference to `_gzgets'
+./opencv-2.x.x/build-target/src/.libs/libcxcore.a(lib_cxcore_la-cxpersistence.o): In function `icvPuts(CvFileStorage*, char const*)':
+
+cxcore/cxpersistence.cpp:(.text+0x47cc): undefined reference to `_gzputs'
+./opencv-2.x.x/build-target/src/.libs/libcxcore.a(lib_cxcore_la-cxpersistence.o): In function `icvRewind(CvFileStorage*)':
+
+cxcore/cxpersistence.cpp:(.text+0x1930e): undefined reference to `_gzrewind'
+./opencv-2.x.x/build-target/src/.libs/libcxcore.a(lib_cxcore_la-cxpersistence.o): In function `_cvOpenFileStorage':
+
+cxcore/cxpersistence.cpp:(.text+0x19a42): undefined reference to `_gzopen'
+collect2: ld returned 1 exit status
+make: *** [app_target] Error 1
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo
+
+Offenbar fehlt OpenCV, respektive seinem Persistenzframework in diesem Fall die Funktionalität der Kompressionsbibliothek zlib (-lz). Diese ist standardmässig in der Cross-Compiler Toolchain nicht enthalten. 
+
+Werden die cxpersistence Funktionen für die Applikation wirklich benötigt oder ist das eher zum Debuggen auf dem host gedacht? Ansonsten ist wahrscheinlich der einfachste Weg, die entsprechenden Funktionen für das target auszukommentieren.
+
+Lieber Gruss
+
+Markus
+
+
+
+### comment: david-c
+##################################################
+
+Hallo Markus
+
+Die OpenCV Funktionen werden auch auf dem target verwendet. Gibt es eine Möglichkeit diese Funktionalität auch für den target zu implementieren?
+
+Warum funktioniert es eigentlich auf dem host?
+
+Besten Dank, David
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo David
+
+Auf dem Host ist standardmässig schon statisch gelinkte Version von libz verfügbar, weshalb dort bei den Linker-Argumenten einfach -lz angefügt wurde, um diese gegen dein Programm zu linken.
+
+Auf der Kamera gestaltet sich das etwas schwieriger. 
+
+Die dynamische gelinkte libz.so.1 ist zwar schon im uCLinux Betriebssystem installiert, du musst jedoch noch dein Programm dazu bringen, es zu kennen. Eine grobe Anleitung dazu findest du [[https://docs.blackfin.uclinux.org/doku.php?id=toolchain:creating_libraries hier]]. Ehrlich gesagt sind meine Erfahrungen damit jedoch auch ziemlich begrenzt.
+
+Alternativ ist es wahrscheinlich einfacher, libz statisch zu linken. Die dafür benötigte Datei 'libz.a' entsteht in 'bfin-uclinux/staging/usr/lib/libz.a' wenn uCLinux kompiliert wird. Kannst du mal probieren, den Inhalt [http://www.scs.ch/~mberner/web-view-cpp-libz.tar.gz dieser Datei] ins web-view-cpp Verzeichnis zu entpacken und nochmal zu kompilieren?
+
+Mit bestem Gruss
+
+Markus
+
+
+
+### comment: david-c
+##################################################
+
+Hoi Markus
+
+Wir haben versuch die oben genannte Library zu implementieren. Das Implementieren hat zwar funktioniert, leider sind die Fehlermeldungen nicht verschwunden. Inzwischen haben wir jedoch herausgefunden, dass die Fehler auftreten sobald eine der folgenden OpenCV-Funktionen auf dem target aufgerufen werden:
+
+cvLoad(), 
+cvLoadImage()
+
+Für cvLoadImage() haben wir eine Alternative gefunden "lcvBmpRead()". Gibt es auch eine Alternative für cvLoad()? Wir müssten eine Konfigdatei (*.xml) von der Festplatte laden welche für die Entzerrung der Kamerabilder zuständig ist.
+
+Ohne diese beiden Funktionen läuft unsere Software nähmlich einwandfrei.
+
+
+Freundliche Grüsse, David
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo David
+
+Ja, grunsätzlich gibt es viele XML-Bibliotheken, welche auch auf der leanXcam laufen sollten. Die meisten bauen auf [http://expat.sourceforge.net/ Expat] auf. Ich habe allerdings damit auch keine Erfahrung.
+
+Wenn das nur einige wenige Parameter sind, welche geladen werden sollen, könntest du dir auch mal das 'cfg'-Modul im OSCAR-Framework anschauen, welches einfache Konfigurationsdateien parsen, editieren und abspeichern kann.
+
+Mit bestem Gruss
+
+Markus
+
+
+

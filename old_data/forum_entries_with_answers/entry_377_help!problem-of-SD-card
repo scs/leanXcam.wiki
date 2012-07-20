@@ -1,0 +1,98 @@
+title: help!problem of SD-card
+
+I want to install a SD-card in Leanxcam.The uclinux version is V2.0-p4.
+
+I insert the SD-card and /mnt/sdcard wasn't appeared.
+so I typed dmesg to see the message:
+--------------------------------------------------
+ mmc_spi spi0.2: requested mode not fully supported
+
+ mmc_spi spi0.2: can't change chip-select polarity
+
+....
+
+ mmc0: problem reading switch capabilities,performance might suffer.
+
+ mmc0: host does not support reading read-only switch. assuming write-enable.
+
+ mmc0: new SD card on SPI
+
+ mmcblk0: mmc0:0000 SMI 121MiB
+
+ mmcblk0:
+
+---------------------------------------------------
+nothing following 'mmcblk0'.This is not match with the user's guide as it should show 'mmcblk0: p1'.
+
+/mnt/sdcard wasn't exist,so I tried to format the card. Type: 
+
+mkfs.vfat /dev/mmcblk0p1
+but it returned:
+--------------------------------------------------
+
+mkfs.vfat 3.0.2 (28 Feb 2009)
+
+/dev/mmcblk0p1:No such file or directory
+
+---------------------------------------------------
+
+Obviously,it didn't work and /mnt/sdcard wasn't exist.
+
+
+How can I solve this problem?
+
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi and welcome
+
+Is it possible that the partitioning table of your SD-Card is somehow damaged, or contains something unsupported, like multiple partitions?
+
+Can you read the Card on a PC? If so, try formatting it on the PC and try again. You could also try to play around with a partitioning tool like 'gparted' (Linux) to fix the partition table.
+
+What make and model is the card? Generally it is recommendable to use SanDisk cards, as the driver might not work well with all models.
+
+Kind regards
+
+Markus
+
+
+
+### comment: phoebesos
+##################################################
+
+thanks for your reply 
+
+  Before using the SD-card,I openned the Card on PC and then I formated it.It didn't contained any visible file after that operation.Should I change another micro-SD card? Or just do something on my own SD-card as your recommendation ?  The card I'm using is a card of NOKIA phone.
+
+
+
+### comment: MarkusB
+##################################################
+
+If you can obtain one to try it out, I would recommend trying out a different card first, before wasting a lot of time debugging this problem. It is possible that your NOKIA card is not really supported by the driver.
+
+
+
+### comment: phoebesos
+##################################################
+
+thank you! I 'm glad that I tried another card and it works.
+By the way ,are there any limit for card's capacity? 
+
+The first card is 128M and the second is 2GB. All is for personal use,and I want to buy another card specially  for experiment.
+
+
+
+### comment: MarkusB
+##################################################
+
+Personally I've had experience with SD-Cards from 64MB to 4GB. I think somewhere around 8GB most cards do not support SPI as an interfacing mode anymore, but I haven't tried. You might find some other experiences on the internet (search for Blackfin MMC driver).
+
+
+

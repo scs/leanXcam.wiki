@@ -1,0 +1,216 @@
+title: Fehler bei root:/mnt/app> ./leanXstream_target
+
+Hallo suzammen,
+
+es klappt jetzt mit make-Befehl. 
+Da ich Bilder speichern wollte habe ich das Programm im Ordner leanXstream leanXstream_target im Kamera kopiert.
+Aber wenn ich nach der Befehl root:/mnt/app> killall *target, root:/mnt/app> ./leanXstream_target ausführe bekomme ich diese Fehlermeldung:OscCamCreate: 
+Error: Unable to open video device file /dev/video0 (Too many open files).
+OscLoadDependencies: ERROR: Unable to load dependency module cam! (-100)
+OscCamSetRegisterValue: Unable to set register 0xc to 0x3:                              IOCTL failed with 22.
+OscCamSetRegisterValue: Unable to set register 0x7 to 0x398:                            IOCTL failed with 22.
+OscCamSetRegisterValue: Unable to set register 0xf to 0x15:                             IOCTL failed with 22.
+
+Sobald ich eine zweite Befehlanforderung öffne und die Befehl  
+oscar@oscar:~/Desktop/leanXstream$ nc 192.168.1.10 8111 | ./writebmps
+Wrote file movie000000.bmp
+Wrote file movie000001.bmp
+wurde dann die Grauwertbilder gespeichert. Leider sind sie kaum zu erkennen.(Um das Bild hochzuladen, habe ich es in jpeg-Bild konvertiert) 
+
+Siehe angehängte Daten.
+
+Ich bedanke mich im Voraus.
+
+
+### comment: MarkusB
+##################################################
+
+Hallo pololo
+
+Offenbar kompiliert die Oscar-Library auf deinem PC problemlos für den host, d.h. für den Intel-Prozessor in deinem PC, aber nicht für die Kamera. Das Problem ist, dass das Kompilierskript (make) den Cross-compiler für den Blackfin Prozessor auf der Kamera nicht findet (bfin-uclinux-gcc).
+Damit der Cross-compiler gefunden wird, muss die Umgebungsvariable PATH um den Pfad zum Compiler ergänzt werden. Im leanXcam SDK auf der DVD, die du mit der Kamera bekommen hast, sollte dies alles schon eingerichtet sein. Arbeitest du auf einem selber installierten Linux? Ich würde dir, speziell als neuer Linux-Anwender, empfehlen, das vorinstallierte Linux auf der DVD zu benutzen. 
+
+Gruss
+
+Markus
+
+
+
+
+
+### comment: pololo
+##################################################
+
+Hallo MarkusB
+
+vielen Dank für den Hinweis, ich hatte mit einem selbst installierten Linux gearbeitet. 
+In der Tat wenn man die voreinstallierte Linux arbeitet tritt das "make-Problem" nicht mehr.
+Ich habe allerdings ein Problem bei Durchführung der Befelh ./leanXstream_target auf dem Kamera (root:/mnt/app> ./leanXstream_target). Deswegen habe ich meine vorherige Meldung bearbeitet. 
+Die heißt jetzt "Fehler bei root:/mnt/app> ./leanXstream_target".
+
+Vielleicht kannst du da auch einen schönen Tipp geben. :)
+
+Vielen Dank im Voraus
+
+Gruss
+
+Pololo
+
+
+
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Pololo
+
+Offenbar klappt das Abschiessen aller Prozesse mit 'killall *_target' nicht. Ich vermute, dass bei dir ein Programm läuft, welches eben nicht in _target endet. Mit 
+
+ root:> ps
+
+kannst du dir eine Liste der aktiven Prozesse anzeigen lassen. Suche dort nach Programmen mit 'app', '_target', 'web-view', 'template' oder etwas anderes was dir von der leanXcam - Seite her bekannt vorkommt. Diese Programme müssen dann vor dem Starten von leanXstream_target mit
+
+ root:> killall <Programm-Name>
+
+abgeschossen werden.
+
+Damit das nicht jedes Mal gemacht werden muss, kann der "Autostart" des Programmes mit folgendem Befehl ausgeschaltet werden:
+
+ root:> fw_setenv runscript
+
+Nach einem Neustart sollte dann leanXstream funktionieren. Im Bild, welches du empfängst, sind nicht wirklich Bilddaten sondern, da leanXstream den Kamera Sensor Treiber nicht öffnen konnte, was auch immer sich gerade im RAM der Kamera befunden hat.
+
+Gruss
+
+Markus
+
+
+
+### comment: pololo
+##################################################
+
+Hallo MarkusB,
+
+ich habe die von dir vorgeschlageben Schritten durchgeführt, dadurch ist die Datei web-weiw.app>run.sh gelöscht worden. Aber nachdem der Befhel ./leanXstream_target ausgeführt wurde, erschient dauerhaft Sent picture, aber danach passiert nichts. Es bleibt also bei Sent picture im Terminal.
+Ist das eingentlich ein Fehler? Oder warte die Kamera auf ein Signal (zum Beispiel durch einen angeschlossenen Schalter mit entsprechenden Programmen) um Bilder auzunehmen?
+
+Außerdem kann man die Kamera nicht mehr über http://192.168.1.10 erreichen, obwohl man den zugehörigen IP pingen kann. Ist es eine Folge des Löschens von run.sh?
+
+Vielen Dank für die Hilfe.
+
+Gruß
+
+Pololo
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo 
+
+Ja, durch das Löschen des run.sh Skriptes (welches standardmässig auf der Kamera als Autostart ausgeführt wird), werden jetzt keine Webseiten mehr installiert beim Aufstarten. Dies ist einfach behebbar durch Reinstallation von web-view. Aber eigentlich wolltest du ja leanXstream benutzen und so kommt die web-view nicht mehr in die Quere im Moment.
+
+leanXstream bleibt erstmal mit der Ausgabe 'Sent picture' stehen, bis sich die andere Seite (also dein PC) darauf verbunden hat. Einfach display.sh im leanXstream-Ordner ausführen und allenfalls die darin enthaltene IP-Adresse abändern.
+
+Gruss
+
+Markus
+
+
+
+### comment: pololo
+##################################################
+
+Hallo MarkusB,
+
+ich muss gestehen mein Rechner ist einigermaßen alt. 
+Ich habe drei Stunden lang gewartet, damit die Verbindung vom virtuelen Rechner mit meinen PC hergestellt wird, aber die war erfolglos. Deswegen habe ich mich enstschollen das ganze an unseren FH zu machen. Dies Beteutet, dass ich das Compilieren mit make (immer mit der gelieferten Kamera-Linux) nochmal an meiner Fachhochschule mache. Vielleicht wird dort was gemacht werden. Aber dafür habe ein Paar Fragen.
+Soll ich den virtuellen Netzwerk so konfiguren, dass ich den Zugang zur Kamera per virtualbox oder soll ich es (der Zugang) lokal konfigurieren? 
+
+Soll ich den run.sh Skript wieder installieren? Wenn Ja. Wie geht es?
+Ich habe zwar es versucht indem ich diese Befehle ausgeführt habe:
+root:>mnt>app>web-view.app> ./run.sh
+Aber dadurch erschient das "Message" 'running application' und dann kam nichts mehr.
+
+Ich bin ziemlich ratlos und hoffe, dass ich nichts schlimmes gemacht habe.
+
+Ich will also das ganzes (vom ersten Post bist jetzt) an meiner Fachhochschule wiederholen.
+Ist es überhaupt möglich?
+
+Bitte hilft mir.
+
+Gruß
+
+pololo
+
+PS: Linux neuer Anwender
+
+
+
+### comment: pololo
+##################################################
+
+Hallo Markus,
+
+vergiss meinen Post von Gestern. Ich habe jetzt das Prinzip verstanden. Sowohl leanXstream_target als auch run.sh laufen einwandfrei.
+
+Vielen Dank für die Hilfe.
+
+Gruß
+
+Pololo
+
+
+
+### comment: galilin
+##################################################
+
+Hi, 
+
+I have the same problem, but could not understand the solution since I do not understand German, could you please reapeat the solution in English ?
+
+Thank you, 
+Nir
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Nir, and welcome!
+
+Of course I can translate the solution for you. I assume you are referring to the error when trying to start leanXstream (the top post)?
+
+The problem there was that there was already another application running (web-view) and blocking the camera sensor (/dev/video0). This is because, by default, the web-view application is started automatically after boot. To control whether this is indeed the case, you can list the currently running processes by typing:
+ root:> ps
+and searching for names containing app, template, _target, web-view. 
+
+If you found the culprit, you can kill it with:
+ root:> killall <app-name>
+
+So you don't have to do this every time you would like to start a different application (like leanXstream), you can disable automatic startup by emptying the variable containing the path to the executable to be run after boot:
+ root:> fw_setenv runscript
+The "noisy" image was due to leanXstream sending whatever random data was in RAM instead of the image retrieved from the sensor (which it could not access).
+
+For more information on automatic application startup have a look at [[Users Guide/Using uClinux#Execution on startup]].
+
+Hope to have helped
+
+Markus
+
+
+
+### comment: galilin
+##################################################
+
+Hi Markus, 
+Thank you !
+Nir 
+
+
+

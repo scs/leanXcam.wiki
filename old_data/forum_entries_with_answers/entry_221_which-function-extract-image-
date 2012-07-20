@@ -1,0 +1,26 @@
+title: which function extract image?
+
+hello all,
+i wanna to know which function in oscar library can help me to extract image from camera and then deal with this fram and do process on it,,
+in (cam model) function of oscCamReadPicture after it i have only refrence of address of image in buffer ,,how can i when get the image from the address deal with it's pixels ?
+
+
+srry coz i am a student and it is a first time i deal with ucleanux and leanXcam and it's diffecult to me to deal with them
+thank you for advanced
+
+
+### comment: beat8
+##################################################
+
+Hello rosha
+
+How you can read an image from the camera is described in [[Oscar Software Framework Manual/Camera Sensor Module|Camera Sensor Module]].
+You may also have a look at the web-view sample application.
+
+The pointer returned by OscCamReadPicture is a direct pointer to the image data in the memory. By default, the size is OSC_CAM_MAX_IMAGE_HEIGHT*OSC_CAM_MAX_IMAGE_WIDTH.
+
+Regards
+Beat
+
+
+

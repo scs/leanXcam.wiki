@@ -1,0 +1,60 @@
+title: saving image in file
+
+hello
+i've been doing some tries because i need to read a RGB image from camera then save it in file.
+in wort my code in process fram function ().in basic template project.
+i wort in it OscBmoWrit(&data.Picturecolor,"captureimage");
+but i have problem when i run my code the capture image not saved under my project ,but it save test.bmp 
+picture which already found under my project ...
+
+
+
+
+### comment: melesya
+##################################################
+
+
+also when i read example of hello world i found
+OscBmpWrite(&pic, "/home/httpd/hello-world.bmp~");
+rename("/home/httpd/helloworld.bmp~","/home/httpd/hello-world.bmp");
+
+We can now look at the picture with a web-browser 
+http://leanXcamIP//hello-world.bmp
+
+when i do the above two lines of code to try to look at the picture from this web site , it's a not found page!!
+
+
+
+### comment: melesya
+##################################################
+
+
+PLZ i want answers to my quastions quikly!!
+
+
+
+### comment: baettig
+##################################################
+
+I'm sorry but it's really hard to understand your question. You say that you can look at the picture on a page which is not found?!?
+Try to give us a better description of what you're doing please.
+
+
+
+
+### comment: melesya
+##################################################
+
+i'm sorry ,
+i tried to wite code which save image from my cam in file , i wrot this line of code in process_fram() in basic-template project
+OscBmoWrit(&data.Picturecolor,"captureimage");
+but when i run my project i found that it not save the capture image from cam under my project ,but it save a image called test.bmp that already found under basic-template project
+
+why this occure? 
+and also , when i read hello world code i found that i can look at this picture which i was saved with a web-browser http://leanXcamIP//hello-world.bmp
+but when i try to open this web browser it's page is not found (i mean that i don't see any picture from this web-browser)
+
+i hope to help me 
+
+
+

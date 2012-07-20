@@ -1,0 +1,37 @@
+title: can't execute ./app
+
+Hi,
+
+ today, something weird happened to my leanXcam. So, I compile my customize web-view-cpp for the camera with make, then make deploy and make run.
+The program does'nt launch on the camera. It says:
+
+Running the application...
+The application quit with an exit status of 126.
+./app: can't execute
+
+Here, I really don't know what to do to solve this problem?
+
+My program runs on the simulator with no errors and  minutes before this error happen, I had clock skew error my virtual session on linux (leanXcam SDK) when I was compiling.
+
+Do you think, it's a problem with the code or something else?
+
+thank you in advance for your answers.
+
+Julien Couillaud
+ 
+
+
+### comment: stormtrooper
+##################################################
+
+Hi,
+
+I solve this problem by changing the right on app and run.sh.
+So, now, it's working.
+
+Bye
+
+Julien Couillaud
+
+
+

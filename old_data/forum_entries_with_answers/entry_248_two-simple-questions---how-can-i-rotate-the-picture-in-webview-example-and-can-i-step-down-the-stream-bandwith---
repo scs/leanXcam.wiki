@@ -1,0 +1,55 @@
+title: two simple questions ? how can i rotate the picture in webview example and can i step down the stream bandwith ? 
+
+
+Hello ! 
+
+i have two simple questions 
+
+1) which function i have to use to to rotate the picture in webview example (in which file ?) 
+2) is it possible beside increasing the resolution to step down the stream bandwitch between webview example and the cam ? 
+   such as using another capturing method or something in this way 
+
+
+with best Regards 
+
+Ertan 
+
+
+
+
+### comment: drbrainx
+##################################################
+
+i mean decreasing sorry for my statement 
+
+
+
+### comment: beat8
+##################################################
+
+Hello Ertan
+
+The image can be rotated in the initialization of the camera. In the file main.c, function <code>mainFunction</code> you find the line
+ OscCall(OscCamSetupPerspective, OSC_CAM_PERSPECTIVE_DEFAULT);
+the second argument can be set to one of the following values to set the image orientation:
+ OSC_CAM_PERSPECTIVE_DEFAULT,
+ OSC_CAM_PERSPECTIVE_HORIZONTAL_MIRROR,
+ OSC_CAM_PERSPECTIVE_VERTICAL_MIRROR,
+ OSC_CAM_PERSPECTIVE_180DEG_ROTATE
+If you want to be able to set it during runtime over the web-page you have to insert this functionality in the web-page and in the application, more exactly in the <code>processRequest</code> function in ipc.c.
+
+A lower picture resolution results in a higher frame rate thus not saving any streaming bandwidth. But you can add a sleep before writing the picture in the application, or the better way would be, to insert a sleep in the javascript (file functions.js). Additionally you can decrease the picture resolution and send it in grayscale if you don't do that already.
+
+best regards
+
+Beat
+
+
+
+### comment: drbrainx
+##################################################
+
+i will try it ! 
+
+
+

@@ -1,0 +1,149 @@
+title: Can't compile new kernel
+
+Hi Team :-)
+
+How are you doing?
+I tried to play a little bit with my new cool camera but...
+
+I'm stuck trying to compile the new kernel.
+
+Downloaded and installed the toolchain.
+Downloaded and unpacked the kernel.
+Tried to follow the documentation in 
+http://leanxcam.origo.ethz.ch/wiki/users_guidedevelopment#Compiling_the_uCLinux_sources
+
+ make SCS/BF537_LEANXCAM_config
+
+Does not work and returns "no rule to make target ..."
+Where can I find the config file?
+
+Thanks 
+
+Reto
+
+
+### comment: MarkusB
+##################################################
+
+Hi Reto
+
+Good to hear from you again.
+
+Well, we're still in the process of updating the documentation, which is why there is no announcement post about the new kernel yet. Looks like you found it anyway :). Obviously blackfin.uclinux.org changed the command to apply the default board configuration. Thanks for noticing!
+
+ make SCS/BF537_LEANXCAM_defconfig
+
+The documentation should be fixed now, have fun!
+
+Regards
+
+Markus
+
+
+
+### comment: baettig
+##################################################
+
+Hi again
+
+Your tip to compile the system with 
+ make SCS/BF537_LEANXCAM_defconfig
+works just fine. Unfortunately, I can't find the uImage afterwards. How can I get to the uImage?
+
+After that, I tried to compile the kernel with the following commands:
+ make distclean
+ make menuconfig
+ --> Vendor --> SCS
+ --> Product --> leanxcam
+ make
+
+This I guess is also the preferred way to start when I wanted to add some modules later. Unfortunately, the system starts to compile and after about 20 minutes I get the following error:
+
+ gcc -I./include   -DWITHOUT_XATTR -D_FILE_OFFSET_BITS=64 -O2 -g -Wall -Wextra -Wwrite-strings -Wno-sign-compare -c -o /home/oscar/uClinux_v2.0-p2/user/mtd-utils/build-606f38a2221648ca5c5fa292c9f71d2ddd59fa66-host/compr_rtime.o compr_rtime.c -g -Wp,-MD,/home/oscar/uClinux_v2.0-p2/user/mtd-utils/build-606f38a2221648ca5c5fa292c9f71d2ddd59fa66-host/.compr_rtime.c.dep
+ compr_rtime.c: In function ‘jffs2_rtime_compress’:
+ compr_rtime.c:27: warning: unused parameter ‘model’
+ compr_rtime.c: In function ‘jffs2_rtime_decompress’:
+ compr_rtime.c:67: warning: unused parameter ‘srclen’
+ compr_rtime.c:67: warning: unused parameter ‘model’
+ compr_rtime.c: At top level:
+ compr_rtime.c:104: warning: initialization discards qualifiers from pointer target type
+ mkdir -p /home/oscar/uClinux_v2.0-p2/user/mtd-utils/build-606f38a2221648ca5c5fa292c9f71d2ddd59fa66-host/
+ gcc -I./include   -DWITHOUT_XATTR -D_FILE_OFFSET_BITS=64 -O2 -g -Wall -Wextra -Wwrite-strings -Wno-sign-compare -c -o /home/oscar/uClinux_v2.0-p2/user/mtd-utils/build-606f38a2221648ca5c5fa292c9f71d2ddd59fa66-host/compr_zlib.o compr_zlib.c -g  -Wp,-MD,/home/oscar/uClinux_v2.0-p2/user/mtd-utils/build-606f38a2221648ca5c5fa292c9f71d2ddd59fa66-host/.compr_zlib.c.dep
+ compr_zlib.c: In function ‘jffs2_zlib_compress’:
+ compr_zlib.c:54: warning: unused parameter ‘model’
+ compr_zlib.c: In function ‘jffs2_zlib_decompress’:
+ compr_zlib.c:102: warning: unused parameter ‘model’
+ compr_zlib.c: At top level:
+ compr_zlib.c:130: warning: initialization discards qualifiers from pointer target type
+ mkdir -p /home/oscar/uClinux_v2.0-p2/user/mtd-utils/build-606f38a2221648ca5c5fa292c9f71d2ddd59fa66-host/
+ gcc -I./include   -DWITHOUT_XATTR -D_FILE_OFFSET_BITS=64 -O2 -g -Wall -Wextra -Wwrite-strings -Wno-sign-compare -c -o /home/oscar/uClinux_v2.0-p2/user/mtd-utils/build-606f38a2221648ca5c5fa292c9f71d2ddd59fa66-host/compr_lzo.o compr_lzo.c -g  -Wp,-MD,/home/oscar/uClinux_v2.0-p2/user/mtd-utils/build-606f38a2221648ca5c5fa292c9f71d2ddd59fa66-host/.compr_lzo.c.dep
+ compr_lzo.c:29:23: error: lzo/lzo1x.h: No such file or directory
+ compr_lzo.c: In function ‘jffs2_lzo_cmpr’:
+ compr_lzo.c:51: error: ‘lzo_uint’ undeclared (first use in this function)
+ compr_lzo.c:51: error: (Each undeclared identifier is reported only once
+ compr_lzo.c:51: error: for each function it appears in.)
+ compr_lzo.c:51: error: expected ‘;’ before ‘compress_size’
+ compr_lzo.c:54: warning: implicit declaration of function ‘lzo1x_999_compress’
+ compr_lzo.c:54: error: ‘compress_size’ undeclared (first use in this function)
+ compr_lzo.c:56: error: ‘LZO_E_OK’ undeclared (first use in this function)
+ compr_lzo.c:49: warning: unused parameter ‘model’
+ compr_lzo.c: In function ‘jffs2_lzo_decompress’:
+ compr_lzo.c:72: error: ‘lzo_uint’ undeclared (first use in this function)
+ compr_lzo.c:72: error: expected ‘;’ before ‘dl’
+ compr_lzo.c:74: warning: implicit declaration of function ‘lzo1x_decompress_safe’
+ compr_lzo.c:74: error: ‘dl’ undeclared (first use in this function)
+ compr_lzo.c:76: error: ‘LZO_E_OK’ undeclared (first use in this function)
+ compr_lzo.c:69: warning: unused parameter ‘model’
+ compr_lzo.c: At top level:
+ compr_lzo.c:84: warning: initialization discards qualifiers from pointer target type
+ compr_lzo.c: In function ‘jffs2_lzo_init’:
+ compr_lzo.c:95: error: ‘LZO1X_999_MEM_COMPRESS’ undeclared (first use in this fu
+ nction)
+ make[4]: *** [/home/oscar/uClinux_v2.0-p2/user/mtd-utils/build-606f38a2221648ca5c5fa292c9f71d2ddd59fa66-host/compr_lzo.o] Error 1
+ make[4]: Leaving directory `/home/oscar/uClinux_v2.0-p2/user/mtd-utils/606f38a2221648ca5c5fa292c9f71d2ddd59fa66'
+ make[3]: *** [all] Error 2
+ make[3]: Leaving directory `/home/oscar/uClinux_v2.0-p2/user/mtd-utils'
+ make[2]: *** [mtd-utils] Error 2
+ make[2]: Leaving directory `/home/oscar/uClinux_v2.0-p2/user'
+ make[1]: *** [all] Error 2
+ make[1]: Leaving directory `/home/oscar/uClinux_v2.0-p2/user'
+ make: *** [subdirs] Error 1
+
+I also checked the bfin-uclinux.org homepage but could not find the right pointers.
+
+Thanks in advance
+
+Reto
+
+
+
+### comment: MarkusB
+##################################################
+
+Hey Reto
+
+The uImage should just pop up under uclinux-dist/images/uImage . Since you probably would have already found it there, I guess something is going wrong with your compile process and it is not generated.
+
+As for your compile errors: I believe this is due to a package missing in your version of the leanXcam SDK, namely "liblzo2-dev". This is corrected in the SDK now bundled with the camera. You can quickly fix it with:
+
+ sudo apt-get install liblzo2-dev
+
+I also updated the wiki.
+
+Kind regards
+
+Markus
+
+P.S.: Did you upgrade the compiler toolchain together with uCLinux? Because the warning advising you to do so was not yet on the download page when you downloaded the new Linux (you're just too fast). The problem is that the version of the Linux kernel must match the cross-compiler, otherwise you will get weird compile errors (or worse: unexplainable crashes).
+
+
+
+### comment: baettig
+##################################################
+
+Thanks Markus! It was the missing liblzo2. Now everything seems fine so far ;-)
+
+Cheers, Reto
+
+
+

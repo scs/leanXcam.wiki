@@ -1,0 +1,161 @@
+title: Oscar Framework V 2.0
+
+Hi @ all,
+
+I just downloaded the newest version of the oscar framework (v2.0)
+I tried to compile the framework, then the following message has appeared:
+
+make -RL --no-print-directory -f Makefile_module host
+gcc -c -std=gnu99 -Wall -fgnu89-inline -DOSC_HOST -02 -MD oscar.c -o build/oscar_host.o
+make -RL --no-print-directory -C bmp host
+Makefile:24: Makefile_config: No such file or directory
+make[1]: *** No rule to make target 'Makefile_config'. Stop.
+make: *** [bmp/host] Error 2
+
+Does anybody know what's wrong? Thanks for every hint.
+Cheerio
+
+
+### comment: MarkusB
+##################################################
+
+Hi and welcome
+
+It appears you are missing the file 'Makefile_config'. You can restore it from the downloaded .zip archive.
+
+Regards
+
+Markus
+
+
+
+### comment: thoems
+##################################################
+
+Thanks for the fast reply,
+
+I've restored all files from the downloaded .zip archive again. Then I've tried to configure it, but after the "Select the board you are using"-question the following message appears (i'm using the leanXcam):
+
+make[2]: Nothing to be done for 'reconfigure'.
+
+So I've tried to compile it again and then still the same message appears as I wrote in the first post.
+Sorry for my incompetency, but what am I doing wrong?
+
+Thanks for supporting...
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+The message 
+ make[2]: Nothing to be done for 'reconfigure'.
+is normal and does not indicate a problem. 
+
+Can you please check that you have a file called 'Makefile_config' in the directory you are trying to compile in?
+
+The only other thing you could try that I can think of right now is deleting the .config file also located directly in the oscar/ folder.
+
+Regards
+
+Markus
+
+
+
+### comment: hs_ab
+##################################################
+
+Hallo,
+
+wir haben festgestellt, dass bei der neuen SDK garnicht alle Funktionen drin sind. Jetzt haben wir das neue Framework herunter geladen und bekommen nun den selben fehler.
+Makefile_config ist vorhanden und .config hab ich auch mal gelöscht. Hilft aber alles nicht...
+Gibt es da schon neue erkenntisse? Ist vieleicht was mit dem Makefile?
+
+schöne Grüße
+Daniel
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Daniel
+
+Ui, das tut mir leid. Ehrlich gesagt habe ich nichts mehr gehört was dieses Problem angeht und kann es leider bei mir nicht reproduzieren. Somit weiss ich auch nicht, wie ich euch genau weiterhelfen kann. 
+
+Oder gibt es da von eurer Seite schon eine neue Entwicklung?
+
+Gruss
+
+Markus
+
+
+
+### comment: hs_ab
+##################################################
+
+Hey,
+
+nein gibt noch keine neue entwicklung, leider..
+
+schöne Grüße
+Daniel
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Daniel
+
+Hmm, das Ganze ist mir immer noch rätselhaft, aber es ist mir etwas eingefallen was ihr noch probieren könnt. Eventuell geht beim Extrahieren des Source Codes von Oscar etwas schief. Deshalb könntet ihr einmal den Source Code direkt über GIT auschecken. Dazu gebt ihr einfach in einer Kommandoaufforderung im SDK folgenden Befehl ein:
+
+ oscar@~> git clone http://github.com/scs/oscar.git
+
+Viel Glück!
+
+Markus
+
+
+
+### comment: hs_ab
+##################################################
+
+Hey,
+
+vielen dank so funktioniert es....
+
+gruß Daniel
+
+
+
+### comment: shorsh
+##################################################
+
+Hallo, 
+
+ich hatte gerade das selbe Problem. 
+
+Ich hab mir die Files aus dem git-repository und dem tar.gz angesehen. 
+
+Mit einem rekursiven "diff" findet man nichts, aber es gibt sehr wohl einen kleinen Untschied.
+In den Verzeichnissen der Module des tar.gz Archives (zB.: ./bmp )  gibt es immer ein eigenes "Makefile" 
+Jedoch im Verzeichnisbaum des GIT ist es ein SymLink auf ../Makefile.modules.
+
+Ich bin mir nicht sicher was das für einen Effekt macht aber scheinbar hängts daran.
+
+Mit git hats funktioniert.
+
+mfg Georg
+
+NACHTRAG: 
+
+Das Problem liegt an der Art und weise wie man das tar.gz entpackt. 
+Verwendet man zB Krusader und die integrierte zugriffsfunktion auf das Archiv schlägt das Komilieren fehl.
+Verwendet man aber tar im terminal funktioniert das anschließende Kompilieren des tar.gz.
+
+
+
+

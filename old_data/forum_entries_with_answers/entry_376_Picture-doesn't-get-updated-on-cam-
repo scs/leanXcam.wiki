@@ -1,0 +1,140 @@
+title: Picture doesn't get updated on cam 
+
+Hello, 
+
+I've written a program which runs pretty slow (approx. 150s/picture taken) this seems to lead to following problem: 
+The picture in the browser app doesn't get updated anymore and the webpage in whole doesn't take any more commands (e.g. turn autoexposure on, etc...). 
+I've investigated the matter and came to the conclusion that it is probably due to a timeout in the compiled cgi file (because other timeouts don't seem to do the trick, I also fiddled with my browsers timeouts). 
+Also the problem only shows on the cam, not on the host (with app_host). 
+Has anyone made any similar observations? Is there a way to get to the uncompiled cgi to investigate further?
+
+Thank you in advance, 
+
+Simon Egli
+
+
+### comment: MarkusB
+##################################################
+
+Hi an welcome
+
+The CGI source can be found in the '/cgi' subfolder of the web-view-cpp source tree. The Javascript code, which runs on your browser and calls the CGI is under '/www/js/functions.js'. There, there seems to be a 2s timeout, but this should affect host and target alike.
+
+Another difference between camera and host ist the web server used - it might also have some timeouts of its own.
+
+Hope to have helped
+
+Markus
+
+
+
+### comment: segli
+##################################################
+
+Thank you Markus for pointing me to the cgi code - I honestly overlooked it. 
+But investigating the code didn't yield any results, as I couldn't find any timeouts which could cause this. 
+
+I also looked into boa.conf (the cam's webserver conf) - but I also didn't find anything here...
+
+Thee code seems to be reproducable: 
+
+with the standard c++ web-server example (scs-web-view-cpp-7bca307) include unistd.h and introduce a long sleep (e.g. 300): 
+the picture doesn't get updated anymore. Example code (in  lieu of previous DoProcess): 
+<code>
+int CImageProcessor::DoProcess(IplImage** image) {
+	
+	if(!image || !*image) return(EINVALID_PARAMETER);
+	
+	IplImage* img=*image;
+	
+	static int counter=0;
+
+	OscLog(INFO,"start");
+	//give us some time to set things up on GUI...
+	//Autoexposure=false, exposure time=500
+	if(counter++<10){
+		OscLog(INFO,"nop");sleep(1);}
+	else
+          //sleep 300s...
+	  sleep(300);
+	OscLog(INFO,"ende\n");
+	
+	return(SUCCESS);
+}
+</code>
+Could anyone try to reproduce this beahviour please?
+This is bugging me quite hard...
+
+Thanks for your help, 
+
+Simon
+
+
+
+
+### comment: MarkusB
+##################################################
+
+The most likely candidate causing your timeout is probably the web server, as this is the main difference between target and host.
+
+Have you though about rewriting web-view-cpp to asynchronously process your images, and in the mean time always return the last image to the web interface? I think before spending a lot of time on debugging this issue, this would be a good workaround. web-view-cpp is just meant as a simple demo to build upon and extend.
+
+Kind regards
+
+Markus
+
+
+
+### comment: segli
+##################################################
+
+Hello Markus, 
+
+yes I thought about paralleling the processing part of the application. 
+But (for my understanding: [http://www.linuxjournal.com/node/7221/print 1][http://www.ucdot.org/article.pl?sid=03/12/12/0317219 2]) uclinux doesn't implement a real fork() and the vfork() is solely useful to call another executable I have depreciated it at first. 
+But as I don't get any further with this issue I'm thinking about externalizing it again.
+
+Let me know if you have any further tips regarding this. 
+
+Regards, 
+
+Simon
+
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello Simon
+
+No, fork is the wrong way to go, independent of the uCLinux limitations.
+
+There are three possibilities:
+- Write the finished images to the file system and always read and return the latest one in the CGI
+- Split up your image processing into parts and after each part return to answer the request for a new image (if no new image is ready, just return the old one).
+- Use the pthread library to create a separate processing thread (not a process, like with fork!)
+
+Kind regards
+
+Markus
+
+
+
+### comment: segli
+##################################################
+
+Hello Markus,  
+
+I implemented a solution with pthreads and it works now. 
+I'm still wondering why the image didn't get updated at the start, but the solution you proposed is also quite practicable and elegant. 
+I wanted to thank you for your help - it was much appreciated. 
+
+Kind regards, 
+
+Simon
+
+
+

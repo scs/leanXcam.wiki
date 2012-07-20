@@ -1,0 +1,78 @@
+title: uxterm
+
+hallo,
+
+gibt es eine möglichkeit, die ausgabe, welche in uxterm angezeigt wird zu speichern? mein programm zeigt bildhelligkeitswerte an, die ich gerne weiterverwenden würde, jedoch verschwinden sie, wenn ich das programm abbreche. könnte man nicht ein .dat-file erstellen? ich habe es mit OscLogSetFileLogLevel versucht, das log-file enthält die daten jedoch nicht.
+
+danke und gruss,
+daniel
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Daniel
+
+Ich habe das noch einmal kurz ausprobiert und bei mir funktioniert das Logging nach /var/log/log nach dem Heruntersetzen der Log-Levels mit OscLogSetFileLogLevel korrekt. Oder welches Log-File meinst du?
+
+Gruss
+
+Markus
+
+
+
+### comment: ctamirror
+##################################################
+
+hallo markus,
+
+mein logfile enthaelt nur meldungen, die etwa so aussehen (ohne aktuelle daten; januar ist das neueste):
+
+Jan  1 00:47:01 leanxcam ftp.info ftpd[8525]: connection from 192.168.1.1
+Jan  1 00:47:07 leanxcam ftp.info ftpd[8525]: FTP LOGIN FROM 192.168.1.1 as root
+Jan  1 00:47:07 leanxcam user.err OSC: cgi/cgi.c: processRequest(): Line 82: Error connecting to the server: Connection refused 
+Jan  1 00:47:07 leanxcam user.err OSC: cgi/cgi.c: mainFunction(): Line 99: processRequest(): Error -2 
+Jan  1 00:47:07 leanxcam user.err OSC: cgi/cgi.c: processRequest(): Line 82: Error connecting to the server: Connection refused 
+Jan  1 00:47:07 leanxcam user.err OSC: cgi/cgi.c: mainFunction(): Line 99: processRequest(): Error -2 
+Jan  1 00:47:08 leanxcam user.err OSC: cgi/cgi.c: processRequest(): Line 82: Error connecting to the server: Connection refused 
+Jan  1 00:47:08 leanxcam user.err OSC: cgi/cgi.c: mainFunction(): Line 99: processRequest(): Error -2 
+Jan  1 00:47:08 leanxcam user.err OSC: cgi/cgi.c: processRequest(): Line 82: Error connecting to the server: Connection refused 
+Jan  1 00:47:08 leanxcam user.err OSC: cgi/cgi.c: mainFunction(): Line 99: processRequest(): Error -2 
+Jan  1 00:47:08 leanxcam user.err OSC: cgi/cgi.c: processRequest(): Line 82: Error connecting to the server: Connection refused 
+Jan  1 00:47:08 leanxcam user.err OSC: cgi/cgi.c: mainFunction(): Line 99: processRequest(): Error -2 
+Jan  1 00:47:08 leanxcam user.err OSC: cgi/cgi.c: processRequest(): Line 82: Error connecting to the server: Connection refused 
+Jan  1 00:47:08 leanxcam user.err OSC: cgi/cgi.c: mainFunction(): Line 99: processRequest(): Error -2 
+Jan  1 00:47:08 leanxcam user.err OSC: cgi/cgi.c: processRequest(): Line 82: Error connecting to the server: Connection refused 
+Jan  1 00:47:08 leanxcam user.err OSC: cgi/cgi.c: mainFunction(): Line 99: processRequest(): Error -2 
+
+
+es ist schon /var/log/log auf der cam gemeint, oder? das verzeichnis /var/log existiert auf meiner sdk, jedoch ist da nichts weiteres drin was auf ein logfile schliessen laesst. was ich moechte, sind die meldungen, die in uxterm angezeigt werden, wenn ich das programm via eclipse laufen lasse. oder wird da alles geloescht, wenn ich das programm mit ctrl-c beende?
+
+gruss,
+daniel
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Daniel
+
+Ja, es ist schon /var/log/log auf der Kamera gemeint.
+
+Meinst du mit dem make-target 'Run' in Eclipse? Funktioniert bei mir eigenlich auch, das sollte keinen Unterschied machen ob das Programm aus Eclipse oder manuell gestartet wird. Zu beachten ist natürlich, dass nur Ausgaben mit OscLog() in /var/log/log gespeichert werden, also nicht mit printf oder etwas Ähnlichem.
+
+Gruss
+
+Markus
+
+
+
+### comment: ctamirror
+##################################################
+
+vielen dank, hat geklappt!
+ich hab target vergessen und direkt run gedrückt...
+
+
+

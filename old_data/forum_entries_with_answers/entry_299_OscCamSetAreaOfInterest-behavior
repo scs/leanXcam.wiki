@@ -1,0 +1,58 @@
+title: OscCamSetAreaOfInterest behavior
+
+Hi, 
+
+Why does OscCamSetAreaOfInterest take so much time (according our measurements about 3500-4000 mks)? 
+We call this function between ReadPicture and SetupCapture so there is no any active capture. 
+We are surprised why this call takes several ms. Is this standard behavior for this function?
+
+Best regards,
+Andrey
+
+
+### comment: MarkusB
+##################################################
+
+Hi Andrey
+
+I have never measured it but it seems plausible, as this function invokes an IOCTL in the driver (switch to kernel mode) which sets 5 registers in the CMOS sensor over the slow I2C bus. There might also be additional delay due to scheduling latency.
+
+Do you forcibly need to set the area of interest in every frame? Often it can just be done once.
+
+Kind regards
+
+Markus
+
+
+
+### comment: jandr
+##################################################
+
+Hi, Markus!
+
+Yes, it's not standard behavior, but we also have not standard needs :)
+We have implemented head-tracking system on leanXcams (http://www.youtube.com/watch?v=iRvZEhLwXWE). This robot is tremendous, isn't it?
+
+Due to small area of interest we've achieved the great result: up to 200-250 FPS!! But sometimes we need to change this area (not every frame but about every sec). And due to additional delay during OscCamSetAreaOfInterest FPS are goes down.
+
+So it's really make sence to decrease this delay.
+
+Best regards,
+Andrey
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hey Andrey
+
+Hmm, I see the problem. To be honest, I currently don't see an easy way of increasing that performance. Possibly one could try to up the I2C clock speed, iirc the I2C bus is attached to the Blackfin's SPORTs which should support up to 30 Mbps.
+
+Best regards
+
+Markus
+
+
+

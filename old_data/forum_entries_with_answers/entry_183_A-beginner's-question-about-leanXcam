@@ -1,0 +1,76 @@
+title: A beginner's question about leanXcam
+
+Hello everyone!
+   I am a beginner for the leanXcam and have no experience about the linux and blackfin. So when I start the leanXcam for the first time, I come across some problems. 
+   Firstly,I want to compile the application in eclipse according to the Users Guide/Development, but I find that I don't know where I can write these instructions such as "$ make all","$ cd /mnt/app" and so on. I have ever written them in the terminal ,but the system cann't find them. So I don't know how I can use them and compile the application.
+   Secondly, you know, I am beginner and have no experience about linux, So I want to know if there is more detailed information about how to start the leanXcam.
+   Thank you very much!
+
+
+### comment: baettig
+##################################################
+
+Hi luoanlin
+
+No worries, you'll learn linux in short time!
+Unfortunately, we can not give you basic linux support in this forum but there are many linux forums around which can help you. Start here for example: [http://tldp.org/guides.html The Linux Documentation Project].
+
+Even better: Do you have a friend who knows linux? Ask him/her to help you with the first steps!
+
+Good luck and lots of fun!
+
+Reto
+
+
+
+
+### comment: luoanlin
+##################################################
+
+Hi baeting!
+Thank you for your fast reply and your advice! Unfortunately, I think there are few friends who know linux around me ,so I must do it by myself.
+now I firstly learn the leanXcam from your company's website (I think you are an expert in the SCS company), but these material is not very detailed 
+for me a beginner. So I learn it difficultly and some times it will spend my lots of time on knowing how to use an instrucion such as tftp. So my 
+progress is very slow. Can you give me some advices?
+Today I find that the Tutorial in your companny's website is incompatible with my leanXcam SDK which I bought after june 2009, so I want to know 
+if there is some new tutorial for people like me.
+Best regards!
+luoanlin
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi and welcome
+
+I'm sorry to hear you are having problems getting the hang of things. But don't be discouraged with the steep learning curve in the beginning, once you figure out how to do the basic things, it becomes a lot more fun.
+To answer your question: No, unfortunately there is no up-to-date tutorial. The old one is still valid to a large degree though, actually almost everything except Oscar framework initialization has not changed (which is why it is still on the web page). It has been found quite redundant with the pseudo-code examples of the single modules in the Oscar documentation though, so these can be seen as small tutorials on how to use each module.
+
+I can give you the following hints as a novice to Linux and leanXcam:
+* Make yourself familiar with the operating system of the camera, how to transfer files and some of the options you have by scanning through the documentation [[Users Guide/Using uClinux|here]]. The link posted by bättig will help you understand the Linux-commands used there. There are also many Linux tutorials on the web that can teach you the basics.
+* Learn how to compile and debug a program [[Users Guide/Development|here]]
+* Look at the basic-template application, and try to figure out what is being that with the help of the Oscar framework documentation [[Oscar Software Framework Manual|here]]. Oscar is split up in modules, as is its documentation. You can find out to which module a certain function belongs by looking at its name, e.g. OscCamReadPicture belongs to the Cam (camera) module and you will find the small Cam module tutorial in the 'cam' section of the Oscar framework documentation above. If you would like to find out whether a certain operation exists or would like more detailed information about the parameters or return value of a function, search the Oscar Function reference ([[Oscar Software Framework Manual/Doxygen Documentation|here]]). 
+* Create you own project by taking basic-template or app-template and filling in your algorithm in process_frame.c.
+* If you have trouble related to leanXcam or Oscar at some point, ask here on the forum and we can help you out or even better, improve our documentation. If you have general, Linux-specific questions you can ask them on any Linux beginners forum, for example [http://www.linuxlinks.com/portal/phpBB2/ here]
+
+Hope to have helped.
+
+Regards
+
+Markus
+
+
+
+### comment: luoanlin
+##################################################
+
+Hi Markus!
+Thank you for your good advice about Linux and LenXcam! I think I lack enough patience during learning the leanXcam. It should be a long road for me. I will pay more attention to the doucument material and learn them carefully. 
+Thank you for your reply again.
+Regards
+luoanlin 
+
+
+

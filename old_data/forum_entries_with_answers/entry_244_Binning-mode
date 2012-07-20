@@ -1,0 +1,36 @@
+title: Binning mode
+
+Hello,
+
+I would like to use the binning mode of the sensor.
+
+I have read the MT9V032.pdf, and modified the read mode register.
+
+- By default, OscCamSetRegisterValue(0x0d, 0x0300): ok. 
+
+- Modified for a 2x2 horizontal and vertical binning, OscCamSetRegisterValue(0x0d, 0x0305): doesn't work.
+
+I have allocated my arrays with half of the width and height, as if I were using a region of interest.
+(I use a monochrome camera)
+
+Are there other parameters to modify for this binning mode to work?
+
+
+Regards
+
+Maxime
+
+
+### comment: MarkusB
+##################################################
+
+Hello Maxime
+
+See [http://leanxcam.origo.ethz.ch/node/245 this] post for an explanation why binning is not currently supported in leanXcam. To be able to make it work, the mt9v032_oscar driver would have to be extended. You are of course very welcome to try this; it should not be too complicated but does require a bit of knowledge about driver programming.
+
+Kind regards
+
+Markus
+
+
+

@@ -1,0 +1,164 @@
+title: important how can i change the picture resolution in webview example ? and where is my mistake in the index.xhtml ?
+
+Hello there ! 
+
+i have two important questions about the webvie example ! 
+
+1)
+i cant find the arguments for picutre resolution ! 
+how can i change the resolution in the webview example? which *.c file oder header file i have to change ? 
+there is no parameters like OSC_CAM_MAX_IMAGE_HEIGHT*OSC_CAM_MAX_IMAGE_WIDTH
+Is it possible to change the resolution through the webinterface ? such as in webview 
+
+2) 
+at the attachment you will find the (webviev example) index.xmtl which i have changed for my Robotic Project 
+but my problem is now i can not anymore change from Colorpicture to Sensorpicture the default setting is Sensorpicture ! 
+where is my mistake  ?
+
+best regards 
+
+Ertan 
+
+
+
+
+
+
+
+
+
+### comment: beat8
+##################################################
+
+Hi Ertan
+
+Am I right to assume you use the newest version of web-view? Because if you have an old version, this solution perhaps will not work for you.
+
+To your first question: The image size is set with the function <code>OscCamSetAreaOfInterest</code> in the file main.c in mainFunction (default is <code>OscCall(OscCamSetAreaOfInterest, 0, 0, OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_HEIGHT);</code>). If you change the size there, you will also have to change it in the file mainstate.c in stateControl (where it says <code>mainState.imageInfo.width = OSC_CAM_MAX_IMAGE_WIDTH;</code>). 
+
+If you only want to change the image resolution you will have to do that manually in the appropriate functions <code>mainState_cameraColor_capture</code>* in mainstate.c. Furthermore, do not forget to change the image size in the stateControl function.
+
+second question: In your index.xhtml I can't see an obvious error. Does everything else work but setting the color mode? It could be a javascript error. You can see the error console in firefox of use the plugin firebug to debug your web-page. 
+
+Another solution would be to set the default to raw on line 25 in you index.xhtml. 
+
+
+hope this helps
+
+Beat
+
+
+
+### comment: drbrainx
+##################################################
+
+where can I  get the newest webview example ?  
+
+
+
+### comment: beat8
+##################################################
+
+The newest version is v2.0-p3. You can get it from the [[downloads]] page. It should be fine if you are using a v2.x version. And as I can see from your index.xhtml, you are already using a v2.x version.
+
+
+
+### comment: drbrainx
+##################################################
+
+
+Hi beat ! 
+
+the suggestions which you gave to me worked fine ! 
+
+now i want to change the picture resolution over a slider like the explosure time in the webview example ! 
+what i have to call(function) in the cgi file after i have received the parameters over the webview example,
+to change the resolution on the fly without setting a lot of paramters ? 
+
+best regards 
+
+Ertan 
+
+
+
+
+
+### comment: beat8
+##################################################
+
+Hi Ertan
+
+It's not quite simple to create a slider. You can do it by copying the existing and change the name and send values accordingly. I recommend you to first achieve it with a textbox until it works and then change it into a slider. 
+
+You don't have to change anything in the cgi application. You receive the values in <code>processRequest</code> in the file ipc.c. There you can call <code>OscCamSetAreaOfInterest</code> to change the image size. Furthermore you also have to set the new width and height in the <code>stateControl</code> function.
+
+best regards
+
+Beat
+
+
+
+### comment: drbrainx
+##################################################
+
+hi beat ! 
+
+first of all thanks for your fast reply ! 
+
+i have add in the ipc.c file following part :
+
+OscFunction(static processRequest, char ** pResponse, char * request, struct MainState * mainState)
+	static char buffer[1024];
+...
+...
+
+else if(strcmp(key,"resolution")==0)
+{
+     if (strcmp(value, "640x480") == 0)
+     {
+	OscCamSetAreaOfInterest(0,0,640,480);
+	mainState->imageInfo.width = 640;
+	mainState->imageInfo.height = 480;
+     }
+     else if(strcmp(value, "320x240") == 0)
+     {
+        OscCamSetAreaOfInterest(0,0,320,240);
+	mainState->imageInfo.width = 320;
+	mainState->imageInfo.height =240;
+
+     }
+
+
+}
+
+....
+....
+
+it jumps definitely into the right if condition to setp up the resolution
+but after i have selected the resolution over Radio Button it's hanging up (freeze)! 
+
+somtimes the the imagesize is right but i got the same failure the stream is freezing !
+
+what i have to do or what is wrong ? 
+
+
+
+
+
+
+
+### comment: beat8
+##################################################
+
+Hi Ertan!
+
+From your description I can't tell what's wrong. Your code looks fine.
+
+You have to find out where it exactly hangs. Could it also be a Javascript problem? Insert a printf in the mainloop of the application to see if your app gets stuck. If it doesn't, it's a js or html problem.
+
+Best regards
+
+Beat
+
+
+

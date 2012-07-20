@@ -1,0 +1,48 @@
+title: draw a line on the picture?
+
+I want to drawing a line or rectangle on the picture that while I run the web-view-cpp ...but how can I make it ???
+please help ....
+ yours
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+Try the [http://leanxcam.origo.ethz.ch/wiki/leanxoverlay leanXoverlay] module of the [[OSC-CC|Oscar Code Collection]], which exactly implements such functionality and has also be used for our [http://leanxtogg.scs.ch/ Foosball table] demo-application.
+
+Kind regards
+
+Markus
+
+
+
+### comment: zcyhansen
+##################################################
+
+can I use the functions in opencv .I know that there many functions in opencv can draw lines or Rectangle such as cvRectangle(img, cvPoint(0,0), cvPoint(100,100), 
+cvScalar(255,0,0), 3); 
+
+thank you 
+
+zcyhansen
+
+
+
+### comment: MarkusB
+##################################################
+
+I guess you can if you prefer and know how. I have never used them, so I don't know. But then, why did you ask?
+
+
+
+
+
+### comment: zcyhansen
+##################################################
+
+to be honest,I start to use this camera several weeks ago.and I feel confuse about many things.my boss want to use  opencv  to do some development. 
+
+
+

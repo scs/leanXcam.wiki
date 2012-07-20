@@ -1,0 +1,27 @@
+title: what about open cv?
+
+hello all,
+in my graduation project befor we got leanXcam we start to write code with opencv.. and now we should convert this code to run on camera .. so, can we deal directly by opencv with the camera ?and if not , are there in oscar library functions that can help us to subtract two image from each other and also convert image RGB to gray or YUV it's a simple functions from our project as an example ,, but i need to know more details if realy there are this functions as opencv or not ..
+and from where can i read about those functions?
+thank you :)
+
+
+### comment: beat8
+##################################################
+
+Hi rosha
+
+Currently, we don't support OpenCV. But it can be cross-compiled for the leanXcam. Have a look at the thread [http://leanxcam.origo.ethz.ch/node/147#comment-132 Cross compiling OpenCV].
+
+This link can also help you porting OpenCV to the leanXcam:<br>
+http://blackfin.uclinux.org/gf/project/uclinux-dist/forum/?action=ForumBrowse&forum_id=39&_forum_sort_by=message_count&_forum_sort_order=desc&_forum_action=ForumMessageBrowse&thread_id=2344
+
+The Oscar Framework already contains some basic conversion functions. These are descriped in the
+[[Oscar Software Framework Manual/Vision Module|Vision Module]].
+
+Hope this helps
+
+Beat
+
+
+

@@ -1,0 +1,194 @@
+title: Only 8 frames in a "multi-buffer"?
+
+Some initial testing seems to indicate that the Oscar framework multi-buffer only allows you to keep up to 8 frames.  Is that intentional?  I was planning to set up a recording of ~300 images directly to RAM, and then worry about compression and image transfer afterwards.  Will I just have to point OscCamSetupCapture at the right buffer myself?  Or is it more complicated than that?
+
+It is my expectation that the following bit of code will record images into the multi-buffer as fast as they can be transfered from the camera.  Is that correct?
+<c>
+   OscCamPresetRegs();
+   OscCamSetAreaOfInterest(0, 0, WIDTH, HEIGHT);
+
+   for (Index = 0; Index < FRAME_COUNT; Index++) {
+      OscCamSetFrameBuffer(Index, sizeof Frame_Buffer[Index], Frame_Buffer[Index], TRUE);
+      Buffer_IDs[Index] = Index;
+   }
+   OscCamCreateMultiBuffer(FRAME_COUNT, Buffer_IDs);
+
+   for (Index = 0; Index < FRAME_COUNT; Index++) {
+      OscCamSetupCapture(OSC_CAM_MULTI_BUFFER);
+      OscCamReadPicture(OSC_CAM_MULTI_BUFFER, &Current_Image, 0, 0);
+   }
+</c>
+(yes, there's more code, but I don't think it is relevant)
+
+
+### comment: MarkusB
+##################################################
+
+Hi!
+
+Yes, the camera sensor driver has an internal limit of 8 frames. This is to limit its static memory consumption. If you need more, you would have to change that constant in mt9v032.h and recompile the kernel as well as Oscar.
+
+300 frame buffers take around 108 MB - that's more than the total amount of memory in the leanXcam (64 MB), and keep in mind that some memory is also used for the RAM file-system and operating system etc. So I think you'll have to rethink your plans.
+
+Your code seems correct on the first glance, with one exception: I'm missing OscCamTriggerPicture() (and a small pause before it). Unless you manually put the sensor into free-running mode, this is necessary or no images at all will be taken.
+
+See [http://leanxcam.origo.ethz.ch/node/298 this thread] for more details about how to do an image-capturing loop.
+
+Kind regards
+
+Markus
+
+
+
+
+### comment: sparre
+##################################################
+
+According to my calculations 300 full-size colour frames would take around 310 Mb.  But I was only planning to record something like 240x180 pixel colour frames, which only should take around 37 Mb.  Is that still too much? - I would really like to keep things simple, and only transfer a recording after it is finished, but if there's no way around it, there's no way around it.
+
+I would like to run the sensor in free-running mode (at least for a start).  I can't find any documentation on how to do that.  Where should I look?  Or is it a bad idea?  How long should the pause before <c>OscGpioTriggerImage();</c> (I assume that's the function you meant) be, if I choose that direction?
+
+Kind regards,
+
+Jacob
+
+
+
+### comment: sparre
+##################################################
+
+Here's my attempt to follow your suggestion:
+<c>
+#include <unistd.h>
+#include <oscar.h>
+
+#define WIDTH  240
+#define HEIGHT 180
+#define FRAME_COUNT 8
+
+int main(int argc, char ** argv) {
+   int       Index;
+   uint8_t   Frame_Buffer[FRAME_COUNT][3 * WIDTH * HEIGHT]; /* The frame buffers used. */
+   uint8_t   Buffer_IDs[FRAME_COUNT]; /* The frame buffer IDs of the frame */
+   uint8_t * Current_Image;
+
+   OscCreate(&OscModule_cam, &OscModule_gpio);
+
+   OscLogSetConsoleLogLevel(INFO);
+   OscLogSetFileLogLevel(WARN);
+
+   OscCamPresetRegs();
+   OscCamSetAreaOfInterest(0, 0, WIDTH, HEIGHT);
+
+   for (Index = 0; Index < FRAME_COUNT; Index++) {
+      OscCamSetFrameBuffer(Index, sizeof Frame_Buffer[Index], Frame_Buffer[Index], TRUE);
+      Buffer_IDs[Index] = Index;
+   }
+   OscCamCreateMultiBuffer(FRAME_COUNT, Buffer_IDs);
+
+   OscSimInitialize();
+   for (Index = 0; Index < 300; Index++) {
+      OscCamSetupCapture(OSC_CAM_MULTI_BUFFER);
+      usleep(1);
+      OscGpioTriggerImage();
+      OscCamReadPicture(OSC_CAM_MULTI_BUFFER, &Current_Image, 0, 0);
+
+      OscSimStep();
+   }
+
+   OscDestroy();
+}
+</c>
+(yes, no error checking in the code yet)  Is that what you meant?  Is one microsecond a sufficiently long delay?  The program seems to hang occasionally.  Might it be because the delay is too short?
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Jacob
+
+ > According to my calculations 300 full-size colour frames would take around 310 Mb
+Yes, but in the frame buffer in the driver the image is not a color picture yet, but raw pixel data from the sensor (so 752x480 x 1 byte/p). Only during debayering, the color information is extracted from this, which causes a 3x increase in data size.
+
+ > I would like to run the sensor in free-running mode (at least for a start). I can't find any documentation on how to do that.
+That's because it's not really supported by the driver and thus not Oscar. You could theoretically put the sensor into free-running (=auto-triggering mode) by setting the relevant registers manually via OscCamSetRegister(), but in any case you still have to do a OscCamSetupCapture()  manually for every capture, and if you are too slow, you will miss images.
+
+Kind regards
+
+Marku
+
+
+
+### comment: MarkusB
+##################################################
+
+Yes, that looks reasonable. The delay should be at least 3 ms. 
+
+It makes sense that the program 'hangs', i.e. is stuck in the loop if this delay is too short. The problem is that the image sensor ignores the trigger while it's still outputting the vertical blank from the last frame. Then the program will wait forever in OscCamReadPicture(), because the image you're waiting for has never been triggered.
+
+Kind regards
+
+Markus
+
+
+
+### comment: sparre
+##################################################
+
+> The delay should be at least 3 ms.
+
+I.e. <c>usleep(3000)</c>.  Isn't that quite a long time?  Or is something useful going on in the background during that time?
+
+Kind regards
+
+Jacob
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Jacob
+
+I don't think three milliseconds is so long. It anyway doesn't lower the capture rate, because exactly during this time the image sensor is busy and cannot capture a new picture anyway.
+
+If you restrict the area of interest in the picture (i.e. don't read out the full image) this pause can be shortened, as, iirc, it is proportional to the read out image width.
+
+Kind regards
+
+Markus
+
+P.S.: Anyway, even if you do usleep(1), the sleep will most likely only return after a few ms. It's the MINIMUM sleep time you specify, not an exact measure. If you want more timing precision, you have to wait by busy-looping.
+
+
+
+### comment: sparre
+##################################################
+
+Hi Markus,
+
+I suspect you are using milliseconds (=0.001s) where you mean microseconds (=0.000001s).  Is that true?
+
+Is there a hardware interrupt one can use to detect when the CCD chip is ready, instead of fuding a delay?
+
+Kind regards
+
+Jacob
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Jacob
+
+Sorry to disappoint you but no, I do mean Milliseconds. :) The problem is that during this time, the image sensor outputs the VerticalBlank pixels, which is a sizable portion of the total image size (=16ms @ 60 fps). But be aware that this time can be reduced by reading out a smaller image.
+The sensor unfortunately doesn't provide a hardware interrupt, no. leanXcam is usually used in the mode where images are either triggered in software or by an external signal - there this is not an issue. For the maximum framerate you will want to use the sensor in continuous capturing mode, where no triggering signal is required. Unfortunately the support for this is not really present in the driver, which means that you have to do a lot manually in your application software (or adapt the driver).
+
+Kind regards
+
+Markus
+
+
+

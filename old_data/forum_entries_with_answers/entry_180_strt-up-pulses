@@ -1,0 +1,24 @@
+title: strt up pulses
+
+Hi to all,
+
+
+i a using leanxcam but when i powerd up the camera it generates some pulses of 1.2ms at flash o/p. so my flash turns on at strt up and when my apllication(code) runs then this pin generates o/p as per my code. help me to stop these pulses at strt up.
+
+
+### comment: MarkusB
+##################################################
+
+Hi and welcome
+
+We are aware of this problem, but unfortunately there is no easy fix for it. The CMOS sensor starts up in free-running mode, i.e. it starts capturing images right from the start which causes the pulses on the flash output.
+The only way to get rid of these pulses is by making a small hardware redesign. The other option is that you find a way to live with this problem for now by designing a suitable circuit to ignore the pulses at start-up, for example by and'ing the flash output with a 'Ready' signal.
+
+We will see that this issue is fixed the next time we make a hardware redesign on the leanXcam. If you have no practical idea on how to improve things on your side, please contact us (leanxcam@leanxcam.ch) and we can make you an offer for an immediate redesign of the hardware.
+
+Kind regards
+
+Markus
+
+
+

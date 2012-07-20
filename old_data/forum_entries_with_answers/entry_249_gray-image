@@ -1,0 +1,77 @@
+title: gray image
+
+hello,
+
+i'm trying to convert capture image to grey using OscVisDebayerGreyscaleHalfSize but when running my program the image duplicated 8 time as in attach file here and in code i do that:
+
+greyPic.width = OSC_CAM_MAX_IMAGE_WIDTH/2;
+greyPic.height = OSC_CAM_MAX_IMAGE_HEIGHT/2;
+greyPic.type = 0;
+static uint8 grey_arr[OSC_CAM_MAX_IMAGE_WIDTH * OSC_CAM_MAX_IMAGE_HEIGHT/4]
+
+err2=OscVisDebayerGreyscaleHalfSize(rawPic.data, OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_HEIGHT, enBayerOrder,grey_arr);
+
+greyPic.data=grey_arr;
+
+
+i'm also trying to use these functions OSC_ERR OscVisFastDebayerGrey, and OSC_ERR OscVisVectorDebayerGrey but they not work
+
+i don't know what is the problem why the image duplicated 8 times in this code?
+
+
+### comment: beat8
+##################################################
+
+hello
+
+Most likely the problem are wrong mplayer arguments. Make sure the picture size in the arguments of mplayer are also set to the half of the full image size:
+ nc 192.168.1.10 8111 | mplayer - -demuxer rawvideo -rawvideo w=376:h=240:format=y8:fps=100 -vo x11
+If this doesn't help, then you can store the picture with OscBmpWrite, copy the picture to the computer and check whether the image size is what you expect it to be. If not, something is wrong with your code. But in your code sample, I can't see a mistake.
+
+regards 
+
+Beat
+
+
+
+### comment: egyptian
+##################################################
+
+thank you for your replay.. i solved the problem by using rawPic directly without using OscVisDebayerGreyscaleHalfSize() but i need to ask you some questions to understand every thing
+
+in applicatin leanXstream which here http://leanxcam.origo.ethz.ch/wiki/applications:
+in this raw
+OscCamReadPicture(OSC_CAM_MULTI_BUFFER, (void *) &rawPic.data, 0, 0);
+
+1-how it display the image as a grey picture although you not use any function which convert this raw image to grey?
+
+2-when i try to take this rawPic.data and convert it to RGB image by using OscVisDebayer it appear the image duplicated 3 times!and i notice that the speed become slow why?
+
+3- also in general when i do any process on every fram in this simple grey image i notice that the speed become very slow it's normal or what? i don't need it slow becouase i need to detect any movement in every farm
+
+4-i need to copy this raw image to another array there are any function do copy instade of using (for loop) to copy each value in raw image?
+
+realy i'm sorry for this long questions, it's not necessary to tell me about all this questions at the same time i know you are busy , thanks
+
+
+
+
+### comment: beat8
+##################################################
+
+Hello
+
+1) That depends on your hardware: if you have a monochrom LeanXcam, then the raw picture is already the grayscale image and you don't need debayering. If your camera has a color sensor, the raw-image needs debayering. 
+
+2) After debayering a picture to color, one pixel is not 8 bit wide anymore but 3*8 bit=24, because it consists of 3 colors. Thus the picture becomes 3 times larger if you use OscVisDebayer. There are several Debayering functions, some with better quality, but slower (like OscVisDebayer), others are faster. You have to find out on your own which one suits best for your application.
+
+3) If you want to run your code faster you have to optimize it. This can be done using Assemly code, DMA, the blackfin scratch-Ram, Level1 Cache and avoiding floating point operations.
+
+4) use [http://www.cppreference.com/wiki/c/string/memcpy memcpy]
+
+regards
+
+beat
+
+
+

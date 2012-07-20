@@ -1,0 +1,123 @@
+title: error when writing on leanXcam
+
+hello i`m beginner in using leanXcam ,i want ur help with it
+when running my application on cam i have this error and i don`t know 
+how to solve it can anyone help?!
+
+and i want to know is the serial port important to me or there is any way 
+to handle the startup variables and access to bootloader console with the ethernet caple??
+
+really i want ur helps (as fast as u can) in detailes cause i have no knowledge 
+
+
+the error
+
+--------------------
+oscCamReadPicture: no filename reader set !
+capturing to different frame buffer (0). 
+capturing to different frame buffer (1). This may ot be possible on the target
+
+--------------------
+
+thx
+
+
+### comment: beat8
+##################################################
+
+Hello egyptian
+
+To get access to the bootloader console, you will need a serial cable. But the startup variables can also be changed under linux with the tool <code>fw_printenv</code>, described [http://leanxcam.origo.ethz.ch/wiki/users_guideusing_uclinux#U-Boot_environment_variables here].
+
+I need more information about your problem to help you. But the easiest way is to take the web-view application and change it to you needs.
+
+regards
+Beat
+
+
+
+### comment: egyptian
+##################################################
+
+thank you for your replay
+
+the problem when we run leanXstream application or basic-template on the camera this error appear and still appear like infinit loop:
+
+oscCamReadPicture: no filename reader set ! capturing to different frame buffer (0). capturing to different frame buffer (1). This may ot be possible on the target 
+
+why is it occure?? pleas i'm waiting your answer quickly , thank you :)
+
+
+
+
+### comment: egyptian
+##################################################
+
+how can i use this tool fw_printenv?
+wanna more detailes ,the describion not enough
+
+thx alot
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+You simply need to [[Users Guide/Board connectivity#Console access|open a remote shell]] to the camera and type 
+ root:> fw_printenv
+to see a list of configured environment variables. With 
+ root:> fw_setenv <Variable-Name> <New Value>
+you can change the value of an existing variable.
+
+Regards
+
+Markus
+
+
+
+### comment: egyptian
+##################################################
+
+hello,thank you
+but what about the error which i wrote above? here
+http://leanxcam.origo.ethz.ch/node/229#comment-307
+
+plz i need replay quickly , i asked about this question from along time 
+
+thanks.
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+There are two possibilities for what might have gone wrong here:
+
+* Either you are executing the host version of the program, and really have no file name reader set. The thing is that, on the host (= your PC), there is no camera sensor, so images captures with the OscCamXXX methods are retrieved from file instead. For this to work, the Oscar framework needs to know which picture files it should use. This is achieved by setting a file name reader (see [[Oscar Software Framework Manual/Filename Reader Module]]).
+If it is not your intent to run the program on the host, you need to open a remote shell to the camera and execute the target version of the program. This is explained [[Users Guide/Development#Deployment and execution|here]].
+* Or you compiled your program with the option to 'Use simulation on the target'. Then, you need to reconfigure your program not to use IO simulation and recompile it:
+ basic-template$ ./configure
+ .... <ENTER>
+ Do you want to enable IO simulation on the target? (y/n) [n]: n <ENTER>
+ .... <ENTER>
+ basic-template$ make clean && make && make deploy
+
+Regards
+
+Markus
+
+
+
+### comment: egyptian
+##################################################
+
+YSSSSSSSSS , thank you very much the problem was solved .
+thanks =))
+
+
+

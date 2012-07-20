@@ -1,0 +1,46 @@
+title: Change frame rate
+
+I am trying to change the frame rate at which the leanXcam operates to a specified frame rate.
+
+I have stumbled across the Sensor Registers in the documentation and the OscCamSetRegisterValue()/OscCamGetRegisterValue(), but all I could see was how to set shutter speed (OscCamSetShutterWidth()) and not specifically how to set frame rate.
+
+So, 1) is this possible, and 2) how can it be done?
+
+Thanks.
+
+
+### comment: MarkusB
+##################################################
+
+Hi Dominique
+
+How easily that is possible depends on the frame rate you are trying to achieve and the kind of processing you are doing on your images. There exists no direct Oscar method for setting a specific frame rate. The problem here is that the video driver used to get images from the CMOS sensor currently only allows capturing one frame after the other, so you would have to be able to call OscCamSetupCapture() and OscCamReadPicture() at your desired frame rate, in order not to skip frames. The reason for this is that the video driver is optimized for capturing images in reaction to an external or internal event ('trigger'), but not for continuous capture at a configurable frame rate.
+
+The cleanest way to achieve this, also for higher frame rates, would be to extend the video driver (and subsequently implement the support in the Oscar framework) with the capabilities for multi-buffer capture and configuration of the frame rate in the sensor. This requires more know-how though, so if you are interested in professional assistance, don't hesitate to contact Supercomputing Systems for an offer.
+
+If your desired frame rate is comparably low and you are not doing intense processing, you have a number of simpler alternatives to limit the frame rate:
+* Set the sensor to free-running mode manually with OscCamSetRegister() and configure additional vertical blank time to slow the capture rate down as desired. The problem is that the sensor data sheet containing the required register descriptions (mt9v032.pdf) is only available under NDA, but you might get lucky when trying a Google search. ;P
+* Manually time the image triggers in software. Because of scheduling delays this is only recommendable if the frame rate and the required precision are quite low.
+* If you have an external trigger source in sync with the desired frame rate, the easiest way is of course to attach it to the trigger input of the camera.
+
+If you don't mind me asking, what kind of application are you using leanXcam for?
+
+Kind regards
+
+Markus
+
+P.S.: Oh, and by the way: Have you tried out the C-Mount to S-Mount adapter from Edmund you mentioned and does it work satisfactory?
+
+
+
+### comment: dominiquekwiek
+##################################################
+
+Markus,
+
+Thanks for your help.  I have managed to get hold of the sensor specs and have been able to set specified frame rates on the camera.  Also, the C->S mount does work and I am testing the setup at the moment.
+
+Dominique
+
+
+

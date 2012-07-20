@@ -1,0 +1,70 @@
+title: how deal with leanXcam??i don't know
+
+hello all ,,
+this is the first time i deal with leanXcam ,, and i face a lot of problems,,in it...plz i need any help in it..
+
+1-commends like (make all) or (make confige) and all commands that found in troital documentation ,,where i should write these commands?? (in terminal or where??) when i try to write it in terminal this commands not  found :(...
+
+2-i know that only example should run in eclipse is web-view project ,,,how can i run it ?? and what is the function of this project???
+
+3-if i want to add my code to deal with camera ,, i should copy this programs in new project and add my code in app-template
+in process_frame.c ??
+
+4-how can i run any program in eclipse ,,,
+
+really i need this first steps to allow me to continue in my project ,, i try to read all documentations that were downloaded here but i can't understand from where i should to start ,, this is a big problem 
+
+
+### comment: baettig
+##################################################
+
+Hello Rania
+
+don't panic. Do you know anybody who has a bit of experience in linux and c-programming? I strongly suggest that you get this person to help you. This way, you'll have a much easier access to the fun part of the camera. If not, start by learning how to use linux and how to write a c programm under linux. There are tons of howtos and documents about this on the net. Once you understand linux and c programming under linux, the next thing is to understand, that you have actually 2 linux machines in front of you. 
+
+# The linux machine running in the Virtualbox on your PC/Laptop
+# The leanXcam camera itself to which you connect with telnet or ssh
+
+All the compiling and so on is done on the Virtualbox machine. After compiling, you copy the compiled program to the leanxcam and run it on the camera.
+
+Hope this helps!
+
+Reto
+
+
+
+### comment: rania
+##################################################
+
+thanks for your fast replay ,, you are right,,
+
+But i don't know any one can help me ,, and i already will start to know every thing about linux programing,,
+but the main problem that i don't know the first steps to deal with camera ,, i don't want all things in details i only need the basic points that from it i can search and know every thing ,,for example,
+all documentations here explain every thing excellent,,, but as a beginner i don't know from were i should start to write this commands ,, or very simple case how to run my program from terminal also when i follow steps in documentation and write for example any command in terminal it replay that this commands not found ,, it means that there are some steps i should do before i write this  command ,, but i don't know what is it ??.. ans so on 
+
+there are a lot of miss points ,, and Unfortunately i don't have more time for this i need to know this first basic steps to allow me to continue quickly 
+
+i hope you can tell me from where i should start or arrange paper that here from were begin to read to follow steps as it to allow me to begin in right way..
+
+thank you for your replay =) 
+
+
+  
+
+
+
+### comment: baettig
+##################################################
+
+Hi Rania
+
+Maybe it's easyer to start with a very simple application. For example, you could have a look at the leanXstream example which also has a good explanation how you can compile and install it on your camera (it does not need Eclipse, just do everything in a xterm window)
+
+Here's the link to the demo app: [http://leanxcam.origo.ethz.ch/wiki/applications#leanXstream_-_A_simple_image_storing_and_video_streaming_server]
+
+Good luck!
+
+Reto
+
+
+

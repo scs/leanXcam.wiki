@@ -1,0 +1,377 @@
+title: Saving images
+
+I want to save images on the camera and use them in a simulation after wards. I tried to do this using the app-template shell and the OscBmpWrite() function. But when the OscBmpWrite() function is called the hole camera gets locked up a needs to be restarted. I don't know what I'm doing wrong. Here is my ProcessFrame() function.
+
+void ProcessFrame(uint8 *pRawImg)
+
+{
+	OSC_ERR err;
+
+	enum EnBayerOrder enBayerOrder;
+
+	int i;
+
+	uint16 lowX, lowY, pWidth, pHeight;
+
+	struct OSC_PICTURE pic;
+
+
+	err = OscCamGetAreaOfInterest(&lowX, &lowY, &pWidth, &pHeight);
+	
+	printf("size: %i %i %i %i\n", lowX, lowY, pWidth, pHeight);
+
+	err = OscCamGetBayerOrder(&enBayerOrder, 0, 0);
+
+	if (err != SUCCESS)
+
+	{
+		OscLog(ERROR, "%s: Error getting bayer order! (%d)\n", __func__, err);
+
+		return;
+
+	}
+	
+	/* Use a framework function to debayer the image. */
+
+	err = OscVisDebayer(pRawImg, OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_HEIGHT, 
+enBayerOrder, data.u8ResultImage);
+
+	if (err != SUCCESS)
+
+	{
+
+		OscLog(ERROR, "%s: Error debayering image! (%d)\n", __func__, err);
+
+		return;
+
+	}
+
+
+	pic.width = pWidth;
+
+	pic.height = pHeight;
+
+	pic.data = data.u8ResultImage;
+
+	pic.type = OSC_PICTURE_BGR_24;
+
+
+	printf("before\n"); fflush(stdout);
+
+	OscBmpWrite(&pic, "my.bmp");
+
+	printf("after\n"); fflush(stdout);
+
+}
+
+
+### comment: baettig
+##################################################
+
+It seems like you write the bmp to the flash disk in the directory /mnt/app as fast as you can. This could make the camera response quite slow. Did you try to write the image to the ram-disk (e.g. to the root directory /)?
+
+
+
+### comment: pololo
+##################################################
+
+Hallo baettig,
+was ist eigentlich bei der leanXcam der Unterschied zwischen flash disk und ram disk? Wie ist die Speicheraufteilung der Kamera überhaubt strukturiert, und wann käme eine Nutzung des SpeicherkartenSlots in Frage?
+
+Genau wie joehe054 möchten wir auf Knopfdruck einzelne Bilder auf der Kamera speichern, um sie später mit einem weiteren Algorythmus zu analysieren.
+Wir haben also den gleichen Code wie oben eingegeben, vorher aber den Pfad geändert:
+ ....
+ printf("before\n"); fflush(stdout);
+ OscBmpWrite(&pic, "/home/oscar/out.bmp");
+ printf("after\n"); fflush(stdout);
+ } 
+
+Trotzdem stürzt die Kamera ab. Hast du vielleicht eine Idee für uns?
+
+Ausserdem fragen wir uns ob es irgendwo eine vollständige Liste der schon existierenden Funktionen gibt wie zB. OscBmpWrite, OscGpioCreate oder Osccamsetareaofinterest und die dazugehörigen beschreibungen?
+
+Gruss 
+Pololo
+
+
+
+### comment: baettig
+##################################################
+
+Hallo Pololo
+
+Stürzt die Kamera schon beim ersten Bild ab oder erst, wenn sie keinen Platz mehr hat auf der RAMdisk? 
+Zuerst müsste sie eigentlich ein paar Bilder speichern können.
+Stürzt sie auch ab, wenn Du auf /mnt/app schreibst?
+
+Also vielleicht zuerst noch zum Speicher: mit 
+ df
+
+siehst du, was gemountet ist und wieviel Platz noch vorhanden ist.
+Du siehst /dev/mtdblock0, das bei / gemountet ist. Das ist die Ramdisk. Alles was da drauf ist, geht bei einem Neustart der Kamera verloren... es war ja nur im RAM
+
+Dann siehst du /dev/mtdblock6, das auf /mnt/app gemountet ist. Das ist ein 4 Megabyte Flashbaustein, der sich wie eine Flashdisk oder USB-Stick verhält. Also alles noch da nach dem Booten. Natürlich ist das lesen/schreiben da etwas langsamer und man sollte auch nicht millionen mal drauf schreiben, weil's dann kaputt geht.
+
+Für temporäre files also immer irgendwo auf die RAMdisk schreiben. Für alles, was die Zeit überdauern sollte, auf's FLASH schreiben.
+
+Hoffentlich hilft das ;-)
+
+Gruss, Reto
+
+
+
+
+### comment: baettig
+##################################################
+
+You can find a list of all functions of the oscar library in the doxygen documentation.
+Enter the oscar directory and run 
+ make doc
+
+(maybe you'll have to install doxygen first with 
+ sudo apt-get install doxygen
+
+After that, you open the "documentation/html/index.html" file in the oscar directory in the web browser.
+
+Under the tab Files->Globals->Functions you see a list of all functions
+
+The description of the functions can usually be found in the Header file (just click on the .h File next to the function Name)
+
+Cheers, Reto
+
+
+
+### comment: pololo
+##################################################
+
+Hallo Reto,
+wir haben nun ein Bild in die RAM-disk der Kamera gespeichert, können aber nicht mittels Browser (http://192.168.1.10/out.bmp) darauf zugreifen. Ist das normal?
+Im moment benutzen wir noch das basic-template als Vorlage. Was wären die Vorteile falls wir das app-template benutzten?
+In der wiki ist von einem web interface die Rede, wo die Änderungen nachvollzogen werden können. Wie kann man darauf zugreifen?
+
+Gruß Pololo.
+
+
+hier ist ein Ausschnitt aus unserem process_frame:
+
+.....
+
+    OSC_ERR err;
+
+	/* Debayer to full size color image. Color sensor assumed. */
+	OscCall( OscCamGetBayerOrder, &enBayerOrder, 0, 0);
+	OscCall( OscVisDebayer, data.pictureRaw.data, OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_HEIGHT, enBayerOrder, data.pictureColor.data);
+
+	/* Or debayer to quarter size grey image. Color sensor assumed. */
+	OscCall( OscVisVectorDebayerGrey, &data.pictureRaw, &data.pictureGrey);
+
+
+	/*	Anfang unserer Code*/
+	uint16 lowX, lowY, pWidth, pHeight;
+
+		struct OSC_PICTURE bild;
+
+		printf("Test\n");
+
+		err = OscCamGetAreaOfInterest(&lowX, &lowY, &pWidth, &pHeight);
+
+		printf("size: %i %i %i %i\n", lowX, lowY, pWidth, pHeight);
+
+
+		bild.width = pWidth;
+
+		bild.height = pHeight;
+
+		bild.data = data.u8GreyImage;
+
+		bild.type = OSC_PICTURE_GREYSCALE;
+
+
+		printf("before\n"); fflush(stdout);
+
+		OscBmpWrite(&bild, "/out.bmp");
+
+		printf("after\n"); fflush(stdout);
+
+		/* Ende unseres Codes*/
+
+OscFunctionEnd()
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Pololo
+
+Damit Dateien (und damit Bilder) auf der Kamera über den Webbrowser zugreifbar sind, müsse sich diese im Ordner "/home/httpd/" oder einem Unterordner befinden. Ihr müsst also am Code oben nur die Zeile mit OscBmpWrite zu 
+ OscBmpWrite(&bild/, "/home/httpd/out.bmp")
+ändern um das gewünschte Resultat zu erhalten.
+
+Bei app-template wird all dies eigentlich schon gemacht, nur wird das Bild nicht im Hauptprogramm dauernd abgespeichert, sondern nur bei Bedarf in einem kleinen [http://en.wikipedia.org/wiki/Common_Gateway_Interface CGI]. Dies hat ausserdem die Zusatzfunktionalität, dass darüber auch zusätzlich Status-Information im Browser angezeigt und Befehle und Parameter, ausgelöst zum Beispiel durch Drücken eines Knopfes, vom Benutzer an das Programm in der Kamera gesendet werden können.
+
+Gruss
+
+Markus
+
+
+
+### comment: pololo
+##################################################
+
+Hallo Markus,
+
+es funktioniert einwandfrei. Wir schaffen es Bilder über den Webserver zu sehen.
+
+Wie du es vorgeschlagen hast, wollen wir jetzt mit der app-template auch Bilder aufnehmen. In diesen Fall scheint das Programm aber zu blockieren. Ich denke es liegt daran, dass der Eingang zur Triggerung der Bildaufnahme noch nicht konfiguriert ist.
+
+In welcher Datei können wir die Konfiguration so vornehmen, dass die Bildaufnahme durch den Eingangsport getriggert wird?
+
+Z.B in main.c, mainstate.c, process_frame.c oder gpio_host.c.
+
+Gruß
+
+Pololo
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Pololo
+
+Es freut mich zu hören, dass es nun funktioniert.
+
+Die Konfiguration muss natürlich nur einmal ausgeführt werden und ist deshalb im Initialisierungscode in main.c, z.Bsp. direkt vor dem OscCatch() in der Funktion 'Init', am besten aufgehoben.
+
+Gruss
+
+Markus
+
+
+
+### comment: pololo
+##################################################
+
+Hallo Markus,
+yahooo, es klappt! Herzlichen Dank!
+Wir können nun über den angeschlossenen Schalter, einzelne Bilder aufnehmen und im Browser betrachten.
+
+-Unser Tippschalter ist allerdings äusserst sensibel und löst bei Berührung gleich mehrmal aus. Hast du eine Idee wie wir das ganze einschränken können? ZB durch temporäres sperren des input2-Ports gleich nach dem ersten Impuls?
+
+-Desweiteren bekommen wir eine Fehlermeldung beim Versuch den angeschlossenen Blitz/LED auszulösen. Folgenden Code haben wir eingefügt:
+....
+OscGpioConfigSensorLedOut(TRUE);
+OscCamConfigSensorLedOut(TRUE, FALSE);
+....
+bekommen aber den Fehler: undefined reference to OscCamConfigSensorLedOut
+
+
+Gruß Pololo
+
+
+
+### comment: beat8
+##################################################
+
+Hallo pololo
+
+Der Fehler undefined reference to OscCamConfigSensorLedOut ist ein Oscar Framework Bug. Genauer: Die Funktion ist nur für die LeanXcam implementiert, nicht aber für den Host. Wir werden uns um den Bug kümmern. 
+
+Als Workaround könnt ihr in der datei oscar/cam/cam_host.c am ende folgenden Code einfügen:
+
+ OSC_ERR OscCamConfigSensorLedOut(bool bSensorLedOut, bool bInvert)
+ {
+ 	return(SUCCESS);
+ }
+Jetzt muss das Oscar-Framework zuerst neu compiliert werden. Danach könnt ihr eure Applikation compilieren
+
+Gruss
+Beat
+
+
+
+### comment: melesya
+##################################################
+
+plz can you translate to english the solve of this problem?
+
+
+
+
+### comment: beat8
+##################################################
+
+which problem do you mean exactly?
+
+
+
+### comment: melesya
+##################################################
+
+thank you mr beat i translated the problem, i need now to ask you about some thing about the problem which witten by pololo
+with address (kein webZugriff auf "out.bmp" / basic-template vs. app-templat)
+
+i did the same code but when i open the folder were we write the picture in it. 
+OscBmpWrite (& bild /, "/ home / oscar/httpd / out.bmp")
+
+i found it save part of a picture that already found under my project that called test.bmp not capture any image from my leanXcam
+
+how can i see the picture that already was captured by the camera?
+thank you
+
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+Is it possible that you are starting the program on your host machine instead of the camera? In this case the Oscar framework will not capture images from the leanXcam but use image files (test.bmp) in the filesystem instead. To be able to really capture new images with the camera, you need to run your program on the camera.
+
+Kind Regards
+
+Markus
+
+
+
+### comment: egyptian
+##################################################
+
+
+----
+
+
+
+### comment: melesya
+##################################################
+
+thank you for replay 
+but realy , it is the first time i deal with hardwar and when we got this camera we found it is very complicated to deal with it becouse it is the first time i deal with hardware and linux also i try to read more and more in your documentation which in your web site , but there were many things i did't understant it ... so, so sorry if i ask about questions that seems easy but realy i don't know it:(
+
+so plz , can you tell me where can i find steps that guide me to run any program in my camera ?
+i tried to copy program on leanXcam by doing make deploy what the next steps?
+
+thank you and so sorry again
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi there
+
+The easiest point to start is the ''[http://download.origo.ethz.ch/leanxcam/1358/First%20Steps%20with%20your%20leanXcam.pdf First steps with your leanXcam]'' document in the download section. I have also updated the [[Users Guide/Development#Deployment and execution|section]] about deployment and execution of programs on the camera to reflect some recent changes. This should explain better what to do to start your program on the camera.
+
+Regards
+
+Markus
+
+
+

@@ -1,0 +1,72 @@
+title: GPIO port default value
+
+Hi, Markus.
+
+By default the GPIO_OUT2 is on. In order to turn it off you should call OscGpioWrite(GPIO_OUT2, FALSE).
+But you can call this only after uClinux is loaded and the program is executed.
+
+It's very dangerous for our hardware that GPIO_OUT2 is on by default. How to turn it off by default? We neeed to have this port off as we turn leanXcam power on.
+
+Best regards
+Andrey
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hey Andrey
+
+This is not such an easy thing to achieve. If you look at the schematics, the problem is that the output to trigger an external light flash of the CMOS sensor is also connected to OUT2 via an OR, and it starts triggering as soon as it has power. 
+If you have just a few devices and don't need this 'Flash output' feature, the easiest thing is probably to make a small hardware modification and remove the connection of OUT2 to the CMOS sensor. Otherwise you can only try to configure the output as soon as possible after power-up, i.e. in the boot loader.
+
+Kind regards
+
+Markus
+
+
+
+### comment: jandr
+##################################################
+
+Hi, Markus.
+
+We use external light flash so we need this connection.
+Is there any sample how to change GPIO output in boot loader?
+
+Regarding "CMOS sensor is also connected to OUT2 via an OR, and it starts triggering as soon as it has power". Please, correct me, does it mean that there is internal loop in which CMOS sensor triggering? What is the default exposure in such case?
+
+Best regards,
+Andrey
+
+
+
+### comment: MarkusB
+##################################################
+
+Hey Andrey
+
+I have never done it myself, so I don't know. But check out [http://docs.blackfin.uclinux.org/doku.php?id=bootloaders:u-boot:gpio this link]. One option would be to enable this 'gpio' command in U-Boot and add such an instruction to the boot command in the environment variables. Another option is to find a good place (for example board-specific initialization) where you can add some C/ASM code of your own - then you should be able to modify the Blackfin registers directly.
+
+As far as I know, the sensor just starts up in a default state, with auto-exposure and internal triggering as fast as the sensor, limited by exposure time, allows (up to 60 fps, 752x480). This will generate periodic pulses at the LED_OUT pin which is routed to OUT2 as long as the corresponding DSP pin is tri-stated.
+
+Best regards
+
+Markus
+
+
+
+### comment: jandr
+##################################################
+
+Hi, Markus!
+
+I made some insvestigations and I suppose that changing GPIO of Blackfin doesn't make sence at all. As you have said LED_OUT is OR'ed with GPIO for Out2, so we can't achieve behavior when OUT2 is off if CMOS led out is pulsed.
+So we need to change register value of the CMOS sensor. According to driver sources CMOS is connected via I2C. I've found i2c sources that I can use in bootloader, so I will look in this direction.
+
+Best regards,
+Andrey
+
+
+

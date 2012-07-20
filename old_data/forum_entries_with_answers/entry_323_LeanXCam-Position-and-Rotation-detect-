@@ -1,0 +1,53 @@
+title: LeanXCam Position and Rotation detect?
+
+Hello,
+
+I've got a System with a conveyer and a leanXcam which should detect all objects on the conveyer. 
+Is it possible to detect the Position of an Object?
+I want to get the angle of about 5 objects at the same time with a resolution of about 1 degree.
+I also want to do that without any PC, only the leanXcam and a PLC.
+Are there already any solutions?
+
+
+### comment: MarkusB
+##################################################
+
+Hello and welcome
+
+In principle your problem sounds like a good match for the leanXcam. Whether you are able to achieve 1° of angular resolution and whether the processing performance of the camera is good enough is hard to say - this depends on the type of objects, the speed with which they are moved by the camera and the used algorithms.
+
+I am not aware of any 'out-of-the-box' solution for your problem. Besides, these rarely work as good as they could. What is your situation? Do you have experience in computer vision and/or programming? Do you have some time and money for development or are you looking for a finished product?
+
+Kind regards
+
+Markus
+
+
+
+### comment: nyron
+##################################################
+
+Hallo,
+
+Danke für die Informationen.
+Wir haben schon Erfahrung mit programmieren, nur leider beschränkt sich diese auf Java. Erfahrungen im Vision sind nicht verhanden, aber wir sind lernfähig ;-)
+Zeit und Geld für zum forschen wären da, allerdings hätten wir auch nichts gegen eine vorgefertigte Lösung. Teillösungen sind auch gerne gesehen.
+
+Die Situation sieht so aus:
+Wir haben ein Förderband auf dem Teile liegen die erfasst werden sollen damit ein Greifarm diese später richtig aufnimmt.
+
+Welche Algorythmen müssten wir verwenden/suchen für die Objekt- Lage- und Positionserkennung?
+
+Greetings,
+
+Thank you for the information.
+We have some experience in programming but mainly in Java. We have no eperience in Vision but we are adaptive.
+We would develop our own system, but if there are any solutions, or part of solutions, we would give them a try ;-)
+
+The situation is:
+We have a conveyer with som parts on it, which should be catched. A grabber take these then later in the correct way.
+
+Which algorythms do we need to get the position and the rotation angle of a piece?
+
+
+

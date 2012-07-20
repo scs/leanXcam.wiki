@@ -1,0 +1,38 @@
+### comment: cristafol
+##################################################
+
+I use web-view-cpp, I think is more robust, but you can try to download with git
+>> git clone http://github.com/scs/web-view.git
+
+Kind regards
+cristafol
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello and welcome
+
+Web-view and the other example applications should be tested and work. But I know what might be the problem in your case. 
+
+Can you please try to [[users guide/development#Toolchain|upgrade the cross-compiler toolchain]] on your leanXcam SDK? You will find it in the [[Downloads|Download]] section. The reason for this is that programs compiled with an old version of the toolchain (in the SDK) might crash unpredictably when being run on a camera with a new version of uCLinux. Linux and toolchain must always match.
+
+Alternatively you could of course downgrade uCLinux to 1.2-p2 or lower.
+
+I hope this helps and apologize for the inconvenience.
+
+Kind regards
+
+Markus
+
+
+
+### comment: karen61
+##################################################
+
+Halten Sie die groﬂartige Arbeit
+<em=casino casinoclubde></em>
+
+
+

@@ -1,0 +1,109 @@
+title: Fehler beim Ausführen eines Programmes
+
+Hallo zusammen
+
+Beim Ausführen eines belibigen Programmes für die leanXcam (z.B. das Beispielprogramm web-view) bekomme ich folgende Fehlermeldung:
+OscCamCreate: Error: Unable to open video device file /dev/video0 (No such file or directory).
+oscar.c: loadModules(): Line 53 : (*dep)->create(): Error -100
+oscar.c: OscCreateFunction(): Line 80 : loadModules(): Error -100
+oscar.c: OscCreateFunction(): Line 83 : Failed to load the Framework.
+oscar.c: unloadModules(): Line 71 : Assertion failed
+oscar.c: OscDestroy(): Line 90 : unloadModules(): Error -2
+oscar.c: OscCreateFunction(): Line 84 : OscDestroy(): Error -2
+main.c: mainFunction(): Line 33 : OscCreate(): Error -2
+oscar.c: unloadModules(): Line 71 : Assertion failed
+oscar.c: OscDestroy(): Line 90 : unloadModules(): Error -2
+The application quit with an exit status of 1.
+
+Was ist hier genau das Problem?
+
+Danke schon jetzt für eine Antwort
+Gruess
+Meta
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Meta
+
+Das Programm bekommt keinen Zugriff auf den Bildsensor-Treiber (/dev/video0), wahrscheinlich weil dieser schon von einem anderen laufenden Programm besetzt ist. Die leanXcam hat ein Autostart-Feature, die Beschreibung dazu ist [[users guide/using uclinux#Execution_on_startup|hier]].
+
+Mit dem Linux-Kommando
+
+ root:> ps
+
+kannst du dir sont die Liste der laufenden Prozesse anschauen und das störende Programm (wahrscheinlich mit 'app' im Namen) mit
+
+ root:> killall <Programm-Name>
+
+abschiessen.
+
+Gruss
+
+Markus
+
+
+
+### comment: nadua
+##################################################
+
+Hallo Markus
+
+Danke vielmals für die Antwort. 
+Ich habe das ganze ausprobiert, aber finde leider keine entsprechende Applikation.
+
+Im Moment laufen folgende Programme:
+  PID USER       VSZ STAT COMMAND
+    1 root       572 S    /sbin/init
+    2 root         0 SW<  [kthreadd]
+    3 root         0 SW<  [ksoftirqd/0]
+    4 root         0 SW<  [watchdog/0]
+    5 root         0 SW<  [rcu_sched_grace]
+    6 root         0 SW<  [events/0]
+    7 root         0 SW<  [khelper]
+   57 root         0 SW<  [kblockd/0]
+   63 root         0 SW<  [kmmcd]
+   82 root         0 SW   [pdflush]
+   83 root         0 SW   [pdflush]
+   84 root         0 SW<  [kswapd0]
+  188 root         0 SW<  [mtdblockd]
+  196 root         0 SW<  [bfin-spi.0]
+  230 root         0 SW<  [hid_compat]
+  260 root         0 SWN  [jffs2_gcd_mtd5]
+  398 root       856 S    -/bin/sh
+  402 root       752 S    /sbin/syslogd -n -b 1 -s 128 -O /var/log/log
+  403 root       748 S    /sbin/klogd -n
+  404 root       584 D    /bin/boa -f /etc/boa.conf
+  406 root       488 S    /bin/inetd
+  409 root       488 S    /sbin/inetd
+  410 root       584 S    /bin/boa -f /etc/boa.conf
+  419 root       512 S    /bin/telnetd
+  420 root       856 R    -sh
+  442 root       752 R    ps
+
+Weiter habe ich auch kontrolliert, ob der Bildsensor-Treiber im angegebenen Verzeichnis vorhanden ist. Dies ist nicht der Fall. Muss ich mir deswegen Sorgen machen?
+
+Gruess Meta
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Meta
+
+Es sieht wirklich so aus, als würde in deinem Fall der Bildsensor-Treiber nicht korrekt geladen werden. Der Output von:
+
+ root:> dmesg
+
+auf der Kamera könnte Hinweise liefern wieso dem so it.
+
+Die Vermutung liegt nahe, dass ein Hardware-Problem zumindest mitverantwortlich ist. Ein Versuch wäre es daher auch noch wert, die Veränderungen am I2C-Bus wieder rückgängig zu machen.
+
+Lieber Gruss
+
+Markus
+
+
+

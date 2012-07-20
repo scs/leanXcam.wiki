@@ -1,0 +1,334 @@
+title: Reading pictures - possible corruption
+
+I was getting unexpected errors in my program so have stripped back to a basic setup/trigger/read loop.
+
+<code>
+	uint8 frameBuffer0[ OSC_CAM_MAX_IMAGE_WIDTH*OSC_CAM_MAX_IMAGE_HEIGHT ];
+
+        uint8 *buf = NULL;
+
+	OSC_ERR err = SUCCESS;
+
+	OscCamSetupCapture( 0 );
+        OscGpioTriggerImage();
+	OscCamReadPicture( 0, &buf, 0, 0 );
+	
+        for( int i = 0; i < 100; i++ )
+	{
+		err = OscCamSetupCapture( 0 );
+		err = OscGpioTriggerImage();
+		
+		char array1[OSC_CAM_MAX_IMAGE_WIDTH+1];
+		char array2[OSC_CAM_MAX_IMAGE_WIDTH+1];
+
+		strncpy(array1, (char*)buf+50*OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_WIDTH);
+
+		usleep(2000);
+
+		strncpy(array2, (char*)buf+50*OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_WIDTH);
+
+		if(strncmp(array1, array2, OSC_CAM_MAX_IMAGE_WIDTH))
+		{
+			fprintf(stderr, "********************** Arrays not equal\n");
+		}
+
+		err = OscCamReadPicture( 0, &buf, 0, 0 );
+		
+		usleep(2000);
+	}
+</code>
+
+I am finding that sometimes "Arrays not equal" is printing out which implies that the OscCamReadPicture operation has not been completed and memory is still being changed or something strange is going on.  I was wondering if you could shed any light on this.
+
+Thanks.
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello Dominique
+
+Yes, this is indeed to be expected. You are checking the image contents exactly at the time they are being transferred from the camera sensor to memory, i.e. between triggering the image (OscGpioTriggerImage) and waiting for its completion (OscCamReadPicture). This synchronization is exactly the purpose of OscCamReadPicture(). You just need to move the code that does something with the image behind OscCamReadPicture, as it is done in all code examples (see also [[Oscar Software Framework Manual/Camera Sensor Module|the documentation of the camera module]] and everything will work fine.
+
+Also, I would suggest to use memcpy and memcmp instead of strncpy and strncmp, as the image contents are not C strings and string functions will not do what you expect in this case.
+
+Kind regards
+
+Markus
+
+
+
+### comment: dominiquekwiek
+##################################################
+
+I have moved the trigger and used memory functions but to no avail.  My inner loop is now
+
+<code>
+OscCamSetupCapture( BUFFERFLAG );
+
+char array1[OSC_CAM_MAX_IMAGE_WIDTH+1];
+char array2[OSC_CAM_MAX_IMAGE_WIDTH+1];
+
+memcpy(array1, (char*)buf+50*OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_WIDTH);
+
+usleep(2000);
+
+memcpy(array2, (char*)buf+50*OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_WIDTH);
+
+if(memcmp(array1, array2, OSC_CAM_MAX_IMAGE_WIDTH))
+{
+	fprintf(stderr, "********************** Arrays not equal\n");
+}
+
+OscGpioTriggerImage();
+OscCamReadPicture( BUFFERFLAG, &buf, 0, 0 );
+
+usleep(2000);
+</code>
+
+Thanks.
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Dominique
+
+Two things:
+- I assume you also called OscCamSetFrameBuffer with your framebuffer as an argument. Is that correct?
+- Make sure to call OscCamPresetRegs() at the beginning of your application so you can be certain you are in snapshot and not continuous capturing mode. I believe you are currently in continuous mode, i.e. the CMOS sensor captures images as fast as it can and OscGpioTriggerImage() does nothing. Alternatively you could move your checking code BEHIND OscCamReadPicture() as I suggested in the last post.
+
+Kind regards
+
+Markus
+
+
+
+### comment: dominiquekwiek
+##################################################
+
+I am calling <code>OscCamPresetRegs</code>.  My setup code is as follows.
+
+<code>
+OscCreate(
+		&OscModule_cam,
+		&OscModule_bmp,
+		&OscModule_vis,
+		&OscModule_gpio,
+		&OscModule_log );
+
+	OscLogSetConsoleLogLevel( NONE );
+	OscLogSetFileLogLevel( NONE );
+
+	OscCamPresetRegs();
+
+	OscCamSetupPerspective( OSC_CAM_PERSPECTIVE_DEFAULT);
+	OscCamSetShutterWidth( 10000 );
+	OscCamSetAreaOfInterest( 0, 0, OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_HEIGHT );
+
+	OscCamSetFrameBuffer( 0, OSC_CAM_MAX_IMAGE_WIDTH * OSC_CAM_MAX_IMAGE_HEIGHT, frameBuffer0, true );
+
+</code>
+
+I am still perplexed as to why it is still giving me the error.
+
+Thanks.
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Dominique
+
+I am puzzled myself. I have tried to reproduce your problem using [[Software#web-view|web-view]] as a basis and inserting your memory comparison code between OscCamSetupCapture() and OscGpioTriggerImage(). Unfortunately I am unable to reproduce your error this way. Therefore I have to assume the memory corruption does have its root cause in a different part of the program or the way you set up your program.
+
+Have you tried taking one of our template applications, like web-view or web-view-cpp and using this as your main loop? These applications should be tested and therefore this would be the recommended way to start.
+
+Apart from that I can only reiterate my suggestion to move the part where you do something with your image behind OscCamReadPicture(). I do not understand the point in doing something with the image of the last frame after already setting it up to be overwritten. If this order is necessary for your application, I would strongly suggest using Multi-Buffering, as is done in our example/template applications.
+
+Kind regards
+
+Markus
+
+
+
+### comment: dominiquekwiek
+##################################################
+
+I have taken a clean version of web-view (v2.1) compiled it and changed ONLY the following code in the mainstate function to reproduce the error.
+
+<code>
+OscFunction(stateControl)
+	static struct MainState mainState;
+	
+//	mainState = (struct MainState) { }; 
+	memset(&mainState, 0, sizeof mainState); // The variant above overwrites memory beyond the structure. Bug in GCC?
+	
+	// Setup main state machine
+	OscCall(mainStateInit, &mainState);
+	OscCall(OscSimInitialize);
+	// infinite main loop
+	loop {
+		// prepare next capture
+		OscCall(OscCamSetupCapture, OSC_CAM_MULTI_BUFFER);
+		OscCall(OscGpioTriggerImage);
+		
+		// wait for captured picture
+		loop {
+			OscCall_is(OscCamReadPicture, OSC_CAM_MULTI_BUFFER, &mainState.pCurrentImage, 0, 1);
+			
+			if (OscLastStatus() == SUCCESS)
+				break;
+			
+			if(OscLastStatus() != -ETIMEOUT)
+			  OscFail_es(OscLastStatus());
+		}
+
+		usleep(100000);
+
+		char array1[OSC_CAM_MAX_IMAGE_WIDTH+1];
+		char array2[OSC_CAM_MAX_IMAGE_WIDTH+1];
+
+		memcpy(array1, (char*)mainState.pCurrentImage+50*OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_WIDTH);
+
+		usleep(2000);
+
+		memcpy(array2, (char*)mainState.pCurrentImage+50*OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_WIDTH);
+
+		if(memcmp(array1, array2, OSC_CAM_MAX_IMAGE_WIDTH))
+		{
+			fprintf(stderr, "********************** ERROR: Arrays not equal\n");
+		}
+		else
+		{
+			fprintf(stderr, "All good\n");
+		}
+	}
+OscFunctionEnd()
+</code>
+
+I removed the cgi/web interface stuff as it is not necessary for the program to run and the program now finds that memcmp is not equal and prints out "Arrays not equal".
+
+I am running ucLinux v1.2-p1, toolchain 0.8-r1.5 and oscar framework v2.0.
+
+It looks as though OscCamReadPicture is buggy and returning before the image is fully captured as a sufficiently long enough sleep results in memcmp finding the strings equal.
+
+Thanks.
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Dominique
+
+Thank you for specifying the exact version numbers of the components you are using. This is very helpful.
+
+Could you please upgrade to Oscar v2.0-p1 (or v2.1), as these versions already contain a fix for a wrong return value of OscCamReadPicture, which causes some applications (like web-view v2.1) to misinterpret a timeout as a successful capture.
+
+Kind regards
+
+Markus
+
+
+
+### comment: dominiquekwiek
+##################################################
+
+Markus,
+
+I have updated to oscar v2.1 and used a clean version of web-view (v2.1) as previous but without the substantial sleep (usleep(100000)).  I have also updated to uClinux v2.0-p2 (along with the toolchain to 1.1).  I am still getting the same problem with memcmp still saying my images are not equal.
+
+Thanks. 
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Dominique
+
+Thank you for your cooperation. I think I am now able to reproduce the problem. Do you also see the error message about every 50 frames or so, and all others are ok?
+
+OscCamReadPicture() returning too soon is not the problem, it always takes exactly the same time in my setup. I have not been able to figure this out completely yet, but I do believe it is a caching issue or possibly a bug in the camera driver. I'll look back into the issue as soon as I have time and will keep you posted.
+
+If you like, I may be able to implement a *dirty* workaround in web-view for the time being.
+
+Kind regards
+
+Markus
+
+
+
+### comment: dominiquekwiek
+##################################################
+
+Thanks for all your efforts Markus.
+
+In the web-view (v2.1) application I get the error randomly - sometimes it will run clean for 100 frames, sometimes only 10 before getting an error.  At the moment the error is not impeeding the development of my own code but naturally this issue needs to be resolved.
+
+If there is anything I can do to help just ask.
+
+Dominique
+
+
+
+### comment: dominiquekwiek
+##################################################
+
+Hi Markus,
+
+Just wondering if you have an update on the problem - is it near resolution?  Also, is there anything I can do in the mean time?
+
+Thanks,
+
+Dominique
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Dominique
+
+I believe I have found the bug in the video driver in the leanXcam kernel just this weekend. It was indeed a caching problem, so it only has an effect when using only a small portion of the image (like in your case, a line). That's why it went undetected for so long.
+
+I will make a new release of uCLinux as soon I get around to it (this week). Thank you for reporting this problem and for your patience.
+
+Kind regards
+
+Markus
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Dominique
+
+I released v2.0-p3 of uCLinux for leanXcam. Can you please test it and verify this fixes your problem?
+
+How are you proceeding with your work in general?
+
+Regards
+
+Markus
+
+
+
+### comment: dominiquekwiek
+##################################################
+
+Thanks for new update Markus - as yet it has not errored so I presume that the fix is working well.  Our project is going really well, we are getting results better than expected with the leanXcam and overall am very impressed by the leanXcam.  
+
+Thanks again for all your efforts.
+
+Dominique
+
+
+

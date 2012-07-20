@@ -1,0 +1,638 @@
+title: verschiedene Fragen zu leanXcam
+
+Hallo,
+
+ich möchte mit der leanXcam ein Farbauswertung durchführen.
+(entspricht die aufgenommene Farbe des Teils der vorgegebenen, oder sind Verschmutzungen vorhanden?)
+
+Dazu möchte ich gerne die OpenCV Bibliothek verwenden.
+
+Wie läuft die Übertragung eines Programms auf die Cam ab?
+- ich schreibe das Programm auf der virtuellen Maschine
+- dann speichere ich das Programm, (Kompilieren?) und übertrage es (wie? über telnet und den entsprechenden Befehl?) auf die Cam ?
+- muss ich das Programm dann noch extra aufrufen auf der Cam (über die telnet-Verbindung)?
+
+Muss ich die openCV Bibliothek extra aufrufen?
+
+Gruß
+
+
+### comment: MarkusB
+##################################################
+
+Hallo
+
+Zu den Fragen:
+
+ Wie läuft die Übertragung eines Programms auf die Cam ab? 
+
+ - ich schreibe das Programm auf der virtuellen Maschine
+Korrekt. Als Basis kann einer unser Beispielapplikationen verwendet werden.
+ - dann speichere ich das Programm, (Kompilieren?) und übertrage es (wie? über telnet und den entsprechenden Befehl?) auf die Cam ?
+Wenn eine der Beispielapplikationen verwendet wird, kann einfach 'make deploy' aufgerufen werden. Dies benutzt scp um das Programm über Netzwerk auf die Kamera zu laden. Natürlich kann dies auch manuell gemacht werden.
+ - muss ich das Programm dann noch extra aufrufen auf der Cam (über die telnet-Verbindung)?
+Ja, das Programm muss gestartet oder in den Autostart-Mechanismus der Kamera eingebunden werden. Über telnet (oder ssh) hat man eine normale Linux-Konsole zur Verfügung um dies zu tun.
+ - Muss ich die openCV Bibliothek extra aufrufen?
+Nein, nach der Kompilation sind die verwendeten Teile der OpenCV-Library schon ins Programm eingebunden und werden einfach benutzt. Das nennt sich 'static linking'.
+
+Ich hoffe damit weitergeholfen zu haben.
+
+Markus
+
+
+
+### comment: mnassl
+##################################################
+
+Hallo
+
+erstmal danke für die Antworten.
+
+Leider bin ich blutiger Anfänger in Sachen Linux, und steh deshalb noch bisschen wie der Ochs vorm Berg.
+
+Ich habe das Beispielprogramm leanXzebra runtergeladen und entpackt, befindet sich jetzt auf dem Desktop der virtuellen Maschine.
+
+Nun würde ich das Programm gerne mit der leanXcam ausprobieren. Mein Stand ist: leanXcam angeschlossen, kann eine telnet-Verbindung oder ssh-Verbindung aufbauen. 
+
+Eine Schritt-für-Schritt-Anleitung zum übertragen des Programms (was genau vom Programm?) und anschließendem Starten des Programms konnte ich leider nicht finden.
+Könnten Sie mir das kurz Schritt-für-Schritt erklären?
+
+Vielen Dank.
+
+
+
+### comment: MarkusB
+##################################################
+
+Ich würde empfehlen, für die ersten Schritte das Beispielprogramm 'web-view-cpp' zu verwenden. Für dieses existiert eine step-by-step Anleitung hier: [http://leanxcam.origo.ethz.ch/wiki/web_view_cpp web-view-cpp]
+
+Bei web-view-cpp sind auch die erwähnten Hilfsfunktionen zum Installieren und Ausführen des Programms auf der Kamera vorhanden. leanXzebra wurde hingegen von einem Community-Member implementiert, weshalb die Dokumentation nicht 100% dafür zutrifft.
+
+
+
+### comment: mnassl
+##################################################
+
+ok, das werd ich mal ausprobieren.
+
+danke.
+
+
+
+### comment: mnassl
+##################################################
+
+so, ich habe jetzt mal begonnen diese Anleitung Schritt-für-Schritt abzuarbeiten.
+
+bin jetzt bei folgendem Punkt:
+---
+If you enabled OpenCV then make sure it is compiled. You can do that with:
+
+$ make opencv
+---
+Wann muss openCV immer kompiliert werden? Dauert ja doch ganz schön lange.
+
+
+
+so, die Anleitung habe ich jetzt durch, hat soweit funktioniert.
+
+aber folgendes problem tritt jetzt auf:
+
+Das Kamerabild kommt im Browser erst nachdem ich mein "Testprogramm" starte. (telnet-Verb., dann cd mnt/app/Test_05_12_11.app, dann ./run.sh).
+Eigentlich sollte doch die Applikation weiterlaufen: "You can stop the make run script with ctrl-c in the console. The application will continue running on the leanXcam. "
+
+Das web-view-cpp Programm lässt sich nicht mehr startet, Fehlermeldung... 
+
+Wie mache ich dass das ursprüngliche Programm web-view-cpp automatisch startet wenn die Kamera an ist?
+
+
+ 
+
+
+für mein Projekt stellt sich mir jetzt die Frage, ob ich die oben genannte Farbauswertung der Teile auf der Kamera durchführen lasse (vllt zu schwierig?) oder nur das Kamerabild nutze und die Auswertung mit einem PC / extra Programm durchführe.
+
+Wie könnte ich die Farbauswertung auf der Kamera umsetzen?
+Folgendermaßen würde ich mir das vorstellen:
+die Teile werden vor die Kamera gefahren, die dann ein Signal (z.B. auf einen Eingang) bekommt und die Auswertung beginnt (die zylindrischen Teile drehen sich einmal um 360°, damit die Kamera die Teile komplett auswerten kann).
+danach gibt die Kamera das Ergebnis der Auswertung raus (wie? wenn möglich hätte ich gerne eine Stufung (z.B. XX % sind verschmutzt), geht das?).
+Ich habe in dem Beispielprogramm web-view-cpp keinen Überblick wo ich da programmieren kann.
+
+
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo mmassl
+
+OpenCV muss nur einmal kompiliert werden als keine Angst wegen der langen Kompilationszeit :). Dasselbe gilt übrigens auch für oscar etc.
+
+ "You can stop the make run script with ctrl-c in the console. The application will continue running on the leanXcam. "
+
+Hmm, eventuell ist die Anleitung da nicht ganz korrekt (hab jetzt gerade leider keine Kamera zum Testen). Ich würde sowieso empfehlen, beim Testing eine telnet/ssh-Session auf der Kamera offen zu haben und das 'run.sh' der jeweiligen Anwendung manuell zu starten.
+
+ Wie mache ich dass das ursprüngliche Programm web-view-cpp automatisch startet wenn die Kamera an ist?
+
+Siehe [[Users Guide/Using uCLinux#Execution on startup]].
+
+ für mein Projekt stellt sich mir jetzt die Frage, ob ich die oben genannte Farbauswertung der Teile auf der Kamera durchführen lasse (vllt zu schwierig?) oder nur das Kamerabild nutze und die Auswertung mit einem PC / extra Programm durchführe.
+Wenns der PC kann, kanns auch die Kamera. Der PC hat einfach viiiel mehr Leistung, dafür braucht er viel Strom und Platz. Ob eine Auswertung/Vorverarbeitung auf der Kamera Sinn macht, kann nur anhand der genauen Rahmenbedingungen und Anforderungen beurteilt werden. 
+
+ Ich habe in dem Beispielprogramm web-view-cpp keinen Überblick wo ich da programmieren kann. 
+
+Es gibt im image_processing.cpp eine Funktion für genau diesen Zweck.
+
+Grundsätzlich sollte, vor dem Programmieren auf der Kamera/dem PC, eine Analyse der Anforderungen und Rahmenbedingungen (Kommunikationsschnittstellen?) stattfinden und dann anhand von Testbildern ein geeigneter Algorithmus zur Beurteilung der Verschmutzung gefunden werden. Die Umsetzung ist erst der letzte Schritt.
+
+Wir (die [http://www.scs-vision.ch Firma Supercomputing Sytems AG]), haben übrigens viel Erfahrung damit, wie man solche Probleme anpackt und zur Realisation bringt. Bei Interesse würden wir Sie gerne bei diesem Prozess begleiten und Ihnen den Beizug eines Vision-Experten für die Algorithmik offerieren. Dies natürlich unabhängig davon, ob die Bildverarbeitung schlussendlich auf der leanXcam durchgeführt wird.
+
+Mit bestem Gruss
+
+Markus
+
+
+
+### comment: mnassl
+##################################################
+
+mit dem Bitmap Module kann ich doch ein einzelnes Bild speichern.
+http://leanxcam.origo.ethz.ch/wiki/oscar_software_framework_manualbitmap_module
+
+
+Reicht es wenn ich folgendes in image_processing.cpp einfüge?
+
+---
+
+struct OSC_PICTURE pic;
+
+pic.width = 752;
+
+pic.height = 480;
+
+pic.type = OSC_PICTURE_GREYSCALE;
+
+OscBmpWrite(&pic, "example_modified.bmp"); 
+
+---
+
+
+oder brauche ich noch mehr?
+
+
+
+### comment: MarkusB
+##################################################
+
+Es muss auf jeden Fall dem OSC_PICTURE noch ein Inhalt in pic.data übergeben werden. Im verlinkten Beispiel ist dies nicht nötig, da der Inhalt mit OscBmpRead() eingelesen wird.
+
+
+
+### comment: mnassl
+##################################################
+
+wenn ich das Beispiel komplett übernehme, erhalte ich nach "make" folgende Fehlermeldung:
+
+image_processing.cpp:38: error: 'DoFFT' was not declared in this scope
+
+
+Was mach ich falsch?
+
+
+
+### comment: mnassl
+##################################################
+
+Kann ich die GPIO-Inputs mit 24 V schalten?
+
+Mit den Outputs kann ich ja 24 V schalten, oder?
+
+
+
+### comment: MarkusB
+##################################################
+
+Ja, grundsätzlich schon, es braucht jedoch einen Vorwiederstand, der den Strom durch den Input limitiert. Siehe das [http://download.origo.ethz.ch/leanxcam/1520/Hardware_Manual.pdf Hardware Manual] sowie das [http://www.fairchildsemi.com/an/AN/AN-3001.pdf DataSheet des eingesetzten Optokopplers].
+
+
+
+### comment: mnassl
+##################################################
+
+Im Hardware Manual ist bei den Inputs ein 68 Ohm Vorwiderstand eingezeichnet, passend für 5 V am Eingang oder?
+Dann wäre es einfacher ich mache es mit den 5 V vom I/O-Connector Pin 1, oder?
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo
+
+Beim 68 Ohm Widerstand auf der leanXcam handelt es sich bloss um einen Kurzschluss-Schutz. Dies ist nicht für einen langfristigen Betrieb des Inputs gedacht (ausser mit einer sehr hochohmigen Spannungsquelle). 
+
+Bei 5V würde ich es mal mit einem 330 Ohm oder 470 Ohm Widerstand probieren. Bei 24 V brauchts entsprechend mehr. [http://ecelab.com/logic-gate-relay-led.htm Hier] ist sonst ein Link der das so etwa erklärt (ein Optokoppler-Input ist ungefähr dasselbe wie eine LED).
+
+Gruss
+
+Markus
+
+
+
+### comment: mnassl
+##################################################
+
+Ist der Jumper J602 (zum verbinden von I/O-GND mit System-GND) standardmäßig geschlossen oder offen?
+ 
+
+
+
+### comment: MarkusB
+##################################################
+
+Wenn ich mich nicht sehr täusche, ist Jumper 602 standardmässig offen, d.h. I/O GND ist nicht mit System-GND verbunden.
+
+Frohe Festtage!
+
+Markus
+
+
+
+### comment: mnassl
+##################################################
+
+ok, vielen Dank.
+
+Dir auch schöne Festtage und guten Rutsch!
+
+
+------
+
+so ich schaffe es nun auf Knopfdruck (Signal auf Input 1) ein Bild zu speichern, aber leider nur fehlerhaft, siehe anhängende Bilder.
+
+als BGR_24:
+
+http://s1.directupload.net/images/111231/lq99km96.jpg
+
+als GREYSCALE:
+
+http://s1.directupload.net/images/111231/riq3fcst.jpg
+
+
+folgendes habe ich bei image_processing eingefügt:
+
+
+//do something with img
+
+	
+//...................Input nutzen............
+
+	
+bool in;
+	
+OscGpioSetupPolarity(GPIO_IN1, FALSE);	
+
+
+OscGpioSetupPolarity(GPIO_OUT1, TRUE);
+
+	
+OscGpioRead(GPIO_IN1, &in);	
+
+OscGpioWrite(GPIO_OUT1, &in);
+
+	
+
+//............................................
+
+
+
+struct OSC_PICTURE pic;
+
+			
+
+pic.data = img;
+
+pic.width = 752;	
+
+pic.height = 480;	
+
+pic.type = OSC_PICTURE_GREYSCALE;
+
+	
+
+int a=0;
+	
+
+if (in==true)	
+
+{
+
+while (a==0)	
+
+{	
+
+OscBmpWrite(&pic, "/home/httpd/bild.bmp"); /* (3) */	
+
+a=1;	
+
+};	
+
+};
+
+
+
+
+Was mache ich noch falsch?
+
+
+
+
+### comment: sam
+##################################################
+
+Hi mnassl,
+
+gibt es hier möglicherweise eine Interferenz zwischen extern und Software ausgelöster Bildaufnahme?
+
+Typischerweise wird der IN2 GPIO Eingang als Trigger genutzt, welcher auch direkt auf den Bildsensor geschlauft wird. Dazu ist folgende Initialisierung notwendig:
+  OscGpioConfigImageTrigger( TRIGGER_EXTERNAL_IN2);
+Im Gegenzug soll keine Software Triggerung genutzt werden: OscGpioTriggerImage().
+
+Gruss,
+-Sam
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo
+
+Dein GREYSCALE Picture ist genau, was ich vom Sensor erwarte. Du hast offensichtlich die Farbvariante der leanXcam, weshalb du überlagert das sogenannte 'Bayer-Pattern', also die für jeden Pixel auf den Sensor aufgedampften Farbfilter siehst.
+
+Um von diesem rohen Bild zu einem normalen BGR Bild zu kommen, musst du zuerst einen Debayering-Algorithmus darauf rechnen. Oscar bietet dafür verschiedene Algorithmen an, welche in Qualität und Geschwindigkeit voneinander abweichen. Siehe [http://leanxcam.origo.ethz.ch/wiki/oscar_software_framework_manualvision_module Oscar VIS Module] für mehr Informationen.
+
+Mit bestem Gruss
+
+Markus
+
+
+
+### comment: mnassl
+##################################################
+
+so wollte ich das nun ausprobieren, erhalte nun folgende Fehlermeldung.
+(konnte leider im Forum nichts brauchbares zu dem Fehler finden)
+
+
+	
+struct OSC_PICTURE pic; 
+
+	struct OSC_PICTURE picBGR;
+
+		
+
+	pic.data = img;
+
+	pic.width = 752;
+
+	pic.height = 480;
+
+	pic.type = OSC_PICTURE_BGR_24;
+
+	
+
+	OscVisFastDebayerBGR (&pic, &picBGR);
+
+	
+
+	int a=0;
+
+	if (in==true)
+
+	{
+
+	while (a==0)
+
+	{	
+
+	OscBmpWrite(&picBGR, "/home/httpd/bild.bmp");	
+
+	a=1;
+
+	};
+
+	};
+
+
+Fehlermeldung:
+
+SIGSEGV
+The application quit with an exit status of 139.
+
+
+
+Ich komme einfach wirklich voran,
+gibts nirgends ein Programm mit dem man einfach ein Bild speichern kann?
+
+
+
+
+
+
+
+
+### comment: sam
+##################################################
+
+Hi mnassl,
+
+urging from the code snipet you have provided, there was no memory allocation done for the pictures.
+
+  struct OSC_PICTURE pic;
+  struct OSC_PICTURE picBGR; 
+The pic.data and picBGR.data pointer must be both initialized with a correctly allocated junk of memory. 
+  picBGR.data = malloc(OSC_CAM_MAX_IMAGE_WIDTH * OSC_CAM_MAX_IMAGE_HEIGHT / 4 * 3);  // quarter resolution debayer algorithm used; three colors
+
+Kind Regards,
+-Sam
+
+
+
+### comment: mnassl
+##################################################
+
+habe folgendes eingefügt, aber ich erhalte immer noch kein normales Bild...
+
+
+	picBGR.data = malloc(OSC_CAM_MAX_IMAGE_WIDTH * OSC_CAM_MAX_IMAGE_HEIGHT / 4 * 3);
+
+
+
+### comment: sam
+##################################################
+
+Hi mnassl,
+
+aber der Segmetation Fault konnte damit nun vermieden werden, richtig? Wie sieht das Bild nun aus?
+
+Gruss,
+-Sam 
+
+
+
+### comment: mnassl
+##################################################
+
+Fehler kam keiner mehr.
+
+Bild:
+
+http://s1.directupload.net/images/120110/oodntc2t.jpg
+
+
+
+### comment: mnassl
+##################################################
+
+Kann mir nicht einfach jemand das Programm zulassen kommen, das ich einfach nur noch in image_processing.cpp einfüge, mit dem ich auf Signal an einen Eingang ein Bild auf der Cam speichern kann?
+Das wär super ;-)
+
+
+
+### comment: sam
+##################################################
+
+Hi mnassl,
+
+please replace the Method CImageProcessor::DoProcess in image_processing.cpp of your web-view-cpp project (v1.1-p1) as follow:
+
+  int CImageProcessor::DoProcess(IplImage** image) {
+  	if(!image || !*image) return(EINVALID_PARAMETER);
+  	
+  	IplImage* img=*image;
+  
+  	//do something with img
+  
+  	// Debayer raw picture to BGR formated color picture
+  	struct OSC_PICTURE pic_raw;  // source picture
+  	pic_raw.data = img->imageData;
+  	pic_raw.width = img->width;
+  	pic_raw.height = img->height;
+  	struct OSC_PICTURE pic_bgr;  // target picture
+  	pic_bgr.data = m_tmp_img_data;
+  	OscVisFastDebayerBGR (&pic_raw, &pic_bgr);
+  	
+  	// Write out the color picture to file
+  	pic_bgr.width = pic_raw.width / 2;
+  	pic_bgr.height = pic_raw.height / 2;
+  	pic_bgr.type = OSC_PICTURE_BGR_24;
+  	OscBmpWrite(&pic_bgr, "example_modified.bmp");
+  	
+  	return(SUCCESS);
+  }
+
+These instructions do convert the raw input image to a bgr formated output image. The picture is then stored to example_modified.bmp.
+
+You can run the project also on the host system, where to test.bmp picture is taken as source.
+  make host
+  make install
+Point your web-browser to localhost
+  ./app_host
+Abort the iterations by Ctrl-C and find your exported bmp file in the path.
+
+Kind Regards,
+-Sam
+
+
+
+### comment: mnassl
+##################################################
+
+vielen dank, ich werde das heute noch ausprobieren.
+
+
+______________________
+
+edit:
+
+danke, funktioniert einwandfrei.
+
+
+ist es eigentlich in ordnung das bild direkt im root-verzeichnis zu speichern?
+OscBmpWrite(&pic_bgr, "/bild.bmp");
+
+das speichern in /mnt/app/[Programordner] dauert recht lange,
+es scheint das es hier im root-verzeichnis schneller geht.
+
+
+
+
+
+### comment: sam
+##################################################
+
+Hi mnassl,
+
+  /mnt/app  - Zeigt auf def persistenten Flash Speicher (4MB), welcher entsprechend langsam ist.
+  /root     - Ist ist ein alias, welcher ebenso auf den Flash zeigt.
+  /tmp      - DRAM basierter Bereich für temporäre File basierte Daten (4MB).
+  heap      - Ansonsten steht Programm intern 32MB des DRAM zur Verfügung, welches per malloc reserviert wird.
+
+Mit bestem Gruss,
+-Sam
+
+
+
+### comment: mnassl
+##################################################
+
+Danke für die Hilfe.
+
+Weitere Fragen hätte ich noch:
+
+1. Kann ich auf 'heap' etwas zwischenspeichern? wenn ja, wie?
+
+2. Das Programm, das du mir geschrieben hast, läuft ja nur, wenn ich die Webansicht aufrufe (über die IP der Cam).
+Was muss ich ändern, das es auch läuft, ohne das die Webansicht geöffnet ist?
+
+MfG
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo
+
+1. Wenn du nicht allzuviel Speicherplatz brauchst: Einfach wie von dir bereits vorgeschlagen unter /bild.bmp speichern. Das landet dann im RAM-Filesystem, also im schnellen Speicher. Allerdings ist dieser fix und ziemlich beschränkt. Ansonsten, wenn du das Bild in deinem Programm hast, ist es ja bereits im 'heap' abgespeichert. 
+
+2. Siehe den folgenden Forum-Post: http://leanxcam.origo.ethz.ch/node/386. Hilft das?
+
+Gruss
+
+Markus
+
+
+
+### comment: mnassl
+##################################################
+
+mh, nein, hilft mir leider nicht so wirklich.
+
+ich würde mein programm was ich zu web-view-cpp hinzugefügt habe, gerne laufen lassen, ohne dass ich den webaufruf öffnen muss.
+desweiteren würde ich gerne die belichtungszeit fest einstellen.
+
+
+
+### comment: mnassl
+##################################################
+
+Gibts eine Möglichkeit das mein Programm (Grundgerüst ist web-view-cpp) läuft ohne das ich den Webaufruf im Browser öffnen muss?
+
+
+

@@ -1,0 +1,123 @@
+title: runscript wouldn't work 
+
+hello all
+
+i am trying to let run my own app in template.app at startup.
+i've changed the runscript environment variable to template.app/run.sh
+
+also changed owner and mode of template.app folder identical to the web-view folder, the same with the files within.
+
+it still doesn't work that the app will be excuted. but the app in web-view runs withour problems...
+
+any suggestions?
+
+thanks a lot
+
+
+### comment: MarkusB
+##################################################
+
+Hi and welcome
+
+Hmm, that sounds like a toughie. It works without problems on my camera. Have you tried executing the run.sh script of the template manually and checked that it keeps running and doesn't quit with an error or anything? The 'run.sh'-script or the 'app' not being executable would also have been my first guess, but you said you already checked those. 
+
+Another possible cause of the problem could be that the camera boots in 'fallback mode', meaning that it uses the default IP address (192.168.1.10) and does not launch any applications on startup. This happens if an invalid IP configuration was set or the camera is not able to retrieve an IP address from a DHCP server. If you can reach your camera under a different IP address, you can safely ignore this theory.
+
+Can you try switching back to web-view.app and check if this one is still working fine, please?
+
+Regards
+
+Markus
+
+
+
+### comment: mischl
+##################################################
+
+hi markus
+
+thanks for your reply.
+
+switch back to the web-view.app ever works.
+
+with the template.app we found two details: 
+- after 'make deploy' and 'make run', the owner is never root (instead 1000) and mode of the app is 744
+- when connected to the cam via ssh, after the 'reboot' command the wished app will be executed! despite owner (1000) and mode 744
+
+but plug out power and plug in again didn't let them run...?
+
+we ever work with the default ip 192.168.1.10 own our network without problems
+
+regards, mischa
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+The configured owner (1000) and mode (744) is the same on my camera, so this should not be the problem. 
+
+I have no explanation why app-template should start when rebooting from the command prompt but not when removing and reapplying power to the camera. Did you remove the network cable too when unplugging the camera? Then it might be the 'fallback mode' I mentioned in the previous reply, otherwise I'm out of ideas.
+
+Regards
+
+Markus
+
+
+
+### comment: jjuusi
+##################################################
+
+Hi,
+
+I have a similar kind of a problem here. Just configured several leanXcams to run my app successfully using run.sh in /mnt/app. But then took this one camera out of the box and tried configuring it. Programs and scripts went in without problems but after cycling power the script wont start. When running the script from prompt everything goes most of the times nicely. However, there are times when mounting to nfs server does not go through. And when cycling power, the script won't start - that happens every time.
+
+From /var/log/log I noticed the OS starts all sorts of stuff related to spi_mmc. Should the system include these? I learned from this forum that the mmc drivers are still unstable. And what about "bfin_request_exception (13, ex_dmach1) = 0"? I'm not that familiar with uCLinux, just toying with some ideas here.
+
+// Jani
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi and welcome
+
+Hmm strange, so you say this problem occurs only on one camera but not on others? I assume all these cameras you mentioned have the same configuration (IP/application to be started etc.). Are you sure the script does not start? You could for example make an easily observable change, like creating a file ('touch <file-name>') at the start of the script to test that. 
+
+Another explanation could indeed be, that the camera boots into fallback mode. Could you verify that please? You can do that by showing the active processes
+
+ ps
+
+and searching for an entry like this:
+
+ sh -c sleep 600; reboot
+
+You do not need to worry about the messages at bootup you mentioned, they should not be problematic. 
+
+Regards
+
+Markus
+
+
+
+### comment: jjuusi
+##################################################
+
+Hi Markus,
+
+Thanks for your tips and quick reply.
+
+I added the 'touch /mnt/app/test' at the start of my script. At first, nothing. However, after re-setting the runscript environment variable a couple of times, I was able to start the script. Tried to be as careful with the commands as possible and not to change anything. Indeed, at first the script did not run, and now it runs... :/
+
+Now I hit another mystery in the script itself: mounting to nfs server seems to fail quite often for some reason. I still have to look more into this (perhaps with other cameras) before I know more.
+
+Best regards,
+Jani
+
+Edit: The mounting problem seems to be server related. Not a camera problem.
+
+
+

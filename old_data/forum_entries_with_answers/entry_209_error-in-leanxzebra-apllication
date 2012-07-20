@@ -1,0 +1,42 @@
+title: error in leanxzebra apllication
+
+Hi i am new to linux and linuxcam , i have started with an leanxzebra app. 
+
+ when i connect to server (leanxcam) it sends the data and images to client. but when twice or thrise reconnection (on disconnect event) the application gets exit and stops the program. i observe that it gets out from do_ip_work() function. i think the send() function have some err.
+
+while(true)
+{
+  takeimage();
+  prosessing();
+  send_to_all(data,len);
+  do_ip_work();
+}
+
+
+why this is hapening. plz help me to get out of this err.
+
+
+Nilesh
+
+
+### comment: baettig
+##################################################
+
+Dear Nilesh
+
+I'm sorry but the leanXzebra application is not officially supported by us since it's a 3rd party application. I wrote it during my spare time as a demonstrator and I know that it's certainly not up to professional standards since I just "hacked" it in ;-)
+Especially the TCP part is shaky since there is no synchronisation between the server and the client. If the client connects in the middle of an Image, it will get distorted images.
+
+What you really can rely on is the oscar framework. This one is officially supported, stable and in a very good shape.
+The actual barcode library in leanXzebra is also stable. I never had a problem with it and used it for quite some time. Just the stuff around it (i.e. the demo application with the streaming video and everything) you have to be careful with.
+
+If you find the bug in leanXzebra, I'm happy to fix it in my example though!
+
+What works fine (but slower) is to save a .bmp or .jpg file in the /home/httpd directory and then open it using your browser. This is the simplest way to look at some images.
+
+Good luck
+
+Reto
+
+
+

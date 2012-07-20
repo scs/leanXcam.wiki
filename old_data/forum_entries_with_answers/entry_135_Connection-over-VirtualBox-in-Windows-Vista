@@ -1,0 +1,81 @@
+title: Connection over VirtualBox in Windows Vista
+
+Hello!
+
+I've installed virtualbox in my windows vista, and cannot connect over the net with the camera. Does any one know If I should do any kind of special configuration?
+
+Thanks,
+
+Amaia
+
+
+### comment: baettig
+##################################################
+
+Hi
+
+Did you follow the steps in the "Getting Started" document: [ http://leanxcam.origo.ethz.ch/download/986 ]?
+You will have to set the IP-Address of your Windows Machine to something like 192.168.1.2/255.255.255.0.
+
+Hope this helps ;-)
+
+Reto
+
+
+
+### comment: Amaiatxu
+##################################################
+
+Hello!
+
+Yes, of course, I've got the connection configured, and all in the same network. The problem is when I try to connect the camera over VirtualBox, is then when I can't even do a ping... If I do a telnet, I have no problem and I can get in the camera, so it must be something related to the VirtualBox configuration...
+
+I think the problem is between Vista and virtualBox, have you configured it in Vista?
+
+Thanks anyway!
+
+Amaia
+
+
+
+### comment: baettig
+##################################################
+
+Hello!
+
+It's a known problem that ping does not work in the virtual box. As long as telnet, ssh, ftp and http work, everything should be fine for your applications. From your first email I followed that you did not have a connection at all!
+
+Do you really *need* ping? 
+
+Reto
+
+
+
+### comment: Amaiatxu
+##################################################
+
+Hello!!
+
+Well, I must tell you  that I  tried doing the telnet or ssh but nothing happened and so I just did the ping to find out if the connection worked or not, 
+
+I finally found out that I didn't have the connection properly configured, and after following these steps, everything worked:
+http://www.bgevolution.com/blog/virtualbox-windows-vista-host-network-bridge-and-tap/
+  
+Thanks,
+
+Amaia
+
+
+
+
+### comment: baettig
+##################################################
+
+Hello Amaia
+
+Thanks a lot for your help! I still never worked on a Vista Machine and I probably even won't have to do that in the future ;-)
+
+Reto
+
+
+

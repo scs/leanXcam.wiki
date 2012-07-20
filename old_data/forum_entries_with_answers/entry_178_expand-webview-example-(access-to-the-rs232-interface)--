@@ -1,0 +1,193 @@
+title: expand webview example (access to the rs232 interface) ?
+
+Hi altogether ! 
+
+can anyone explain how to access to the RS232 inteface over the browser ?
+i want to expand the webview example with 4 buttons, when i press one of the 4 buttons over the browser then leanXCam should send over the rs232 interface one byte oder two bytes to my device which is connected to my cam ! 
+
+
+
+thank for your helps 
+
+
+drbrain 
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+Please consult this thread [http://leanxcam.origo.ethz.ch/node/173 here] for a code example on how to use the serial port. Then, register the event on the button you would like to handle in JavaScript and pass it on as text to the main program running on the camera. In web-view, the JavaScript library JQuery is used. You can find documentation about it here: http://docs.jquery.com/Main_Page.
+
+Regards
+
+Markus
+
+
+
+### comment: drbrainx
+##################################################
+
+first of all thanks for your fast reply ! 
+
+sorry for my further questions, i am a newbie with my leanXCam.
+in which file can i register the button ? and how can i pass text message to the main process ? a little example would be very nice ! 
+
+
+thanks for your support 
+
+Ertan 
+
+
+
+
+
+### comment: drbrainx
+##################################################
+
+ who can help me ? ????????? 
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Ertan
+
+Please understand that I cannot give you a full code example on how exactly to do this, it would be more than a few lines and distributed over several files. I can give you a few pointers though.
+
+* First you need to add the button in HTML code in the file index.xhtml
+* Then you need to register a JavaScript handler for the button event and in that handler you can for example send a string like "buttonPressed: 1" to the main application over AJAX. See http://www.w3schools.com/Ajax/Default.Asp for an AJAX tutorial. This can for example be done in functions.js
+* In cgi.c under the function processRequest() you can finally wait for the string you sent to arrive and take the corresponding action.
+
+Regards
+
+Markus
+
+
+
+### comment: baettig
+##################################################
+
+Hi
+
+I put a simple AJAX-Example on the server: [http://www.scs.ch/~baettig/ajaxtest2.tgz]
+It's not running on the camera yet but you should understand the mechanisms from there and the code should also work if compiled for the DSP. A good AJAX intro can be found on [http://www.w3schools.com/Ajax/ajax_intro.asp]
+
+Hope this helps
+
+Reto
+
+
+
+### comment: drbrainx
+##################################################
+
+first of all thank you very much for your amazing example 
+
+i have used your example and wrote for my case the daemon which reads the fifo out 
+but when i start the daemon on the leanXCam i get this message "ELF*** :not found",
+if the daemon runs in the virtual box i have no problems.
+The files were compilied directly with CC like this "cc daemon.c ipc.c -o deamin_robot and so on 
+
+what is wrong ?
+
+
+Ertan 
+
+
+
+  
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Ertan
+
+You can not execute the binary compiled for the Intel CPU on your PC on the Blackfin CPU on your camera, since the camera does not understand the Intel machine instructions and vice-versa. cc on your machine is an Intel compiler.
+Furthermore, the Linux on the camera requires a different executable format (FLT instead of ELF).
+
+Therefore you need to use the cross-compiler for Blackfin if you would like to produce a binary for the camera. This will look something like this:
+ bfin-uclinux-gcc daemon.c ipc.c -o deamin_robot -elf2flt="-s 1048576"
+
+You can also consult the Makefiles of our example applications to see how this can be set up so that only one command compiles for both the camera and the host.
+
+Regards
+
+Markus
+
+
+
+### comment: drbrainx
+##################################################
+
+Hallo Markus ! 
+
+ich habe das so eingegeben jedoch bekomme ich die Fehlermeldung command not found !
+muss ich irgendwie in der config was ver‰ndern ? CPUFLGAS .... 
+
+die zu compilierende Dateien befinden sich auf /example/ ...  
+
+
+Gruﬂ Ertan 
+
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Ertan
+
+Are you working in the leanXcam SDK in the virtual machine or on a native Linux installation? The SDK comes preinstalled with the cross-compiler, but this is of course not the case for a normal Linux system.
+
+Regards
+
+Markus
+
+
+
+### comment: drbrainx
+##################################################
+
+I have the LeanXCam SDK  with ubuntu ! but i can not find the Cross Compiler  
+
+
+
+
+### comment: drbrainx
+##################################################
+
+i found the cross compiler under /opt/tool-chain/..... but wenn i try to compile the file i get the error "command not found"
+The bfin-uclinux-gcc is not executable with root and oscar no way ! 
+
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+Actually this should *JUST* work. I would assume your PATH variable got changed somehow. Can you check if in the output of
+ echo PATH
+the path to the tool-chain is present?
+
+Or what do you mean by 'is not executable'? Did you try to execute one of the compiler binaries by specifying the full path to it.
+
+Regards 
+
+Markus
+
+
+

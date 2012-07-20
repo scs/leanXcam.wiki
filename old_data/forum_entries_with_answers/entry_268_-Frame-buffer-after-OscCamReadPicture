@@ -1,0 +1,146 @@
+title:  Frame buffer after OscCamReadPicture
+
+Hi!
+
+We are using leanXcam for fast tracking and now we have encountered a problem with the captured picture.
+There is an example for single-buffer schema: We capture images in a black-room without light. If we clear frame buffer with any particular color before OscCamSetupCapture (in this example the color is 128) and after OscCamReadPicture scan the image to find this color, then we can see that the frame buffer is not owerwritten completely. As a result, algorithm founds pixels with color 128.
+
+With multi-buffer schema results are similar. The image for multi-buffer schema is attached.
+
+We have applied the patch v2.0-p3 of uCLinux for leanXcam but without success.
+Sleep for some additional ms wasn't helpful. 
+For different picture size results may differ.
+
+Could you please take a look on our example and give us some advices:
+
+<code>
+#include "oscar.h"
+#include <string.h>
+
+
+#define MAX_TIMECHECKS 256
+#define WaitForTriggerImage 222
+#define CycleTimeCheck 100
+
+uint32 timeCheckStart[MAX_TIMECHECKS];
+uint8 frame[OSC_CAM_MAX_IMAGE_WIDTH*OSC_CAM_MAX_IMAGE_HEIGHT];
+
+void BeginTimeCheck(int id){
+	timeCheckStart[id] = OscSupCycGet();
+}
+
+int EndTimeCheck(int id){
+	return OscSupCycToMicroSecs(OscSupCycGet() - timeCheckStart[id]);
+};
+
+int main(const int argc, const char * argv[])
+{
+
+	uint8 *pCurRawImg = NULL;
+	int readResult;
+	uint16 X = 0;
+	uint16 Y = 0;
+	uint16 Width = 256;
+	uint16 Height = 256;
+	int perLine;
+
+
+	OscCreate(&OscModule_cam,&OscModule_gpio,&OscModule_sup);
+	OscCamPresetRegs();
+	OscCamSetFrameBuffer(0,OSC_CAM_MAX_IMAGE_WIDTH*OSC_CAM_MAX_IMAGE_HEIGHT,frame,TRUE);
+	OscCamSetShutterWidth(1000);
+	OscCamSetAreaOfInterest(X,Y,Width,Height);
+
+	OscCamSetupCapture(0);
+	OscGpioTriggerImage();
+
+	while (TRUE) {
+		BeginTimeCheck(CycleTimeCheck);
+		while (TRUE) {
+			readResult = OscCamReadPicture(0,&pCurRawImg,0,0);
+			if (readResult == SUCCESS)
+				break;
+		}
+		BeginTimeCheck(WaitForTriggerImage);
+
+		for (int i=0;i<Height;i++) {
+			perLine = 0;
+			for (int j=0;j<Width;j++) {
+				if (*((unsigned char * )(pCurRawImg + i*Width + j))>=128)
+					perLine++;
+			}
+			if (perLine>0)
+			printf("%d:%d\n",i,perLine);
+
+		}
+		/* Clear image with color 128 */
+		memset(pCurRawImg,128,Width*Height);
+
+		/* Sleep between OscCamReadPicture and OscGpioTriggerImage */
+		while (EndTimeCheck(WaitForTriggerImage)<2000) {
+		}
+
+
+		OscCamSetupCapture(0);
+		OscGpioTriggerImage();
+		printf("Cycle time:%d mks\n",EndTimeCheck(CycleTimeCheck));
+	}
+
+	return 0;
+}
+
+</code>
+
+
+### comment: MarkusB
+##################################################
+
+Hello and welcome
+
+I can reproduce your findings and believe I know what the problem is. This bug only manifests when overwriting the image data "in-place", in the frame buffer it was captured in. Since most applications only read from the frame buffer, this has remained undiscovered until now.
+
+The cause is again a caching problem. I will test and release a patched version of uCLinux with a fix in the video driver as soon as I have a spare minute.
+
+Thank you for reporting this bug and including code to reproduce it.
+
+Kind regards
+
+Markus
+
+P.S.: May I ask what application requires fast tracking in a black-room? Are you tracking a laser pointer or something similar? Sounds interesting.
+
+
+
+### comment: jandr
+##################################################
+
+Hi, Markus
+
+Black room was used to reproduce the bug, nothing more. So the camera couldn't get the color 128 during the capture :)
+
+What about your question about application: we use leanXcam for head tracking with leds. Soon we will send you an YouTube link with the application in action.
+
+Oh! We have one more question about Oscar functions. Why does OscCamSetAreaOfInterest take so much time (according our measurements about 3500 mks)? We call this function between ReadPicture and SetupCapture so there is no any active capture. We are surprised why this call takes several ms. 
+
+Best regards,
+Andrey
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello Andrey
+
+Cool! Are you doing something similar to ''Johnny Chung Lee's Head Tracking for Desktop VR Displays using the Wii Remote ''? I'm looking forward to that video link. Is there any chance of this software becoming Open Source? That would be a really great application for leanXcam.
+
+In any case I would be interested in linking your project homepage (if you have something like that) and of course the YouTube video when you're done.
+
+About the bug you discovered: There is now a new release of uCLinux available on the [[Downloads|Download page]] which should fix the issue. Can you please confirm that the problem does not persist with this version?
+
+Thank you and regards
+
+Markus
+
+
+

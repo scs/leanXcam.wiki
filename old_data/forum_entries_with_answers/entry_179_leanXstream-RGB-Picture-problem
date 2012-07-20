@@ -1,0 +1,277 @@
+title: leanXstream RGB Picture problem
+
+Hello Everybody,
+
+I want to send an RBG-Picture via the leanXstream application but I do not quite understand the mechanism of debayering implemented in the software. 
+
+The most logic thig seemed to be setting the variable rawpic.type in leanXmain.c to OSC_PICTURE_RGB_24, because the Picture type is used in the calculation of the number of bytes to be send. but that did not work. leanXstream doesn't display the message "Sent picture" then so it hang up before.
+
+Can anyone help me?
+
+Cheers Andreas
+
+
+### comment: MarkusB
+##################################################
+
+Hi Andreas
+
+Changing the type of the picture to OSC_PICTURE_RGB_24 is a step in the right direction, but not quite all of it. Don't let yourself be confused by the comments in the source code, debayering is not actually done in the version available for download. Therefore you need to add one of the debayering functions available in the Oscar framework to your code. Check the 'vis' module for a list of options, but be cautious, some of these functions reduce the dimension of your picture which means that, besides the image type, you need to adjust the values for image width and height when sending them image.
+
+So, your main loop could be adapted like this (pseudo-code):
+
+ OscCamReadPicture();
+ OscVisDebayerImage();
+ OscCamSetupCapture();
+ ip_send_all();
+ ip_do_work();
+
+Regards
+
+Markus
+
+
+
+### comment: aroese
+##################################################
+
+Hi Markus,
+
+thank you for your hints. I solved my problem by looking a bit deeper in the "Hello-World-example". I also had to adapt the leanXip.h though.
+
+If anyone is interested in sending bgr pictures via leanXstream: 
+I have added an example (in my first post) that works with my leanXcam and a virtual-box running under Vista. After compiling in the virtual-box and starting the leanXstream_target in the leanXcam the bgr video can be displayed in the virtual-box with the following command:
+nc <camera IP-adress> 8111 | mplayer - -demuxer rawvideo -rawvideo w=376:h=240:format=bgr24:fps=100 -vo x11
+
+cheers 
+Andreas
+
+P.S.: more information
+the changes for capturing and sending a bgr-picture with leanXstream are:
+-Inserting a debayering function as proposed by Markus
+-Changing the ip-buffers in leanXip by changing "#define SENDBUF" and "#define DATABUF"
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Andreas
+
+That's very nice of you to share your code with the rest of us, thank you!
+
+Would that be ok with you if I added it for download at the leanXstream page? 
+
+Regards
+
+Markus
+
+
+
+### comment: egyptian
+##################################################
+
+Hi Markus,
+i'm trying to do the same code and i'm notice the hints which you wrote about it above . but still i face the same problem, the program running but not write send picture and when i write the command in virtual box to see live video it's appear:
+mplayer:cannot connect to the socket !
+
+plz,can you tell me in more details how can i solve this problem?
+
+--------------------------------------------
+int main(const int argc, const char * argv[])
+{
+	struct OSC_PICTURE rawPic;
+	int j=0;  
+        uint8 * Pic = NULL;
+        bool pic_sent_flag = true;
+
+	
+	initSystem(&sys);
+
+	ip_start_server();
+// AR: variables for the color-picture
+	static uint8 colorPic[OSC_CAM_MAX_IMAGE_WIDTH * OSC_CAM_MAX_IMAGE_HEIGHT * 3];
+	enum EnBayerOrder enBayerOrder;
+	OSC_ERR err = SUCCESS;
+	
+	/* setup variables */
+	rawPic.width = OSC_CAM_MAX_IMAGE_WIDTH;
+	rawPic.height = OSC_CAM_MAX_IMAGE_HEIGHT;
+	rawPic.type = 0;
+	
+	#if defined(OSC_TARGET)
+		/* Take a picture, first time slower ;-) */
+		usleep(10000); OscGpioTriggerImage(); usleep(10000);
+		OscLog(DEBUG,"Triggered CAM ");
+	#endif
+
+	while(true) {
+
+		OscCamReadPicture(OSC_CAM_MULTI_BUFFER, (void *) &rawPic.data, 0, 0);
+		  // AR: debayer picture
+                if (pic_sent_flag == true)
+                 {
+                   err = OscCamGetBayerOrder(&enBayerOrder, 0, 0);
+                   err = OscVisDebayer((uint8 *)Pic, OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_HEIGHT, enBayerOrder, colorPic);
+                    if (err == SUCCESS){OscLog(ALERT, "debayer successful\n");}      
+                   rawPic.data = colorPic;
+                   pic_sent_flag = false;
+                 }
+		/* Take a picture */
+		usleep(2000);
+		OscCamSetupCapture(OSC_CAM_MULTI_BUFFER); 
+
+		#if defined(OSC_TARGET)
+			OscGpioTriggerImage();
+		#else
+			usleep(10000);
+		#endif
+	
+
+                 // AR: the debqayered color-picture has three times the size of the raw picture 
+		// the "#define SENDBUF" and "#define DATABUF" in leanXip.h had to be adapted accordingly
+            if (ip_send_all((char *)rawPic.data, OSC_CAM_MAX_IMAGE_WIDTH * OSC_CAM_MAX_IMAGE_HEIGHT * 3))
+                {
+			OscLog(ALERT, "Sent picture\n");
+			pic_sent_flag = true;
+                }	
+
+		ip_do_work();
+
+		OscLog(DEBUG, "Got and debayered %d0 pix\n",j++);
+		
+	}
+	ip_stop_server();
+
+	cleanupSystem(&sys);
+
+	return 0;
+} /* main */
+
+---------------------------------------
+
+thanks.
+
+
+
+
+### comment: egyption
+##################################################
+
+plz, can any one answer to my question which above ???????
+i'm still along time wait any answer !!
+
+
+
+### comment: egyption
+##################################################
+
+.
+
+
+
+### comment: beat8
+##################################################
+
+Hi
+
+I'm sorry but I need more information to help you. Which command do you use exactely to run mplayer? And what output do you get when you run the application on the leanXcam?
+
+Regards
+
+Beat
+
+
+
+
+### comment: egyptian
+##################################################
+
+i write this command in terminal to see live video:
+ nc 192.168.1.10 8111 | mplayer - -demuxer rawvideo -rawvideo w=752:h=480:format=bgr24:fps=100 -vo x11
+------------------------------------------
+and this is the output:
+--------------------------
+MPlayer 1.0rc2-4.2.3 (C) 2000-2007 MPlayer Team
+CPU: Intel(R) Core(TM) Duo CPU      T2600  @ 2.16GHz (Family: 6, Model: 14, Stepping: 12)
+CPUflags:  MMX: 1 MMX2: 1 3DNow: 0 3DNow2: 0 SSE: 1 SSE2: 1
+Compiled with runtime CPU detection.
+mplayer: could not connect to socket
+mplayer: No such file or directory
+Failed to open LIRC support. You will not be able to use your remote control.
+
+Playing -.
+Reading from stdin...
+
+
+
+
+thank you and i'm waitting your answer.
+
+
+
+
+### comment: beat8
+##################################################
+
+Hi 
+
+This error message shouldn't be a problem. The problem is, that your computer doesn't receive any data from your camera. Perhaps the ip-address or the port number is wrong. Also check whether your application sends the images. 
+
+regards
+
+beat
+
+
+
+### comment: egyptian
+##################################################
+
+.
+
+
+
+### comment: egyptian
+##################################################
+
+Hi but how? i dowloaded the leanXstream program and run it successfully , and this program as same as the leanXstream program but here he want to convert the picture to color this is only diffrence between them.i mean that i'm sure that ip-address and port number are correct !so, do you think that there is a problem in using code?? i wote it here http://leanxcam.origo.ethz.ch/node/179#comment-325  
+
+it not appear in telnet "send picture"... and appear this
+
+root:/mnt/app> cd leanXstream.app
+root:/mnt/app/leanXstream.app> ./run.sh
+Killing other instances of the application ...
+Setting up the web interface ...
+Running the application...
+./app: not found
+The application quit with an exit status of 255.
+
+
+what is the problem plz i'm waiting your answer
+
+
+
+
+### comment: beat8
+##################################################
+
+Hi
+
+The error message <code>./app: not found</code> should be clear enough: Your leanXstream.app folder doesn't contain the application (or it has a wrong format). Make sure you compiled and deployed the application correctly. it is described [[Users Guide/Development #Your_application|here]].
+
+And please be a little bit more patient the next time you post something. I also have work to do and so I can't always reply immediately.
+
+regards
+
+beat
+
+
+
+### comment: egyptian
+##################################################
+
+Ok i'm sorry and thank you for your reply
+
+
+

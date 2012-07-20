@@ -1,0 +1,109 @@
+title: Problem with debayering
+
+Hi,
+
+i have a problem with debayering the raw-image in the web-view-cpp.
+I just placed the lcvDebayerGray-function into the DoProcess-method and always
+get :
+<code>
+/home/oscar/osc-cc/modules/leancv/debayer.c:40: undefined reference to `__DebayerBilinearBGR'
+collect2: ld returned 1 exit status
+</code>
+I recompiled and reconfigured the whole project without any results.
+Is the IplImage in the DoProcess-Method already debayered?
+It would be great if someone could help me :-)
+<code>
+int CImageProcessor::DoProcess(IplImage** image) {
+	
+	if(!image || !*image) return(EINVALID_PARAMETER);
+	
+	IplImage* img=*image;
+
+	//do something with img
+   lcvDebayerGray(img, ROW_BGBG, workingCopy);
+	
+	
+	return(SUCCESS);
+}
+</code>
+
+Johan
+
+
+### comment: MarkusB
+##################################################
+
+Hi and welcome
+
+Seems like you stumbled upon a bug in the compilation of leanCV, respectively OSC-CC. I fixed it now and release a new version (v1.0-p1), which can be downloaded in the [[Downloads|Download]] section. Try it out! The compile error should disappear.
+
+In web-view-cpp the image is not debayered by default, but I believe you can activate automatic debayering by setting the color type to ColorType_debayered with the setColorType() method.
+
+Hope to have helped.
+
+Kind regards
+
+Markus
+
+
+
+### comment: johan
+##################################################
+
+Hi,
+thanks for your help, but i have still the same problem.
+I redownloaded all dependencies such as oscar, opencv and your new version of osc-cc.<br>
+Then I reconfigured the project as described on the webpage, and compiled everything.<br>
+After that, compiling of web-view-cpp ends successfully, but if there is the following line in the image_processing.cpp it still ends with the compiler-error.<br>
+<code>
+lcvDebayerGray(img, ROW_BGBG, workingCopy);
+</code>
+
+Compiler-Error:
+<code>
+bfin-uclinux-g++ -c -Wall -Ioscar/include -Iosc-cc//modules/leancv/include -Iosc-cc//modules/leanXoverlay/include -Iosc-cc//modules/vchecker/include -DOSC_TARGET -D'APP_NAME="web_view_cpp"' -ggdb3 -MD ipc.cpp -o build/ipc_target.o
+bfin-uclinux-g++ -c -Wall -Ioscar/include -Iosc-cc//modules/leancv/include -Iosc-cc//modules/leanXoverlay/include -Iosc-cc//modules/vchecker/include -DOSC_TARGET -D'APP_NAME="web_view_cpp"' -ggdb3 -MD main_class.cpp -o build/main_class_target.o
+bfin-uclinux-g++ -c -Wall -Ioscar/include -Iosc-cc//modules/leancv/include -Iosc-cc//modules/leanXoverlay/include -Iosc-cc//modules/vchecker/include -DOSC_TARGET -D'APP_NAME="web_view_cpp"' -ggdb3 -MD main.cpp -o build/main_target.o
+bfin-uclinux-g++ -elf2flt="-s 1048576" -o app_target build/camera_target.o build/image_processing_target.o build/ipc_target.o build/main_class_target.o build/main_target.o oscar/library/libosc_target_dbg.a -Losc-cc//library -lm -lbfdsp -losc-cc_leancv_target_dbg -losc-cc_leanXoverlay_target_dbg -losc-cc_vchecker_target_dbg 
+osc-cc//library/libosc-cc_leancv_target_dbg.a(debayer_target_dbg.o): In function `lcvDebayerBilinear':
+/home/oscar/web-view-cpp/osc-cc/modules/leancv/debayer.c:40: undefined reference to `__DebayerBilinearBGR'
+collect2: ld returned 1 exit status
+make: *** [app_target] Error 1
+</code>
+
+OSC-CC-version: v1.0-p1 File-name: scs-osc-cc-release-v1.0-0-g1285273<br>
+I wonder why the name of the file isnt scs-osc-release-v1.0-0-p1-g1285273 or something like that.
+
+Regards,<br>
+Johan
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Johan
+
+You hit the nail on its head! I thought I had the release process down until now, but apparently not :). Should be fixed now, sorry.
+
+Regards
+
+Markus
+
+
+
+### comment: johan
+##################################################
+
+Hi Markus!<br>
+<br>
+The new version works perfect!<br>
+Thank you very much :-) <br>
+<br>
+Regards,<br>
+Johan
+
+
+

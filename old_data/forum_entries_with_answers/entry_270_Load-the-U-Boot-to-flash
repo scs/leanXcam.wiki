@@ -1,0 +1,414 @@
+title: Load the U-Boot to flash
+
+Hi?everyone?
+Unfortunately, U-Boot on the flash has been corrupted. So I have to load the U-Boot to the flash via the serial port.
+However, I come across some problems.
+I take the measures according to leanXcam website. I can use the terminal program (hypertermianl in windows) to use the boot, but it only place the bootloader to the ram. Then I use the command "setenv" to set some permeters. But I can't set the ethaddr. it always shows:
+
+Can't overwrite "ethaddr"
+
+What's wrong!
+
+I skip that problem, and go on. use the "run upduboot", the screen shows:
+
+Using Blackfin EMAC device
+TFTP from server 192.168.1.1; our IP address is 192.168.1.10
+Filename 'u-boot.ldr'.
+Load address: 0x1000000
+Loading: T T T T T T T T T T
+Retry count exceeded; starting again
+
+I can't load the U-Boot to the flash. Additionaly, I have opened the TFTP.
+Who can help me ?
+Thank you very much!
+
+luoanlin
+
+
+### comment: MarkusB
+##################################################
+
+Hello
+
+Setting the MAC address might fail if one is already configured in the flash. You can continue safely with the rest of the instructions anyway.
+
+As for the other problem:
+You probably have no TFTP server running on your host machine, so your camera cannot fetch the image file to write it to flash. See [[Users Guide/Using uCLinux#TFTP|the documentation]] on how to install and configure a TFTP Server. You can only boot the camera over RS232, but for writing it to flash you need to go over Ethernet as far as I know.
+
+Good luck!
+
+Markus
+
+
+
+### comment: luoanlin
+##################################################
+
+Hi, Markus! Thank you for your reply!
+Now I can transfer the u-boot.ldr and uImage files to the dataflash. beacuse I fogot to close the Firewall.
+It show:
+
+u-boot> run upduboot
+
+Using Blackfin EMAC device
+
+TFTP from server 192.168.1.2; our IP address is 192.168.1.10
+
+Filename 'u-boot.ldr'.
+
+Load address: 0x1000000
+
+Loading: ###################
+
+done
+
+Bytes transferred = 92602 (169ba hex)
+
+Copy to DataFlash... done
+
+
+u-boot> run updlinux
+
+Using Blackfin EMAC device
+
+TFTP from server 192.168.1.2; our IP address is 192.168.1.10
+
+Filename 'uImage'.
+
+Load address: 0x2000000
+
+Loading: #################################################################
+
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         ################################################################
+done
+
+Bytes transferred = 2654551 (288157 hex)
+
+Copy to DataFlash... done
+
+
+But I couldn't I boot from the flash and into the uClinux system. I have reset and changed the boot mode, and let the camera boot from flash. What's wrong?
+
+Additonally, I found the parameter "loadaddr = 0x01000000" is 16M, but the total size of flash is only 4M. When use the command:
+
+run upduboot
+
+Isn't it exceed the size of the flash? Should I change  0x01000000 to 0x00100000 or smaller?
+
+And I can see: upduboot=tftp $(loadaddr) u-boot.ldr; cp.b $(loadaddr) $(flash_base_monitor) $(fileze)
+
+Why do I also need use the command the "cp" after I have transfered the file?
+
+Thank you!
+
+luoanlin
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello
+
+The loadaddr being set at 16M is correct, this is not an address inside the flash but in RAM (which is 64M). So, during the transfer the data is first written to RAM and then copied to flash with the 'cp' command. 
+
+About the camera not booting: 
+* Make sure not to forget to remove the boot jumper from the board before resetting.
+* If the problem persists, can you please provide me with the output on the serial console during boot?
+
+Kind regards
+
+Markus
+
+
+
+### comment: luoanlin
+##################################################
+
+Hi, Markus! Thank you for your fast reply!
+
+I have removed the boot jumper before resetting. Howerver, I can't receive anything from the camera and I can't connect it. I have to boot via the serial port again. I think the camera have not booted from the flash automatically. In the serial console, I use the command:
+
+run tstuboot
+
+and receive:
+
+Using Blackfin EMAC device
+
+TFTP from server 192.168.1.2; our IP address is 192.168.1.10
+
+Filename 'u-boot.bin'.
+
+Load address: 0x1000000
+
+Loading: ###################
+
+done
+
+Bytes transferred = 92300 (1688c hex)
+
+## Starting application at 0x01000000 ...
+
+
+U-Boot 1.1.6 (ADI-2008R1.5) (Dec 11 2008 - 18:04:47)
+
+
+CPU:   ADSP bf537-0.3 (Detected Rev: 0.3)
+
+Board: LEANXCAM, SCS AG open source camera
+
+       Support: http://leanxcam.ch/
+
+Clock: VCO: 500 MHz, Core: 500 MHz, System: 125 MHz
+
+RAM:   64 MB
+
+*** Warning - bad CRC, using default environment
+
+
+Warning: Generating 'random' MAC address
+
+In:    serial
+
+Out:   serial
+
+Err:   serial
+
+Net:   Blackfin EMAC
+
+MAC:   9A:9E:6F:3C:1D:0D
+
+Hit any key to stop autoboot:  0
+
+## Booting image at 10028000 ...
+
+Bad Magic Number
+
+
+Why does it appear "Bad Magic Number". What's wrong!
+
+Thank you!
+
+luoanlin.
+
+
+
+
+### comment: luoanlin
+##################################################
+
+Hi! I think I find the problem. 
+After I write the u-boot.ldr and uImage to the flash, I read the data from flash. It shows:
+
+10000000: 00000000 00000000 00000000 00002000    ............. ..
+
+10000010: 00000000 00000000 00000000 00000000    ................
+
+10000020: 00000000 00000000 00000000 00000000    ................
+
+10000030: 00000000 00000000 00000000 00020000    ................
+
+10000040: 00000000 00000000 00000000 00000000    ................
+
+10000050: 00000000 00000000 00000000 00000000    ................
+
+10000060: 00000000 00002000 00000000 00000000    ..... ..........
+
+10000070: 00000000 00000000 00000000 00000000    ................
+
+10000080: 00000800 00000800 00000800 00000800    ................
+
+10000090: 00000800 00000800 00000800 00000c00    ................
+
+100000a0: 00000800 00000800 00000800 00000800    ................
+
+100000b0: 00000800 00000800 00004800 00001800    .........H......
+
+100000c0: 00000c00 00002800 00000c00 00000c00    .....(..........
+
+100000d0: 00000800 00000800 80000800 00000800    ................
+
+100000e0: 00000800 00000800 00000800 00000800    ................
+
+100000f0: 00000800 00000800 00000800 00000800    ................
+
+That is the u-boot.ldr datas.
+
+10028000: 56190d27 d1cbeea8 ae7f3e4a 17812800    '..V....J>...(..
+
+10028010: 00100800 00c01c00 b20968d7 01021805    .........h......
+
+10028020: ffffffff ffffffff ffffffff ffffffff    ................
+
+10028030: 65206c6e 00327c78 00000800 00000800    nl ex|2.........
+
+
+10028040: 08088b1f 4a367fa9 696c0b02 2e787d6e    ......6J..lin}x.
+
+10028050: ffffffff ffffffff ffffffff ffffffff    ................
+
+10028060: 38078cce 5073ab83 1cd40e74 93c73950    ...8..sPt...P9..
+
+10028070: 500bda15 01912c73 0ecc8c91 69868942    ...Ps,......B..i
+
+10028080: 6eb37b8f b2f40ef7 c918dd6e 06f7cfb4    .{.n....n.......
+
+10028090: ffffffff fff7ffff ffffffff ffffffff    ................
+
+100280a0: da00e9d7 9f12cd1b 3ed6bfe7 880ccce7    ...........>....
+
+100280b0: ffffffff ffffffff fffffeff ffffffff    ................
+
+100280c0: ffffffff ffffffff ffffffff ffffffff    ................
+
+100280d0: ffffffff ffffffff ffffffff ffffffff    ................
+
+100280e0: 90847884 c5316bd7 e0bd9ca1 2d7d2e50    .x...k1.....P.}-
+
+100280f0: 30923c37 38442bb2 c42b3eae 7e7a1a13    7<.0.+D8.>+...z~
+
+
+That is the uImage datas.
+
+I think those are not the right datas. Maybe I never write u-boot.ldr and uImage datas to the flash. Maybe my flashs have some problems. What should I do now? 
+
+Thank you!
+
+luoanlin.
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hmm, yes, the data you're listing here definitely is not correct. Can you please try to boot to uCLinux (with 'run tstlinux')?
+
+Then, you can try the following in Linux
+root:/> flash_eraseall /dev/uboot
+root:/> flash_eraseall /dev/linux
+root:/> flash_eraseall /dev/env_uboot
+root:/> flash_eraseall /dev/env_uboot_r
+
+And then reinstall everything.
+
+Kind regards
+
+Markus
+
+
+
+### comment: luoanlin
+##################################################
+
+Hi, now I try to boot to uClinux with 'run tstlinux'. However, some problems happened. It always shows:
+
+
+root:/> Erase at 0x003cf900 failed immediately: -EROFS. Is the sector locked?
+
+Erase at 0x003d1a00 failed immediately: -EROFS. Is the sector locked?
+
+jffs2_flush_wbuf(): Write failed with -30
+
+jffs2_flush_wbuf(): Write failed with -30
+
+
+
+So I can't boot to uClinux. When I go back to see those lines, I find something. It shows:
+
+
+
+Mounting Application Flash...
+
+jffs2: Flash size not aligned to erasesize, reducing to 4095KiB
+
+JFFS2 flash size adjusted to 4190208KiB
+
+JFFS2 write-buffering enabled buffer (528) erasesize (8448)
+
+Loading Memory DMA kernel module...
+
+ bfmdma driver module set up OK
+
+bfin_request_exception (13, ex_dmach1) = 0
+
+bfmdma module init ex_dmach1: 035804c8
+
+Replacing /root with a symlink pointing to /mnt/app.
+
+ethaddr not defined in U-Boot environment: Going into first time boot mode.
+
+PHY: 0:01 - Link is Up - 100/Full
+
+jffs2_flush_wbuf(): Write failed with -30
+
+jffs2_flush_wbuf(): Write failed with -30
+
+tftp: server error: (1) Cannot open file '.\tftp_root\runinit.sh'. ???????
+????
+
+
+I think this is the reason that cause that problem. But how can I resolve it?
+
+Best regards!
+
+luoanlin
+
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello Luoanlin
+
+Hmm, this is strange. Somehow uCLinux seems to think you're flash still has a page size of 528 instead of 512. This explains why it has trouble writing to and erasing the flashes. Maybe you even have the same problem in U-Boot? The question is, are they really configured with the wrong page size, and if so, why? I assume you didn't exchange them? And it once worked, right?
+
+What versions of uCLinux and U-Boot are you using to boot? Did you make any modifications to them? If so, try again with the offical versions from the download page.
+
+Kind regards
+
+Markus
+
+
+
+### comment: luoanlin
+##################################################
+
+Hi, Markus 
+
+I use the U-Boot_v1.0-p1 and uClinux_v1.2-p1 which are along with the leanXcam. I don't change them at all.
+
+now that the problem is the page size of 528, but where can I correct it?
+
+Best regards!
+
+luoanlin
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello
+
+I'm not sure the flashes are really configured with the wrong page size, as there is no easy way to change this configuration. If I remember correctly it's a one-time configuration change that should happen automatically the first time you load U-Boot.
+
+The question is why your uClinux seems to think it has the wrong page size? Hmm, can you please try with the most recent version of uCLinux again? See if it has the same problem. Otherwise I'm quite at the end of my wisdom and you may need to send the camera in for RMA.
+
+Regards
+
+Markus
+
+
+

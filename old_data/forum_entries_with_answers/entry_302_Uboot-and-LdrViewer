@@ -1,0 +1,29 @@
+title: Uboot and LdrViewer
+
+Hi, Markus,
+
+I couldn't start uBoot via serial port.
+The serial port is working (I can connect to camera with terminal program when the camera is booting from flash).
+
+But when I need to start camera over the UART (insert boot jumper), LDRViewer is connected to device but cannot receive any response.
+So I can "Test Port" succesfully but when I've just reseted and press "Autobaud": "CTS not ready. Test connection and reset target".
+
+I've tried to load uboot.ldr with bfin-uclinux-ldr. It's loaded successfully but when I open terminal there's nothing.
+
+Could you please test how this option (uboot via UART) is working and give me some advices.
+
+Best regards,
+Andrey
+
+
+### comment: jandr
+##################################################
+
+Update:
+load with bfin-uclinux-ldr is working fine, but anyway LdrViewer returns error "CTS not ready. Test connection and reset target" after Autobaud.
+
+Best regards,
+Andrey
+
+
+

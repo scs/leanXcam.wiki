@@ -1,0 +1,66 @@
+title: Kernal - cache options
+
+I am trying to look at the caching options set on the leanXcam kernel but cannot find where these are stored.  I am looking into the L1 caches and need to know if caching is turned on or not.
+
+Thanks.
+
+
+### comment: MarkusB
+##################################################
+
+Hello
+
+By default, both instruction and data caching is enabled in write-back mode on the leanXcam. 
+
+You can find the caching options in the kernel configuration: 
+
+ uclinux:$> make linux_menuconfig
+
+in the subsection 'Blackfin Processor Options'.
+
+Apart from the L1 caches there are also 2 x 16 kB fast L1 SRAM that can be allocated with OscSupSramAllocL1DataA() and OscSupSramAllocL1DataB() and be used to speed up applications.
+
+How is your project proceeding? 
+
+Kind regards
+
+Markus
+
+
+
+
+### comment: dominiquekwiek
+##################################################
+
+Thanks Markus.
+
+I had already found out this information, but I don't know WHERE to run the make config from.  On the uClinux virtual machine or on the leanXcam itself, and what directory I need to be in to run it?  I had a play around but only suceeded in bringing up the general kernel options yesterday.
+
+Thanks,
+
+Dominique
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello Dominique
+
+The command must be run the folder uclinux on the Virtualbox host image, where you extracted the downloaded uClinux sources. To see the default configuration of the leanXcam, it first needs to be applied with
+
+ uclinux:> make SCS/BF537_LEANXCAM_defconfig
+or
+ uclinux:> make SCS/BF537_LEANXCAM_config
+if you are working with an older version ( < v2.0) of uCLinux
+
+Afterwards, the previously mentioned 'make linux_menuconfig' should get you to where you need to be.
+
+Hope to have helped
+
+Markus
+
+P.S.: I assume you already saw [[users_guide/development#uCLinux|this section]] in the documentation explaining how to work with the sources?
+
+
+

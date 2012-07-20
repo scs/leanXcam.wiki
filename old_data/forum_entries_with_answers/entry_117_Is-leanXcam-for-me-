@@ -1,0 +1,128 @@
+title: Is leanXcam for me?
+
+Hello everybody,
+
+I have been working on various scientific application of video imaging for quite a few years now.
+The main application is to observe luminescence via image capture, analyze the image frames, calculate
+some things in an ROI and send the result to a client via UDP.
+The (monochrome) camera and the acquisition control is done via GIU (Windows XP) that also shows the actual image.
+Up to this point I have been working mainly with analog cameras with USB capture device (Sensoray)
+and I wrote the software for acquisition, control, data analysis and data trafficing.
+I am thinking to move toward an intelligent solution where most of the data crunching
+(intensity centroid and FWHM calculation, median filtering done over averaged frames in a ROI, etc.)
+is done in camera (DSP/FPGA/uProcessor or something) and the result of calculations is sent the client via TCP/UDP.  The image is also sent, but only a limited number of frames per second, so the network bandwidth is not becoming a limiting factor.
+
+This solution seems to be preferable because:
+(1) No analog signal - no interference effect, groud loops, etc. which is a major issue for analog solutions (the cameras are often send video signals over 100s of feet from the experimental stations to the computer with the video capture device.)
+(2) The problem above can be solved by using digital cameras, however, sending all frames to a client for data crunching is bandwidth limited  esp. when multiple cameras used on the same network.
+
+So my questions are:
+(1) Does leanXcam sound as the right choice for the above project?
+(2) What is the S/N of the pixel readout for CMOS chip?
+(3) What monochrome CMOS chip is used?
+(4) Is similar intelligent system (with embedded Linux) available with CCD chip?
+(5) According to the specs says the resolution is 10-bit per pixel. Is this the actual 
+ADC resolution? What is the full well capacity  and the dark noise of the pixels? 
+How the 10-bit data pixel data is stored in the buffer?
+
+
+Thank you all for your advice and insight.
+    Peter
+    pr20@cornell.edu
+
+
+### comment: MarkusB
+##################################################
+
+Hi Peter
+
+Judging by the description of your setup and algorithms, this looks definitely like something the leanXcam would be very suitable for as long as the necessary calculations are not too expensive and can be done within the required time. Since you are operating on a ROI only this should probably be ok. What is the rate at which your images need to be analyzed? Do you have (hard) real time constraints?
+I am not exactly an expert for CMOS sensor chips and I don't know your requirements for image quality, but I can relay to you what I found out about the sensor used on the leanXcam:
+
+*(1) As elaborated above, yes, sounds like a good match.
+*(2) < 25e- according to this: http://www.framos.eu/uploads/media/Flyer_mt9v032_1_.pdf 
+*(3) We use the mt9v032 CMOS sensor from Aptina (previously Micron) (www.aptina.com). Be aware that the leanXcams you can currently order are not equipped with the monochrome but the color version of this sensor. We intend to also sell a monochrome version soon though.
+*(4) Not that I'm aware of. On our part, there also currently are no plans for doing so.
+*(5) 
+**a) The sensor features a 10-bit column-parallel ADC. All 10 signal lines of the parallel readout are routed to the DSP on the leanXcam, but the driver unfortunately currently only uses the highest 8 bits. Therefore a bit of work would have to be done here if you really need all 10 bits.
+**b) Full well capacity: 30.000 e- (http://www.net-gmbh.com/e/documents/uEye_USB2.0_cameras_009.pdf, different product, same sensor)
+**c) Dark current: < 10% of saturation signal @ 85°C (http://www.framos.eu/uploads/media/Flyer_mt9v032_1_.pdf)
+
+I hope this is helpful
+
+Markus
+
+
+
+### comment: Peter123
+##################################################
+
+Thank you Markus for your reply.
+
+First of all I definitely will have to wait for the monochrome camera.
+
+Calculation intensiveness: depending on the kind of image analysis.
+But the good news is that I don't mind loosing frames while the calculations are pending.
+Moreover, I am usually add up 20-30 frames and average the pixel values for better statistics.
+
+About the 10-bits of which 2 thrown away: this is kind of unfortunate. But of course it depends on the true S/N of the chip. But if in fact those bits do carry valid information and not just noise it is a pity.. In my case, for instance, when I determine an object position by calculating the centroid, the sub-pixel accuracy depends on the S/N and the bit-depth. The more accurately I measure the pixel values the better the sub-pixel accuracy.
+So I understand, to have those 2 extra bits would require to make changes in the driver and I guess the Framework library as well.
+
+To give you an idea the CPU times for calculations involved: I running my program on 2.66GHz Windows XP and the data crunching takes in average 2-3 ms, when it is done with median filter added it takes about 16 ms.
+
+I guess the 85C temperature you quoted is the most extreme operational temperature.  More interesting would be to
+know the chip temperature, whether some kind of cooling would be beneficial or not.
+
+In my case I would have to re-package the board into different enclosure that is more robust and can accommodate C-type lenses and maybe some TEC cooling as well.
+
+Nevertheless, I am very excited about this product and definitely would like to have one once the monochrome version is out. Any idea when that could be?
+   The best, Peter
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+I did not look deeply into the matter but from my (limited) experience, the discarded two bits are quite noisy, if not noise alltogether. You might be able to extract some information from them by averaging over a sequence, but when looking at still-frames they do not really contribute much.
+
+Regarding the data crunching: It really depends on the type of operation. As long as you are only doing integer calculations you will get a decent performance on the leanXcam. If you do your calculations in floating-point, the performance will decrease by factors and you might want to consider switching to fixed-point operations.
+
+The sensor chip will never even get close to 85° C under normal operating conditions, it does not really get warm at all. This is just the only value I found on the net. I don't think cooling will be a problem since the whole system consumes very little power.
+
+We intend to equip about half of the next batch of leanXcams with monochrome sensors. We expect them to arrive at the store in 2-3 months.
+
+Thank you for your interest
+
+Markus
+
+
+
+
+
+### comment: Peter123
+##################################################
+
+Markus, thank you for your reply.
+
+I definitely will buy couple of monochrome ones once they come out.
+
+  Peter
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Peter
+
+Just in case you have not already bought one and are monitoring this thread: Monochrome versions of the leanXcam have been available for a while now.
+
+Regards
+
+Markus
+
+
+

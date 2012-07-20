@@ -1,0 +1,21 @@
+title: Figuring out how to install Gforth under Linux on the Blackfin
+
+In the long term I want to learn how to install Gforth on the LeanXcam platform.  I love protyping using the Forth language.  I think Gforth would be great for controlling i2c devices. ( stepper motors, sensors, etc. )  Since I am not very brilliant with software, I am going to be looking for some advice.  What Forum should this topic be under ?
+
+Gus
+
+
+### comment: baettig
+##################################################
+
+Hi Gus
+
+Unfortunately, I don't know gforth. Maybe you find some help here:
+http://osdir.com/ml/uclinux.devel/2005-08/msg00007.html
+
+Cheers, 
+
+Reto
+
+
+

@@ -1,0 +1,32 @@
+title: Hardware_Manual: board dimensions
+
+Hi,
+
+there seems to be a bug in the Hardware_Manual (pdf, V1.2.2):
+
+Section 4 (Mechanical Dimension), p.21:
+
+The board size and distance values of the mounting holes don't add up to the correct values:
+2x 2.5mm + 67.5mm =? 70mm
+
+I guess, 67.5mm should rather read 65mm (same issue at vertical coordinates).
+
+Best regards,
+Kay-Uwe
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Kay-Uwe
+
+Thank you anyway for bringing this to our attention, we are always glad to get pointers to potential mistakes in the documentation. The issue has been corrected and a new version (v1.2.3) is available for [[Downloads|download]]. 
+Yes, you were of course correct, the distance between the mounting holes is 65 mm in the horizontal direction.
+
+Best regards
+
+Markus
+
+
+

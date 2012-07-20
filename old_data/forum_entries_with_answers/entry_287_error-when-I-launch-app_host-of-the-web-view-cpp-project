@@ -1,0 +1,104 @@
+title: error when I launch app_host of the web view cpp project
+
+Hi,
+
+ I've installed the SDK 3.0 on my computer and I download the Oscar framework 2.1, Osc-cc and the last version of web view cpp.
+
+
+ I follow the guide and I deploy the application on my computer (the host). However, when I launch app_host, I've this message:
+
+OscGpioWrite: No file descriptor for pin 6 found. This probably means that this GPIO is not available on your hardware platform.###  web_view_cpp v1.0  OSCAR v2.1-p1  ###
+OscCamReadPicture(254, 0x0, 0, 0): Invalid parameter!
+
+ And there's nothing on localhost page.
+
+ Please help me to find a solution.
+
+ Best Regards,
+
+ Stormtrooper
+
+  
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+This was a bug in the Oscar framework. Thanks for reporting. 
+
+I fixed it and released a new version (v2.1-p2) on the [[Downloads|Download page]]. Could you please verify it's working now?
+
+Kind regards
+
+Markus
+
+
+
+### comment: stormtrooper
+##################################################
+
+
+Thanks Markus, The Gpio error is fixed but there's still the second error:
+
+         ###  web_view_cpp v1.0  OSCAR v2.1-p2  ###
+         OscCamReadPicture(254, 0x0, 0, 0): Invalid parameter!
+
+And I've also noticed that there's no make oscar in the makefile in web-view-cpp but make oscar is mention after executing configure.
+
+Best regards
+
+Stormtrooper
+
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+This error is due to a bug in web-view-cpp and should do no harm, it's just ugly. I fixed it now in web-view-cpp anyway and released a patched version (v1.0-p1). You can get it again in the [[Downloads|Download section]].
+The same release should also fix that 'make oscar' does not work when already built. This was already implemented but not yet released.
+
+Kind regards
+
+Markus
+
+P.S.: I will be on vacation in the next 2 weeks so please be patient with replies.
+
+
+
+### comment: lei
+##################################################
+
+Hello Markus,
+
+I use the newest version, update my linux system and also the uclinux system in the leanxcam.
+
+when I open the website directly in the windows system, it still shows the old version. and when i use it in the linux system the company offered, i can not open the localhost with the same error. But the website worked well.
+
+How can I solve this problem? Thank you for your time.
+
+Best Regards 
+
+Lei 
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello lei
+
+I am not sure what you mean. Did you recompile and install web-view-cpp as well as the Oscar framework after downloading the newest versions?
+
+Kind regards
+
+Markus
+
+
+

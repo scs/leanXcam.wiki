@@ -1,0 +1,88 @@
+title: win-view
+
+Hallo an alle,
+
+habe leichte Anlaufschwierigkeiten und  bin für ein paar Tipps dankbar 
+
+Ich möchte die LeanXcam für eine Anwendung in meiner Diplomarbeit nutzten.
+Habe das tutorial durchgespielt und versuche jetzt das Wissen in dem win-viewer anzuwenden.
+In dem App-Template gibt es ja bereits einen Einsprung-Punkt für eigenen Code.
+Funktion MainState_CaputerColor() -> FRAMEPAR_EVT -> ProcessFrame().
+
+Kann der gleiche Einsprung-Punkt in der win-view Anwendung genutzt werden.
+
+Danke im Voraus
+
+Roman
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Roman
+
+Im win-view Programm gibt es keine eigene process_frame()-Funktion, aber eine mögliche Stelle für eigene Berechnungen ist im Code mit dem Kommentar "Process the image" versehen. Diese Stelle befindet sich in der Datei mainstate.c bei der Behandlung des FRAMESEQ_EVT.
+
+Gruss
+
+Markus
+
+
+
+### comment: rgmix
+##################################################
+
+Hallo Markus,
+
+Danke sehr, die Stelle habe ich mir auch bereits ins Auge gefasst, ich war mir aber nicht sicher.
+
+Vielleicht noch eine Frage: Hat es einen Grund warum die exposure time in win-view auf 32,7ms begrenzt worden ist?
+Ich schaute mir die Funktion OscCamSetShutterWidth() an, habe aber keine Begrenzungen gefunden.
+Wie hoch darf der Wert sein?
+
+Gruß
+
+Roman
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Roman
+
+Der Sensor hat, soweit ich das beurteilen kann, eine obere Grenze für die Belichtungszeit bei ca. 1.2 Sekunden. Ich bin mir nicht sicher, wo du die Beschränkung auf 32.7ms gefunden hast (in der GUI-Maske selber?), aber meines Wissens dürfte es keinen spezifischen Grund dafür geben.
+
+Gruss
+
+Markus
+
+
+
+### comment: rgmix
+##################################################
+
+Hallo Markus,
+
+ja genau, die Beschränkung ist in der GUI-Maske -> numericUpDownBrightness.Maximum = 32742 µs
+hab's vergessen zu sagen, sorry.
+
+Ich habe den Wert jetzt geändert. 
+Wenn ich das richtig verstehe, sollten bei der Komprimierung der Daten keine krummen Werte entstehen. Der Wert kann in 34ger Schritten geändert werden und wird vor der Übertragung um 34 geteilt.
+
+Danke nochmal, ich hoffe ich lenke dich nicht zu sehr von der Arbeit
+
+Gruß
+
+Roman
+
+
+
+### comment: MarkusB
+##################################################
+
+Ja genau, die Belichtungszeit im Sensor kann nur mit der Granularität von einer 'Row integration time' eingestellt werden. Mit den Standardeinstellungen für Bildbreite und horizontal blank entspricht diese ca. 34 us.
+
+
+

@@ -1,0 +1,23 @@
+title: GPIO polarity problem 
+
+Hello
+
+I use GPIO_OUT1 to activate a sound alarm and it seems that the load of the GPIO module sets the polarity to 1. 
+Is it possible to change this configuration of the GPIO module?
+
+Thanks
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+Yes, check out OscGpioSetupPolarity in the GPIO module documentation [[Oscar Software Framework Manual/General Purpose Input Output Module|here]].
+
+Kind regards
+
+Markus
+
+
+

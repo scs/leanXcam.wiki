@@ -1,0 +1,28 @@
+title: Shared Folders - Installation Sun Virtual Box
+
+Im "VirtualBox Installation Guide.html" auf der Webseite wird beschrieben, wie man gemeinsame Ordner anlegen kann ("Creating Shared Folders")
+
+Ich habe die Schritte dort ausgeführt, weiss jetzt aber nicht wo im Host-Betriebssystem dieser Ordner wieder zu finden ist. Ich habe das Filesystem abgesucht, kann aber kein gleichnamigen Ordner finden. Kann mir jemand den Pfad dazu angeben?
+
+Danke
+
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo und willkommen
+
+Soweit ich das im Kopf habe, überlässt der "VirtualBox Installation Guide" dem Benutzer, einen geeigneten Ort für die Shared Folders im Host-Filesystem auszuwählen. Nur der Name der Ordner muss "VirtualBox-Share" respektive "tftp-root" sein. Man kann den Pfad jedoch nachschauen indem man bei ausgeschalteter virtueller Maschine in VirtualBox  auf Machine->Settings->Shared Folders kuckt. Bei mir ist das z.Bsp. C:\Oscar\VirtualBox-Share.
+
+Ich hoffe das hilft. Viel Spass beim Rumspielen.
+
+P.S.: Wo hast du den "VirtualBox Installation Guide" auf der Webseite gefunden, ich dachte den gäbs bis jetzt nur auf der mitgelieferten DVD (wo ja auch das Image der virtuellen Maschine mit der Entwicklungsumgebung ist)?
+
+
+
+
+

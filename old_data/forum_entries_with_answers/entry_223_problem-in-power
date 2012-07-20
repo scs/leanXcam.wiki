@@ -1,0 +1,28 @@
+title: problem in power
+
+hello all,
+in our leanXcam when we run alwayes it's power cutoff almost after 5 min ..why?? it's normal or what?and aslo the movment of the vedio is slow and not notice the fast movment in the face of the camera,,also it's normal or what?
+
+
+### comment: MarkusB
+##################################################
+
+Hello
+
+If the Ethernet cable of the camera is not plugged in while it is started, it will enter fallback mode and reboot automatically after 10 minutes. [[Users Guide/Using uClinux#Boot procedure of µClinux]] describes this process and how to prevent this from happening if you would like leanXcam to use without Ethernet.
+
+When talking about a slow video feed I assume you are referring to the web-view GUI in the browser. Since this is using simple web technology and is only intended for still images, this is the wrong application if you would like to see a fast video stream. For this I would recommend leanXstream.
+
+Regards
+
+Markus
+
+
+
+### comment: rosha
+##################################################
+
+tank you very much :)
+
+
+

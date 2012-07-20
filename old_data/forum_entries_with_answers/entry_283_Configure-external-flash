@@ -1,0 +1,45 @@
+title: Configure external flash
+
+Hi, Markus!
+
+Is it possible to configure the following behavior with external flash:
+- delay between trigger to external flash and the moment when the camera start to capture (it can take some time for powerful flash to warm up);
+- invert trigger signal.
+
+I see the methods OscGpioConfigSensorLedOut() and OscCamConfigSensorLedOut() but there is nothing about the delay.
+
+May be it's not possible with the Framework but you know a way how to configure this behavior with low-level programming?
+
+Best regards,
+Andrey
+
+
+### comment: MarkusB
+##################################################
+
+Hi Andrey
+
+No, unfortunately inserting a delay is not easily possible as the signal responsible for triggering the flash is coming directly from the CMOS sensor and which does not support control over its timing behavior. Its polarity can be inverted by changing bit1 of register 0x1B with OscCamSetRegisterValue(), though.
+
+Shouldn't the flash warm up beforehand and only have to release its stored energy on assertion of the trigger signal?
+
+If you have a relatively long exposure time you may also be able to program a manual, less precise trigger in software with one of the GPIOs.
+
+Kind regards
+
+Markus
+
+
+
+### comment: jandr
+##################################################
+
+Thanks, Markus for your fast reply.
+
+I think, information about inverting will be helpful.
+
+Kind regards,
+Andrey
+
+
+

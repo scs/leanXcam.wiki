@@ -1,0 +1,51 @@
+title: control gpio outputs
+
+Hi,
+
+somehow i can't get those digital outputs to work properly. 
+The gpio module is loaded, the header included so these functions should do the trick or am i misunderstanding something here?
+
+//configure GPIO 
+
+OscGpioSetupPolarity(GPIO_OUT1, FALSE);
+
+OscGpioWrite(GPIO_OUT1, FALSE);
+
+//set GPIO
+
+OscGpioWrite(GPIO_OUT1, TRUE);
+
+Jumper J602 is used to connet the I/O GND to System GND btw. 
+Result: no compilation errors but also no output...
+
+
+Best regards,
+
+Tobias
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Tobias
+
+I think the problem is that you need an external pull-up resistor to see anything on the outputs. The outputs are optically isolated and only open and close the connection from the corresponding output to I/O ground (which in your case is equivalent to system ground). This allows to be compatible with all kinds of output voltages. So just mount a pull-up resistor to the supply voltage of your external circuit, and you should see something. I would also recommend to connect I/O ground to prevent problems when the two circuits are at different potentials.
+
+See the [[http://download.origo.ethz.ch/leanxcam/875/Hardware_Manual.pdf Hardware Manual]] for more information on the subject.
+
+Kind regards
+
+Markus
+
+
+
+### comment: schuere
+##################################################
+
+Sorry for the late reply but thanks to Markus the problem was solved!
+
+
+
+
+

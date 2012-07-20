@@ -1,0 +1,15 @@
+title: High-speed camera
+
+Anyone, try to use the leanXcam for high-speed ball tracking application?  I am considering using this platform to track tennis ball movements on the court.
+-sanjay
+
+
+
+### comment: baettig
+##################################################
+
+Not that I know of. But it's an interesting application. You can get 60FPS max out of the camera. Is that enough? If you reduce your ROI, you could get even more FPS. 
+
+
+
+

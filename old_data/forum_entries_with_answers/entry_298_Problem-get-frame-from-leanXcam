@@ -1,0 +1,161 @@
+title: Problem get frame from leanXcam
+
+I wrote a function that takes a frame and sends it. It often happens that after the first acquisition that returns an image is not perfect and the subsequent acquisition stops. In particular, checking the output of the program on cam through ssh after statement
+
+printf("Istruzione trigger eseguita\n");
+
+ssh connection is automatically closed. If I try to contact the cam does not work with ssh and ping.
+
+Can anyone help me?Thanks
+
+<code>
+
+		//Imposto il frame dichiarato come frame di registrazione
+		err = OscCamSetFrameBuffer(0, 752*480, frameBuffer, TRUE);
+
+		if(err == SUCCESS)
+		{
+			printf("Frame buffer set\n");
+			//Acquisizione immagine
+			err = OscCamSetupCapture(0);
+			
+			if(err == SUCCESS)
+			{
+				printf("Capture setup done\n");
+				err = OscGpioTriggerImage();
+				printf("Istruzione trigger eseguita\n");
+				usleep(2000);
+				printf("GpioTrigger successful");		
+				//Lettura immagine
+				err = OscCamReadPicture(0, (void*) &rawPic.data, 0, 0);
+			
+				//Verifico che l'operazione di acquisizione del frame sia andata a buon fine
+				if(err != SUCCESS)
+				{	
+					printf("Picture Read error\n");	
+
+					error.errCode = ERR_SENS_CAPTUREFAIL;
+
+					sprintf(error.errDescription, "wPeopleCounter_sensor;ProcessMsgGetFrame;ERR_SENS_CAPTUREFAIL");	
+					memcpy(rplyMsg.header.id_sender, adminConfig.serialNumberCam, 64);
+
+					rplyMsg.header.id_class = CLASS_CAM;			
+					rplyMsg.header.msg_code     = RPL_ERROR;
+					rplyMsg.header.payload_size = sizeof(error);
+
+					memcpy(&rplyMsg.payload, &error, rplyMsg.header.payload_size);
+
+					SendMsg(sock, &rplyMsg);
+				}
+				else
+				{
+	
+					memcpy(FrameInfo.id_Cam, adminConfig.serialNumberCam, 64);
+					memcpy(FrameInfo.id_Controller, adminConfig.serialNumberController, 64);
+		
+					FrameInfo.frameSize   = 752*480;
+
+					//Messaggio di risposta da inviare al wPeopleCounter_sensor
+					memcpy(rplyMsg.header.id_sender, adminConfig.serialNumberCam, 64);
+					rplyMsg.header.id_class = CLASS_CAM;			
+					rplyMsg.header.msg_code     = RPL_FRAMERAW;
+					rplyMsg.header.payload_size = sizeof(FrameInfo);
+	
+					memcpy(&rplyMsg.payload, &FrameInfo, rplyMsg.header.payload_size);
+
+					//Invio messaggio di risposta con le informayioni sul frame
+					SendMsg(sock, &rplyMsg);
+
+					//Invio frame
+					SendRawData(sock, 752*480, (char*)frameBuffer);
+				}
+				
+				
+			}
+		}	
+	</code>
+
+
+### comment: MarkusB
+##################################################
+
+Hello and welcome
+
+Can you please try to move the usleep(2000); instruction to be between OscCamReadPicture() and OscCamTriggerImage(). So either move it above OscCamTriggerImage() or to the end of the loop. The CMOS sensor ignores the trigger if a new image is triggered immediately after reading out the last one.
+
+Kind regards
+
+Markus
+
+
+
+### comment: kid17
+##################################################
+
+Thanks for your reply.
+
+
+Yesterday I tried to insert usleep(10000) after printf("Capture setup done\n"); but does not work.
+So I modified the code, making a non-blocking read and I realized that often fails to capture the first time!
+Now I have no problem, but as ever fail with blocking read?
+
+<code>
+err = OscCamSetupCapture(0);
+			
+			if(err == SUCCESS)
+			{
+				printf("Capture setup done\n");
+				//usleep(10000);
+				#if defined(OSC_TARGET)
+				err = OscGpioTriggerImage();
+				if(err == SUCCESS)printf("Istruzione trigger eseguita\n");
+				else printf("Istruzione trigger ERRORE\n");
+				#endif
+				
+				printf("Puntatore istruzione read %d\n",rawPic);
+
+				usleep(2000);
+
+				//Lettura immagine
+				int i=0;
+				while(i<10)
+				{
+					err = OscCamReadPicture(0, &rawPic,0,30);
+					if (err==SUCCESS) break;
+					i++;
+					printf("lettura fallita %d\n",i);
+				}
+</code>		
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello 
+
+Can you please move the sleep to the end of the loop? The normal order which always works is:
+
+ while(forever)
+ {
+  SetupCapture()
+  TriggerImage()
+  ReadPicture()
+  { Sleep or work on picture }
+ }
+
+I may have formulated it badly in my first post. The non-blocking read should not be necessary - just if you want to do some other work while waiting for the picture to finish capturing.
+
+Kind regards
+
+Markus
+
+
+
+### comment: kid17
+##################################################
+
+I tried to use the command at the beginning and at the end of loop but rarely stops the same.
+
+
+

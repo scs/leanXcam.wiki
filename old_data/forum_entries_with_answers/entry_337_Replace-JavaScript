@@ -1,0 +1,276 @@
+title: Replace JavaScript
+
+Hallo
+
+Es handelt sich um folgendes... Ich verarbeite Bilder der leanXCam in einem Java Program. das Bild hol ich über FTP von der Kamera.
+Zurzeit macht das javascript der standard webseiter der kamera die bilder. es wäre aber toll wenn mein programm über ein embedded system laufen könnte... und da kann ich keine browser mit dem JS laufen lassen.
+
+Hab mich ma n bissle ins tutorial eingelesen und die programme bmp.c und cam.c gesehen. ich würde gerne diese beiden kombinieren. d.h. alle 500ms ein bild auf die kamera speichern. eigentlich das selbe wie sonst das JS macht.
+
+Nun hab ich aber im sdk die Datei cam.c nicht gefunden, nur die bmp.c
+Hinzu kommt, dass ich noch nie C programmiert habe :D
+Gibt es vill schon ein programm, welches diese funktion ausführt? oder kann ich zumindest irgendwo die cam.c datei runteladen?
+
+greez evul
+
+
+### comment: MarkusB
+##################################################
+
+Hallo evul
+
+Hmm, das sollte eigentlich nicht so schwierig sein. Am einfachsten ist vielleicht, wenn du dir das Beispielprogramm 'basic-template' von der [http://leanxcam.origo.ethz.ch/wiki/downloads Download-Seite] herunterlädst, und einfach in process_frame.c den Code für das Herausschreiben des Bildes als BMP einfügst.
+
+Um Bilder schneller zu übertragen, kann ich die Community-App '[http://leanxcam.origo.ethz.ch/wiki/applications#leanXstream_-_A_simple_image_storing_and_video_streaming_server leanXstream]' empfehlen, bei welcher du direkt auf einen TCP-Port auf der Kamera verbinden und Bilder abholen kannst.
+
+Ich hoffe damit weitergeholfen zu haben.
+
+Gruss 
+
+Markus
+
+
+
+### comment: evul
+##################################################
+
+übers leanXxtream bin ich auch gestolpert. dachte mir das könnte sowas sein^^
+kann ich das dann so nach Anleitung, die auf der Seite ist, auf die kamera laden und mit run.sh beim booten der kamera starten? will ja nich jedesmal von der virtualbox den befehl zum .writebmp schreiben :)
+n .bmp auf die kamera schreiben ist ausreichend, brauche nicht dauernd en neues bild... daher kanns ruhig etwas langsamer sein.
+
+Habs konfiguriert mit dem ./configure... hab aber bei make ne fehlermeldung :S
+
+habs mit beiden versionen versucht vom leanXstream und dann auch mit dem neuen oscar... sind immer ander meldungen
+
+
+danke schonma für die hilfe :)
+
+greez evul
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo
+
+Wenn du leanXcam benutzt, würde ich writebmp gar nicht verwenden, sonder einfach direkt aus dem Java per TCP auf den Socket verbinden, um die Bilder abzuholen. Somit muss auf der Kamera nur im Autostart das run.sh von leanXstream ausgeführt werden.
+
+ Habs konfiguriert mit dem ./configure... hab aber bei make ne fehlermeldung :S
+
+Da kann ich leider nur weiterhelfen, wenn ich die Fehlermeldung sehe. ;-)
+
+Ansonsten probier mal mit basic-template, was ich im letzten Post beschrieben habe.
+
+Gruss
+
+Markus
+
+
+
+### comment: evul
+##################################################
+
+basic.template hilft mir momentan nicht viel. ich habe keinerlei erfahrung mit C.
+
+Wir konnten nun ein "make" durchführen. Leider ist die anleitung falsch. Die dateinamen stimmen nicht überein.
+
+scp leanXstream_target root@192.168.1.10:.  ..... diese Datei existiert nicht
+Haven nun scp writebmps_target root@192.168.1.10:. gemacht... in annahme das dies  das programm ist.
+
+Wie starte ich nun das Programm?
+nc 192.168.1.10 8111 | ./writebmps  Von wo aus muss ich diesen befehl eingeben und wo wird das Bild gespeichert?
+All das ist leider in der Anleitung nicht enthalten :S
+Kannst du uns da weiter helfen?
+
+Ein weiterer ansatz wäre die TCP methode... konnte aber kein beispiel für den zugriff mit java auf eine IP kamera finden....
+
+Gibt es eine beschreibung, was das ./app macht? JavaScript scheint damit zu interagieren. Momentan wird das JS nach Hinweisen durchsucht.
+Kannst du uns sagen, wo das Bild vom JavaScript her kommt?
+
+Haben auch OpenCV in betracht gezogen... kann aber nicht auf der Kamera installiert werden aus technischen Gründen der Kamera.
+
+Ich weiss, es sind viele Fragen... wir probieren jede Möglichkeit die wir finden aus... aber es mangelt meist am Fachwissen.
+
+Danke für deine Hilfe
+
+greets evul
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo
+
+Die Anleitung ist korrekt. Sowohl write_bmps als auch nc (netcat) sollten auf dem PC, nicht auf der Kamera ausgeführt werden. Mein Vorschlag war, diese beiden gar nicht zu benutzen sondern direkt aus deinem Java auf die Kamera zu verbinden und von dort den rohen Datenstrom abzuholen.
+
+Gruss
+
+Markus
+
+
+
+### comment: evul
+##################################################
+
+Chokay.
+
+Dann versuchen wirs mal mit TCP verbindung.
+Hättest du eventuell einen konkreten Vorschlag oder vill sogar ein Beispiel, wie das Funktioniert?
+Die suche nach "IP-Webcam Java" erbringt keine brauchbaren ergebnisse :S
+Wäre schön wenn diese letzte Hürde überwunden werden könnte.
+
+Würde aber dennoch gerne das leanXstream zum funktionieren bringen. Könnte vielleicht bei späteren Projekten hilfreich sein.
+Konnten ein Make durchführen um Ordner von leanXstream ohne Fehler.
+
+Im Ordner von leanXstream gebe ich "scp leanXstream_target root@192.168.1.10:." ein im Terminal.
+Erhalte  " No such file or directory" . Habe auch im Ordner keine datei namens leanXstream_target.
+Was kann ich unternehmen?
+
+greez evul
+
+
+
+### comment: MarkusB
+##################################################
+
+Das leanXstream_target sollte schon da sein. Bist du sicher, dass 'make' geklappt hat?
+
+Mache mal:
+
+ make clean
+ make
+
+Irgendwann müsste es heissen "Target executable done." und leanXstream_target sollte auftauchen.
+
+Gruss
+
+Markus
+
+
+
+### comment: nyron
+##################################################
+
+Hallo Markus,
+
+Haben es mit dem make clean Befehl probiert, hat allerings auch nur den Error 1 ausgespuckt.
+versucht wurde es mit dem leanXstream2.0
+
+Hier die Kommandozeile mit dem installierten oscar Framework des SDK:
+
+root@oscar:/home/oscar/Desktop/leanXstream# ./configure<br>
+Is the Oscar Framework already in the folder ./oscar? (y/n) [n]: <br>
+Enter the path to the Oscar Framework. [../oscar]: /home/oscar/oscar<br>
+Enter the IP Address of the target device. [192.168.1.10]: <br>
+Do you want to enable debugging symbols? (y/n) [y]: <br>
+Do you want to enable IO simulation on the target? (y/n) [n]: <br>
+Select the board you are using (Mesa-SR4k/leanXcam/indXcam). [leanXcam]: <br>
+make[3]: Nothing to be done for `reconfigure'.<br>
+root@oscar:/home/oscar/Desktop/leanXstream# make clean<br>
+rm -rf build *.gdb app_host writebmps/writebmps_host app_target writebmps/writebmps_target leanXstream.app<br>
+root@oscar:/home/oscar/Desktop/leanXstream# make<br>
+gcc -c -std=gnu99 -Wall -Ioscar/include -DOSC_HOST -g -MD leanXip.c -o build/leanXip_host.o<br>
+gcc -c -std=gnu99 -Wall -Ioscar/include -DOSC_HOST -g -MD leanXmain.c -o build/leanXmain_host.o<br>
+gcc -c -std=gnu99 -Wall -Ioscar/include -DOSC_HOST -g -MD leanXtools.c -o build/leanXtools_host.o<br>
+gcc -fPIC -o app_host build/leanXip_host.o build/leanXmain_host.o build/leanXtools_host.o oscar/library/libosc_host_dbg.a -lm<br>
+build/leanXmain_host.o:(.data+0x14): undefined reference to `OscModule_jpg'<br>
+collect2: ld returned 1 exit status<br>
+make: *** [app_host] Error 1<br>
+
+
+hier nochmal mit dem neusten oscar:
+
+root@oscar:/home/oscar/Desktop/leanXstream# ./configure<br>
+Is the Oscar Framework already in the folder ./oscar? (y/n) [n]: <br>
+Enter the path to the Oscar Framework. [/home/oscar/new_oscar]: <br>
+Enter the IP Address of the target device. [192.168.1.10]: <br>
+Do you want to enable debugging symbols? (y/n) [y]: <br>
+Do you want to enable IO simulation on the target? (y/n) [n]: <br>
+Select the board you are using (Mesa-SR4k/leanXradio/leanXcam/indXcam). [leanXcam]: <br>
+make[3]: Nothing to be done for `reconfigure'.<br>
+root@oscar:/home/oscar/Desktop/leanXstream# make clean<br>
+rm -rf build *.gdb app_host writebmps/writebmps_host app_target writebmps/writebmps_target leanXstream.app<br>
+root@oscar:/home/oscar/Desktop/leanXstream# make<br>
+gcc -c -std=gnu99 -Wall -Ioscar/include -DOSC_HOST -g -MD leanXip.c -o build/leanXip_host.o<br>
+gcc -c -std=gnu99 -Wall -Ioscar/include -DOSC_HOST -g -MD leanXmain.c -o build/leanXmain_host.o<br>
+gcc -c -std=gnu99 -Wall -Ioscar/include -DOSC_HOST -g -MD leanXtools.c -o build/leanXtools_host.o<br>
+gcc -fPIC -o app_host build/leanXip_host.o build/leanXmain_host.o build/leanXtools_host.o oscar/library/libosc_host_dbg.a -lm<br>
+gcc -c -std=gnu99 -Wall -Ioscar/include -DOSC_HOST -g -MD writebmps/writebmps.c -o build/writebmps/writebmps_host.o<br>
+gcc -fPIC -o writebmps/writebmps_host build/writebmps/writebmps_host.o oscar/library/libosc_host_dbg.a -lm<br>
+bfin-uclinux-gcc -c -std=gnu99 -Wall -Ioscar/include -DOSC_TARGET -ggdb3 -MD leanXip.c -o build/leanXip_target.o<br>
+/bin/bash: bfin-uclinux-gcc: command not found<br>
+make: *** [build/leanXip_target.o] Error 127<br>
+
+
+btw bin ich mit evul in der selben Gruppe...
+
+Gruss
+nyron
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo
+
+Der Fehler mit dem neuesten oscar ist einfach zu erklären: Make findet den Crosscompiler (bfin-uclinux-gcc) gar nicht, hat also das Gefühl, er sei gar nicht installiert. Dies ist höchstwahrscheinlich, weil ihr den Befehl unter dem Administrator-Benutzer 'root' ausführt, anstatt sich unter 'oscar' einzuloggen. Probiert es doch mal mit dem Benutzer 'oscar', dann wird es wahrscheinlich besser klappen.
+
+Noch ein Hinweis: Da ihr nun schon Veränderungen mit dem Benutzer 'root' gemacht habt, gibt es höchstwahrscheinlich Dateien, welche ihr mit dem normalen Benutzer 'oscar' nicht mehr löschen oder überschreiben könnt. Ich würde euch daher anraten, leanXstream und oscar noch einmal zu entpacken und von vorne zu beginnen.
+
+Mit bestem Gruss
+
+Markus
+
+
+
+### comment: evul
+##################################################
+
+Ahh^^
+
+Ok, wir werden mal das SDK neu von der CD laden und ganz von vorne beginnen. Wir haben da schon ziemlich gewütet...
+Danke für die Hilfe.
+
+
+
+### comment: nyron
+##################################################
+
+Hallo,
+
+Das wäre das make wenn ich es als oscar ausführe... Die Rechte hat oscar um die Befehle "./configure" und "make" auszuführen... allerdings habe ich hier weder eine Bestätigung das alles erledigt ist, noch einen Error... 
+
+Is the Oscar Framework already in the folder ./oscar? (y/n) [n]: <br>
+Enter the path to the Oscar Framework. [/home/oscar/Desktop/oscar-2.1]: <br>
+Enter the IP Address of the target device. [192.168.1.10]: <br>
+Do you want to enable debugging symbols? (y/n) [y]: <br>
+Do you want to enable IO simulation on the target? (y/n) [n]: <br>
+Select the board you are using (Mesa-SR4k/leanXradio/leanXcam/indXcam). [leanXcam]: <br>
+make[3]: Nothing to be done for `reconfigure'.<br>
+oscar@oscar:~/Desktop/leanXstream$ make<br>
+gcc -c -std=gnu99 -Wall -Ioscar/include -DOSC_HOST -g -MD leanXip.c -o build/leanXip_host.o<br>
+gcc -c -std=gnu99 -Wall -Ioscar/include -DOSC_HOST -g -MD leanXmain.c -o build/leanXmain_host.o<br>
+gcc -c -std=gnu99 -Wall -Ioscar/include -DOSC_HOST -g -MD leanXtools.c -o build/leanXtools_host.o<br>
+gcc -fPIC -o app_host build/leanXip_host.o build/leanXmain_host.o build/leanXtools_host.o oscar/library/libosc_host_dbg.a -lm<br>
+gcc -c -std=gnu99 -Wall -Ioscar/include -DOSC_HOST -g -MD writebmps/writebmps.c -o build/writebmps/writebmps_host.o<br>
+gcc -fPIC -o writebmps/writebmps_host build/writebmps/writebmps_host.o oscar/library/libosc_host_dbg.a -lm<br>
+bfin-uclinux-gcc -c -std=gnu99 -Wall -Ioscar/include -DOSC_TARGET -ggdb3 -MD leanXip.c -o build/leanXip_target.o<br>
+bfin-uclinux-gcc -c -std=gnu99 -Wall -Ioscar/include -DOSC_TARGET -ggdb3 -MD leanXmain.c -o build/leanXmain_target.o<br>
+bfin-uclinux-gcc -c -std=gnu99 -Wall -Ioscar/include -DOSC_TARGET -ggdb3 -MD leanXtools.c -o build/leanXtools_target.o<br>
+bfin-uclinux-gcc -elf2flt="-s 1048576" -o app_target build/leanXip_target.o build/leanXmain_target.o build/leanXtools_target.o oscar/library<br>/libosc_target_dbg.a -lm -lbfdsp<br>
+bfin-uclinux-gcc -c -std=gnu99 -Wall -Ioscar/include -DOSC_TARGET -ggdb3 -MD writebmps/writebmps.c -o build/writebmps/writebmps_target.o<br>
+bfin-uclinux-gcc -elf2flt="-s 1048576" -o writebmps/writebmps_target build/writebmps/writebmps_target.o oscar/library/libosc_target_dbg.a -lm -lbfdsp<br>
+
+
+
+### comment: MarkusB
+##################################################
+
+Kein Fehler heisst, es hat geklappt. Oder wo ist das Problem?
+
+
+

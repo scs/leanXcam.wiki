@@ -1,0 +1,217 @@
+title: OscVisVectorDebayerGrey problem
+
+Hi,
+
+I'm developing an application for LeanXCam with Oscar Framework v1.3-p1 and I'm unable to link OscVisVectorDebayerGrey. The compiler complains that it is not possible to link non-fdpic object with fdpic executable when linking vector_debayer_grey_target_target_sim.o
+
+I've tried with both libosc_target.a and libosc_target_sim.a. 
+
+Here's my command line to compile a file...
+bfin-linux-uclibc-g++ -DOSC_TARGET -I/usr/local/include/opencv -I../Oscar_v1.3-p1/include -I./include -O3 -Wall -c -fmessage-length=0 -mcpu=bf537-0.3 -MMD -MP -MF"src/processcount.d" -MT"src/processcount.d" -o"src/processcount.o" "../src/processcount.cpp"
+
+... and to link the hole project:
+bfin-linux-uclibc-g++ -L/usr/local/lib -L"./libProcessCount/Release" -mcpu=bf537-0.3 -o"processcount" ./src/config.o ./src/configFile.o ./src/log.o ./src/processcount.o ./src/record.o -lhighgui -lcv -lcxcore -lpthread -ldl ../lib/libosc_target.a
+
+It works great with OscVisDebayerGreyscaleHalfSize. Could anyone help?
+
+Thanks in advance,
+Diego.
+
+
+### comment: MarkusB
+##################################################
+
+Hi Diego
+
+I assume the problem is that you're using bfin-linux-uclibc-xxx instead of bfin-uclinux-xxx. The toolchain release notes have the following statement about this:
+
+ bfin-uclinux is used for FLAT binary format. bfin-linux-uclibc is used for ELF FD-PIC binary format.
+
+And consequently the linker refuses to link a library that has been compiled for a different binary format. Replace the cross-compiler prefix and you should be fine.
+
+Regards
+
+Markus
+
+P.S.: I'm on vacation the next few weeks.
+
+
+
+### comment: diego_invisys
+##################################################
+
+Markus,
+
+thank you for your reply.
+
+I was unable to build OpenCV with bfin-uclinux. It just worked with bfin-linux-uclibc and now I can't use bfin-uclinux to compile the project. I've checked Oscar Makefiles and the library libosc_target.a have been built with bfin-linux-uclibc, so I don't understand why it doesn't work, since all other functions are ok!
+
+EDIT: i've changed the makefile to meet my needs (bfin-uclinux-* to bfin-linux-uclibc-*)
+
+The code looks like this:
+
+static uint8 frameBufferRAW[OSC_CAM_MAX_IMAGE_WIDTH * OSC_CAM_MAX_IMAGE_HEIGHT];
+
+static uint8 frameBufferGRAY[(OSC_CAM_MAX_IMAGE_WIDTH / 2) * (OSC_CAM_MAX_IMAGE_HEIGHT / 2)];
+
+struct OSC_PICTURE rawPic, grayPic;
+
+
+rawPic.width = OSC_CAM_MAX_IMAGE_WIDTH;
+
+rawPic.height = OSC_CAM_MAX_IMAGE_HEIGHT;
+
+grayPic.data = frameBufferGRAY;
+
+
+// Take a picture
+
+OscCamSetupCapture( 0 );
+
+OscGpioTriggerImage();
+
+OscCamReadPicture( 0, (uint8**) (&(rawPic.data)), 0, 0 );
+
+//
+
+
+//-----BOTH ARE NOT WORKING!!-----
+
+//OscVisVectorDebayerGrey( &rawPic, &grayPic );
+
+//OscVisFastDebayerGrey( &rawPic, &grayPic );
+
+
+
+//IT WORKS!!
+
+OscCamGetBayerOrder( &enBayerOrder, 0, 0 );
+
+OscVisDebayerGreyscaleHalfSize( (uint8*) (rawPic.data), rawPic.width, rawPic.height, enBayerOrder, (uint8*) (grayPic.data) ); 
+
+
+
+Diego.
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Diego
+
+>> I've checked Oscar Makefiles and the library libosc_target.a have been built with bfin-linux-uclibc
+
+This is not correct imo. The Oscar framework is compiled with bfin-uclinux-xxx functions exclusively.
+
+What is the reason why the OpenCV library does not compile with bfin-uclinux-xxx? I know we were able to compile and use OpenCV together with the framework, I don't know the details of how it was done though. If you like I can make some inquiries as to which compiler was used or if there are any tricks.
+
+Regards,
+
+Markus
+
+
+
+### comment: diego_invisys
+##################################################
+
+Hi Markus,
+
+OpenCV was unable to find 'dlfcn' when using bfin-uclinux as host during cross compile. It just worked with bfin-linux-uclibc. Here's my ./configure:
+
+./configure --host=bfin-uclinux --without-gtk --without-highgui --without-v4l --without-carbon  --without-quicktime --without-1394libs --without-ffmpeg --without-python --without-swig --enable-static --disable-shared
+
+And I got this:
+
+checking dlfcn.h usability... no
+checking dlfcn.h presence... no
+checking for dlfcn.h... no
+
+Then, during 'make'...
+
+cxswitcher.cpp: In function 'int icvUpdatePluginFuncTab(CvPluginFuncInfo*)':
+cxswitcher.cpp:437: error: 'dlsym' was not declared in this scope
+cxswitcher.cpp: In function 'int cvUseOptimized(int)':
+cxswitcher.cpp:580: error: 'dlclose' was not declared in this scope
+cxswitcher.cpp:599: error: 'RTLD_LAZY' was not declared in this scope
+cxswitcher.cpp:599: error: 'dlopen' was not declared in this scope
+
+I'd appreciate some tips :) 
+Why Oscar framework can't be compiled with bfin-linux-uclibc anyway?
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello
+
+Hm, I did not directly work on the OpenCV incorporation with the framework and am thus no expert. Apparently we use the following parameters to compile OpenCV
+
+ ./configure --host=bfin-uclinux --without-gtk --without-v4l --enable-static --without-swig --without-python --without-octave
+ make
+
+which are quite similar to yours. It is possible that you need to install additional development libraries in order to fix that dlfcn.h issue. On the other hand, why should it work with bfin-uclibc then?
+
+I did not say the Oscar framework could not be compiled with bfin-uclibc, just that we've alway used FLAT binaries and thus it uses bfin-uclinux by default. You are welcome to try and port it though. 
+
+Regards
+
+Markus
+
+
+
+### comment: diego_invisys
+##################################################
+
+Markus,
+
+thank you again for your promptly reply. I've posted this issue under blackfin toolchain forum and it seems that the only way to do this is using fdpic.
+
+https://blackfin.uclinux.org/gf/project/toolchain/forum/?_forum_action=ForumMessageBrowse&thread_id=35906&action=ForumBrowse&forum_id=44
+
+
+Now, to take advantage of OscVisVectorDebayerGrey optimization I'll have to port vector_debayer_grey_target.asm from FLAT to FDPIC, right? Is that the only way? If yes, how can I do this?
+
+I'm hopeless building OpenCV as FLAT...
+
+
+Diego.
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Diego
+
+I just had a closer look at the port of OpenCV that is working for us. The student working on this obviously ran into the same problem and solved it by commenting out all references to 'dl*' in cxswitcher.cpp. As I understand the purpose of this file after quickly scanning it, it is used to detect Intel processors and dynamically load the highly optimized libraries from Intel (called IPP) if applicable. Since our camera does not feature an Intel processor, it should be safe to dismiss this functionality. Some implications, if only worse performance, might be possible when compiling for the host though.
+
+I suggest you try the same approach. If you give me your contact information I can send you the relevant patch.
+
+If for some reason this is unacceptable for your project and you only need to port the vector_debayer_grey_target.asm file, this should not be a problem (I think). The code itself has no influence or dependency of the executable format it is compiled for. Just compile it with bfin-uclibc-asm and link it to your application.
+
+Good luck!
+
+Markus
+
+
+
+
+### comment: diego_invisys
+##################################################
+
+After a few changes in cxswitcher.cpp I finally made it work! Both OpenCV and Oscar Framework are running as FLAT now. 
+
+After reading http://docs.blackfin.uclinux.org/doku.php?id=simple_hello_world_application_example_asm I was pretty sure that I'd have to convert vector_debayer_grey_target.asm assembly code from FLAT to FDPIC, but you suggested building it with bfin-uclibc-asm, right?. Well, I have only the toolchain installed here (bfin-linux-uclibc-* and bfin-uclinux-*, there is no bfin-uclibc-*) so I couldn't test it, but if it is that simple, it would be nice if the Framework was distributed in both versions (FLAT and FDPIC).
+
+Thank you for help. I really appreciate all you've done.
+
+Regards,
+Diego.
+
+
+

@@ -1,0 +1,33 @@
+title: Readout during exposure
+
+Hi,
+
+Is it possible to start readout image during the exposure?
+Mat be it's not possible with framework but is possible with sensor manipulation directly?
+
+Kind regards,
+Andrey
+
+
+### comment: jandr
+##################################################
+
+To be more specific I want to use sensor in Simultaneous Master Mode, not in Snapshot modes.
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+Yes, this is supported by the sensor. It actually is the default operating mode after powering it on, if I recall correctly. 
+
+Continuous capture unfortunately is not supported by the driver used and thus also not by the Oscar Framework.
+
+Kind regards
+
+Markus
+
+
+

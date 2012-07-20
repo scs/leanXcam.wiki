@@ -1,0 +1,106 @@
+title: DMA optimization
+
+Hi, Markus!
+
+I have a question regarding using of DMA.
+Is it possible to customize oscar framework application so that instead of read of whole picture to off-chip memory just make several small reads of regions using DMA, map it to L1 memory and process data from L1? Are there any examples for this scenario?
+May be I don't understand correctly how DMA works, and you can say what is possible and what is not.
+
+Best regards,
+Andrey
+
+
+
+
+### comment: sam
+##################################################
+
+Hi Andrey,
+
+we distinguish two DMA types:
+
+# PPI DMA. This DMA is used to transfer picture data from the image sensor (attached to the Blackfin PPI unit) to Memory. It is implemented as part of the Linux kernel driver for the leanXcam sensor. The transfered data size depends on the capture area configured in the sensor. The transfer and the area setting is controlled by the OSCAR CAM module.
+# Memory DMA. This DMA is a generic and highly configurable Memory to Memory DMA. It is controlled by the OSCAR DMA module. The Memory DMA can used for double buffering transfers in a slicing way. 
+
+Typically the PPI DMA is used to transfer the image as whole to the external memory. Further optimized processing may be done in L1 memory directely, while the two chained Memory DMAs are used to move in/out data from external memory in parallel.
+
+Best,
+-Sam
+
+
+
+
+### comment: jandr
+##################################################
+
+Sam! 
+
+Thank you for your explanation.
+
+So with memory DMA I can copy initial block of image to L1, then start to copy the second black and during this copy process the first block in L1.
+As I understand I need method OscDmaAddMove(1D or 2D). OscDmaSync is used in order to guarantee that DMA move is complete after the call of this method, isn't it?
+How many moves can be executed in parallel? And how to prepare these moves: as several chains or as several moves for one chain?
+And about OscDmaAdd2DMove: can I copy region, for example 16x16, from original image with one move? In this scenario parameter 'srcYModify' should be original image width, shouldn't it?
+
+Sorry for so many question, but I really want to understand how DMA works.
+
+Best regards,
+Andrey
+
+
+
+### comment: MarkusB
+##################################################
+
+Hey Andrey
+
+ So with memory DMA I can copy initial block of image to L1, then start to copy the second black and during this copy process the first block in L1. As I understand I need method OscDmaAddMove(1D or 2D).
+ OscDmaSync is used in order to guarantee that DMA move is complete after the call of this method, isn't it?
+
+Correct.
+
+ How many moves can be executed in parallel?
+
+Just the one. More moves in parallel don't make sense anyway, as they would all be competing for the same memory bandwidth.
+
+ And about OscDmaAdd2DMove: can I copy region, for example 16x16, from original image with one move?
+
+Correct.
+
+ In this scenario parameter 'srcYModify' should be original image width, shouldn't it?
+
+Almost - actually it should be (imageWidth - regionWidth).
+
+For more information about the 2D DMA on the Blackfin, please refer to [http://www.surveyor.com/blackfin/Blackfin-HRM.pdf the Blackfin Hardware Reference].
+
+Regards
+
+Markus
+
+
+
+### comment: jandr
+##################################################
+
+Good!
+
+One more question about the memory usage (not DMA though).
+As I've read there are four memory banks in SDRAM and it's better for performance to place frame buffers (in multibuffer schema)  in different banks.
+Is it possible with OSCAR framework to allocate memory for frame buffers in different memory banks?
+
+Best regards,
+Andrey
+
+
+
+### comment: MarkusB
+##################################################
+
+No, I'm afraid this is not easily possible as the operating system (uCLinux) is fully in charge of memory management. 
+
+Regards
+
+Markus
+
+
+

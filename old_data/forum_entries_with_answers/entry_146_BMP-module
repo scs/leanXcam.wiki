@@ -1,0 +1,109 @@
+title: BMP module
+
+Hi! 
+
+I've been doing some trials because I need to read a RGB image, but thoug everything is ok when reading when reading a graysacale image, when I try to read the image in RGB it just writes 1/3 of the image.. why can this happen?
+
+        struct OSC_PICTURE chro;
+	memset (&chro, 0, sizeof(struct OSC_PICTURE));
+	chro.width = OSC_CAM_MAX_IMAGE_WIDTH;
+	chro.height =  OSC_CAM_MAX_IMAGE_HEIGHT;
+	chro.type = OSC_PICTURE_BGR_24;
+
+        OscBmpRead(&chro, "chroma3.bmp");
+	
+	OscBmpWrite(&chro, "escenarioVirtual.bmp");
+
+Any ideas?
+
+Thanks!
+
+Amaia	
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Amaia
+
+Are you sure, that the image you are trying to load really is a color image? The BMP module does not make conversions from greyscale to color, it just supports reading/writing of color or greyscale images. The image type field in the OSC_PICTURE structure is not used in OscBmpRead in the current implementation, so the output will be greyscale format if the image you are loading is stored in greyscale.
+
+If that is not the problem, what do you mean by only 1/3 of the image being written? Do you see only the top third and the rest ist black, or is the whole image compacted to 1/3 the height and the rest is black/noise?
+
+Greetings
+
+Markus
+
+
+
+### comment: Amaiatxu
+##################################################
+
+Hi!
+
+Yes, I'm sure that what I'm loading is a 24 bit BRG image. And when I say that I can just seee 1/3 of the image, I mean that I see the top 2/3 of the image black, and 1/3 of the read image... In fact, that 1/3 of the image is the one that should appear there, but still there is missing the rest of the image.. In fact if I execute the program in the host those 2/3 are black, but if I do it in the camera it is black and noise... 
+
+I must say that I've also tried to read a RGB image taken by the camera but in the tutorial's program BMP, and it happens exactly the same...
+
+
+Thanks,
+
+Amaia
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Amaia
+
+I finally had time to reproduce your problem. You are correct, there is a bug in OscBmpRead that causes this behavior. I already fixed it in our development branch and the fix will be part of the next release. You could download the development branch from github (direct link: http://github.com/scs/oscar/zipball/master ), but since there are a lot of new features in there that probably are not 100% compatible with your current work, it might be smarter to just patch the offending line manually for now.
+
+For this, edit the file bmp/bmp.c in your oscar framework, navigate to the function OscBmpRead and change the loop:
+
+ for(row = 0; row < pPic->height; row++)
+ {
+      fread(&pData[row*pPic->width*colorDepth/8], colorDepth/8, rowLen, pPicFile);
+ }
+
+to
+
+ for(row = 0; row < pPic->height; row++)
+ {
+      fread(&pData[row*pPic->width*colorDepth/8], 1, rowLen, pPicFile);
+ }
+
+Yes,that's just one parameter of the fread command that was wrong. I hope this fixes your problem.
+
+Markus
+
+
+
+### comment: Amaiatxu
+##################################################
+
+Hello!
+
+I've done the change that you told me and now it works correctly.
+
+Thank you!!
+
+Amaia
+
+
+
+### comment: rosha
+##################################################
+
+i faced the same problem and I've done the change that you told to Amaia , but still the problem found and no change occured.. why?
+
+
+
+### comment: MarkusB
+##################################################
+
+Are you sure you recompiled Oscar and the offending application as well as redeployed it to the camera before checking the fix?
+
+
+

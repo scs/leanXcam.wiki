@@ -1,0 +1,24 @@
+title: problem with OscCamSetShutterWidth
+
+// Set AGC= automatic gain (bit 1)  and AEC= automatic exposure (bit 0)
+//Desactivo automatic exposure
+OscCamSetRegisterValue(REG_AEC_AGC_ENABLE, 0x2);
+OscCamSetShutterWidth(ShutterWidth);  //Microseconds
+
+I Disable auto exposure and call OscCamSetShutterWidth and works fine when the application is launched manually, but if the application is launched upon startup of the camera there is always the same exposure even if I change the exposure. 
+Any idea what could be the problem?
+Thanks
+
+
+### comment: cristafol
+##################################################
+
+OK, It is only the first frame. The reason is ( from the wiki tutorial):
+
+Because the camera sensor activates the new settings (shutter width, ...) after the next image has been taken, we need to capture a dummy frame
+
+Sorry
+ 
+
+
+

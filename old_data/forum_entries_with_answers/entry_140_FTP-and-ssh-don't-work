@@ -1,0 +1,190 @@
+title: FTP and ssh don't work
+
+Hi!
+
+I've updated the uClinux image, and now I just connect to the camera, but don't transfer files anyway. I can't connect either by ssh, so I have no way to transfer files... Ofcourse I've tried using FTP but nothing...
+Why is this happening?
+
+inetd.conf
+netview stream tcp wait root /bin/netviewd
+shell   stream tcp nowait root /bin/rshd
+ssh     stream tcp nowait root /bin/dropbear -i 2 > /dev/null
+telnet  stream tcp nowait root /bin/telnetd
+~
+
+as I can see here there's nothing about ftp...
+
+Thanks
+
+Amaia
+
+
+### comment: MarkusB
+##################################################
+
+Hi Amaia
+
+Does telnet work? Or did you read out inetd.conf over the serial port? Are you sure your network is configured correctly? Can you ping the camera or what do you mean with 'now I just connect to the camera'? Is the web server running?
+
+I think we need a little bit more information to be able to figure this out.
+
+Regards
+
+Markus
+
+
+
+### comment: Amaiatxu
+##################################################
+
+Hi!
+
+Yes, telnet and pinging work, and I'm quite sure that the network is correctly configured... And the web server is also running. It is like if it wasn't configured the FTP in the camera. I didn't do anything over the serial port...
+
+What kind of info do you need?
+
+alejarazu@alejarazu:~$ telnet 130.206.160.252
+Trying 130.206.160.252...
+Connected to 130.206.160.252.
+Escape character is '^]'.
+
+
+BusyBox v1.4.1 (2009-05-12 15:06:41 CEST) Built-in shell (msh)
+Enter 'help' for a list of built-in commands.
+
+root:/> exitConnection closed by foreign host.
+alejarazu@alejarazu:~$ ftp 130.206.160.252
+ftp: connect: Connection refused
+ftp> exit
+alejarazu@alejarazu:~$ ping 130.206.160.252
+PING 130.206.160.252 (130.206.160.252) 56(84) bytes of data.
+64 bytes from 130.206.160.252: icmp_seq=1 ttl=64 time=0.365 ms
+64 bytes from 130.206.160.252: icmp_seq=2 ttl=64 time=0.317 ms
+64 bytes from 130.206.160.252: icmp_seq=3 ttl=64 time=0.322 ms
+64 bytes from 130.206.160.252: icmp_seq=4 ttl=64 time=0.319 ms
+^C
+--- 130.206.160.252 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 2999ms
+rtt min/avg/max/mdev = 0.317/0.330/0.365/0.029 ms
+
+Thanks,
+
+Amaia
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Amaia
+
+I can reproduce your problem with FTP. So I asked around and it appears that in the Linux version currently available for download (v1.2) FTP is not activated. We apologize for the inconvenience and will release a fixed version as soon as possible (v1.2-p1). Please update to this version if you require FTP functionality.
+
+As for SSH, this definitely works with the current version and I don't know what might be wrong with your setup. Can you provide me with the error you're getting, please? Do you try to connect like this:
+ ssh root@<leanXcam-IP>
+or how do you do it? Did you change anything in your SSH setup (edit anything under ~/.ssh/)? Can you try a Windows client (like http://chiark.greenend.org.uk/~sgtatham/putty/ ) just to make sure that it is not your VirtualBox setup that is faulty?
+
+Markus
+
+
+
+### comment: Amaiatxu
+##################################################
+
+Hi Markus!
+
+As long as I'm aware, I haven't changed anything from the SSH configuration... All these problems came since I updated de uClinux to (v1.2). The error when trying SSH is:
+
+alejarazu@alejarazu:~$ ssh root@130.206.160.252
+
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+
+Someone could be eavesdropping on you right now (man-in-the-middle attack)!
+
+It is also possible that the RSA host key has just been changed.
+
+The fingerprint for the RSA key sent by the remote host is
+
+69:9e:2f:9b:00:d7:68:8b:d2:95:d4:c8:3e:27:d3:b6.
+
+Please contact your system administrator.
+
+Add correct host key in /home/alejarazu/.ssh/known_hosts to get rid of this message.
+
+Offending key in /home/alejarazu/.ssh/known_hosts:1
+
+RSA host key for 130.206.160.252 has changed and you have requested strict checking.
+
+Host key verification failed.
+
+alejarazu@alejarazu:~$ 
+
+
+When reading the documentation about SSH I saw that this error could happen when host key is incorrect, but I don't know where and how should I change things...
+
+Thanks a lot,
+
+Amaia
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Amaia
+
+This is not a problem of the camera, but that your host does not recognize the camera anymore because you updated the operating system. There are two ways to fix this:
+
+* Make your OS forget about what your camera used to look like before the update:
+ echo "" > ~/.ssh/known_hosts
+* Prevent checking of the identity of the camera (see http://leanxcam.origo.ethz.ch/wiki/Documentation_SSH_introduction)
+Add the following to ~/.ssh/config
+ Host 130.206.160.252
+    User root
+    StrictHostKeyChecking no
+
+Afterwards it should work.
+
+
+
+### comment: Amaiatxu
+##################################################
+
+Thanks Markus!
+
+By doing what you told me, ssh works!
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hey Amaia
+
+If you did not see it already, the new uClinux image was released and is available for download here: http://leanxcam.origo.ethz.ch/download/1230 . If you need FTP you can update your camera again and afterwards it should work.
+
+Good luck and have fun
+
+Markus
+
+
+
+### comment: Amaiatxu
+##################################################
+
+Hi Markus!
+
+I saw it last week, and install it. Now everything works properly! 
+
+Thanks a lot for all!
+
+Amaia
+
+
+

@@ -1,0 +1,33 @@
+title: web-view how to change the images size and UART settings 
+
+hi there ! 
+
+i have three questions about the "web-view example" ! 
+
+1) where is the argument to change the images size for example to 640 x 480
+2) where is the arguemnt or function to switch between color and grayscale picture ? 
+3) i want to set Baudrate to 57600 where can i do this for ever ? 
+
+
+thanks for your reply ! 
+
+Ertan 
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Ertan
+
+About your questions:
+# I assume you mean you want to restrict the area of interest. Have a look at the function OscCamSetAreaOfInterest in the [[Oscar Software Framework Manual/Camera Sensor Module|cam]] module of Oscar. Of course you will have to adapt the dimension parameters of all other functions depending on image size (for example the saving of the image to disk) as well.
+# I'm not sure what you mean. If you mean the switch between "Sensor image" and "Color image", the only difference is that the color image is debayered with the function OscVisDebayer(), while the other one is, well, the raw sensor data without demosaicing.
+# See the corresponding documentation [[Users Guide/Board connectivity#Serial interface (UART)|here]].
+
+Regards
+
+Markus
+
+
+

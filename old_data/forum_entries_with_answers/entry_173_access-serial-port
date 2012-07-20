@@ -1,0 +1,99 @@
+title: access serial port
+
+Hello everbody,
+
+For my current project i have to send and receive data over the serial interface of the leanxcam board. 
+
+To do that i want use the open, read and write unix commands.
+
+May anyone write a short c-example how to access the RS232 port of the board.
+
+Thanks
+Thomas
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello Thomas
+
+This could work about like this:
+
+ #include <sys/types.h>
+ #include <sys/stat.h>
+ #include <fcntl.h>
+ 
+ int file = 0;
+ int c = 0;
+ char dataOut[] = "Enter something please:\n";
+ char dataIn[256];
+ 
+ file = open("/dev/ttyBF0", O_RDWR);
+ write(file, dataOut, sizeof(dataOut));
+ while(1)
+  {
+    c = read(file, dataIn, sizeof(dataIn));
+    if(c > 0)
+      {
+ 	dataIn\[c\] = 0;
+ 	printf("%s\n", dataIn);
+      }
+  }
+ 
+ close(file);
+
+You should be aware that the serial port that is accessible on the board is also used as boot console by the Linux, so it will be spammed with garbled data while the camera boots. I hope this is no problem for your application.
+
+Regards
+
+Markus
+
+
+
+### comment: jthomas
+##################################################
+
+Thanks for your reply!
+
+Now i can read and write data via the serial port but i'm not able to set baudrate of the uart ic.
+
+//---------------------------------
+struct termios options;
+	
+// Get current terminal settings
+tcgetattr(fd, &options);
+
+// Configure input/output baud rate
+cfsetispeed(&options, B19200);
+cfsetospeed(&options, B19200);
+
+//set the terminal settings
+tcsetattr(fd, TCSAFLUSH, &options);
+//---------------------------------
+
+The above code has no effect. The baudrare is still at 115200.
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Thomas
+
+The problem is probably that the serial port is occupied as primary console by uClinux. You can disable this behavior by changing the boot arguments of the kernel:
+
+ root:> fw_setenv bootargs root=/dev/mtdblock0 rw console=none
+
+After a reboot you should have the serial port all to yourself and should also be able to change the baud rate.
+
+Regards
+
+Markus
+
+
+

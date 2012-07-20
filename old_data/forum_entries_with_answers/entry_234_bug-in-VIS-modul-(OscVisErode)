@@ -1,0 +1,41 @@
+title: bug in VIS-modul (OscVisErode)
+
+Hi,
+
+there might be a bug in OscVisErode():
+When decomposed STRELs or multiple runs are used, the result of the previous run should be copied to the temp buffer again, as described in the source code comments (file morpholopy.c; ll. 98-105):
+
+ /* if the kernel is decomposed, copy result to the temp buffer again */
+   if (nSubElements > 1)		
+     memcpy(pTempBuffer, pBinImgIn, sizeof(uint8)*width*height);	
+ }
+ /* if multiple erosions are demanded, copy result to the temp buffer again */
+ if (nRepetitions > 1)
+   memcpy(pTempBuffer, pBinImgIn, sizeof(uint8)*width*height);		
+
+Instead of copying the content of pBinImgIn, pBinImgOut has to be used to obtain the results of the previous calculation, as it is done in OscVisDilate() (see ll. 164-170).
+
+Currently, I am extending the provided erosion/dilation functions also for greyscale images. If you are interested, I can share those functions, as soon they are finished.
+BTW, do you use or can you recommend a test framework for OSCAR?
+
+Best regards,
+Kay-Uwe
+
+
+
+### comment: beat8
+##################################################
+
+Hi Kay-Uwe
+
+Thanks for the hint. That definitely looks like a bug. We will correct it for the next release.
+
+Yes it would be great if you shared those functions. As far as I know we don't use a test framework for OSCAR.
+
+Greetings
+
+Beat
+
+
+
+

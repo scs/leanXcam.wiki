@@ -1,0 +1,42 @@
+title: Imaging sensor on monochrome leanXcam
+
+I have the BW version of the leanXcam, and wanted to find out if there is a Bayer filter on the imaging sensor.  If the BW version has a MT9V032C12STC part, then I would guess yes, but if the part is instead the MT9V032C12STM, I would guess no.
+
+
+Thanks,
+MP
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+To my knowledge, the color version of the leanXcam features an MT9V032C12STC sensor WITH Bayer filter and the monochrome version (which you have) uses the MT9V032C12STM WITHOUT Bayer Filter. If it had a Bayer filter it would be a color camera.
+
+Regards
+
+Markus
+
+
+
+### comment: koolness
+##################################################
+
+Thanks much - do you know who maintains the leanXcam hardware manual?  The sensor difference deserves explicit mention in the HW manual in my opinion.
+
+
+Thanks,<br/>
+Milind
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Fixed. ;P
+
+
+

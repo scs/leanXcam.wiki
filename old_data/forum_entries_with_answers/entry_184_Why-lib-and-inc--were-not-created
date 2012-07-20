@@ -1,0 +1,205 @@
+title: Why lib and inc  were not created
+
+Hi,everybody
+Today I try to use the leanXalarm.I have do the step "make config" for the application and compiled the Oscar Software Framework.when I do the "make", the problem happened.In the terminal,the sreen showed 
+"make:*** No rule to make target 'inc/*.h' Needed by 'target'.stop".
+Then I found that the files, inc and lib, which are in the leanXalarm directory ,are red. The reason is that the files, staging/lib and staging/inc, which will be created when compiled the framework, don't exist.
+what's happening, I want to know. 
+Thank you for advance!
+luoanlin
+
+
+
+### comment: baettig
+##################################################
+
+Hi!
+
+LeanXalarm only works with Oscar V1.2. It's not ported to Oscar 2.0 yet.
+Just download Oscar V1.2, unpack it, configure and make it and then "make config" in leanXalarm again with the path of Oscar 1.2. This should work.
+
+Cheers,
+
+Reto
+
+
+
+### comment: luoanlin
+##################################################
+
+Hi,baetting!
+Thank you for your reply! I have not found the Oscar v1.2, instead I download the Oscar v1.3-p2. I don't know if it is useful.
+When I make the Oscar v1.3, the problem hanpened. The terminal shows:
+make -RL --no-print-directory -f Makefile_module host
+make[1]: Nothing to be done for `host'.
+make -RL --no-print-directory -C  bmp host
+Makefile:1: *** missing separator.  Stop.
+make: *** [bmp/host] Error 2
+I can not understand them. What can I do now?
+Thank you!
+luoanlin
+
+
+
+### comment: baettig
+##################################################
+
+Hi luoanlin
+
+I just downloaded Oscar 1.3-p2 and leanXalarm from the website and built everything which worked just fine. Here's what I did:
+
+ unzip scs-oscar-252ccf0.zip
+ mv scs-oscar-252ccf0  oscar1.3
+ tar -xzf leanXalarm.tgz
+ cd oscar1.3
+ ./configure   # Keep standard settings [leanXcam]
+ make
+ cd ../leanXalarm/
+ make config # framework path: ../oscar1.3/
+ make
+ make deploy
+ scp runapp.sh root@192.168.1.10:.
+
+Reboot the camera and enjoy...
+
+
+
+
+
+### comment: luoanlin
+##################################################
+
+Hi baeting!
+Thank you for your help! I can make the Oscarv1.3 now. I don't know why I can't make it before, I do it just as you do. 
+Now, I come across a problem again. when I run the ./display.sh, the screen shows:
+MPlayer 1.0rc2-4.2.3 (C) 2000-2007 MPlayer Team
+CPU: Intel(R) Core(TM)2 Duo CPU     T6500  @ 2.10GHz (Family: 6, Model: 23, Stepping: 10)
+CPUflags:  MMX: 1 MMX2: 1 3DNow: 0 3DNow2: 0 SSE: 1 SSE2: 1
+Compiled with runtime CPU detection.
+mplayer: could not connect to socket
+mplayer: No such file or directory
+Failed to open LIRC support. You will not be able to use your remote control.
+
+Playing -.
+Reading from stdin...
+(UNKNOWN) [192.168.1.10] 8111 (?) : Connection timed out
+rawvideo file format detected.
+xscreensaver_disable: Could not find XScreenSaver window.
+==========================================================================
+Opening video decoder: [raw] RAW Uncompressed Video
+VDec: vo config request - 376 x 240 (preferred colorspace: BGR 24-bit)
+VDec: using BGR 24-bit as output csp (no 0)
+Movie-Aspect is undefined - no prescaling applied.
+VO: [x11] 376x240 => 376x240 BGR 24-bit 
+[swscaler @ 0x89348f0]SwScaler: using unscaled bgr24 -> rgb32 special converter
+Selected video codec: [rawbgr24] vfm: raw (RAW BGR24)
+==========================================================================
+Audio: no sound
+Starting playback...
+V:   0.0   0/  0 ??% ??% ??,?% 0 0 
+
+Exiting... (End of file)
+
+What'wrong?
+Thank you!
+luoanlin
+
+
+
+### comment: baettig
+##################################################
+
+Do you have an image if you open your browser and point it to the camera (http://192.168.1.10)?
+
+
+
+### comment: luoanlin
+##################################################
+
+Yes,I can see the image in my browser. 
+When I run the leanXalarm_target in my camera, it shows:
+OscCamCreate: Error: Unable to open video device file /dev/video0 (Too many open files).
+OscLoadDependencies: ERROR: Unable to load dependency module cam! (-100)
+OscCamSetRegisterValue: Unable to set register 0xc to 0x3: 			IOCTL failed with 22.
+OscCamSetRegisterValue: Unable to set register 0x7 to 0x398: 			IOCTL failed with 22.
+OscCamSetRegisterValue: Unable to set register 0xf to 0x15: 			IOCTL failed with 22.
+OscCamSetRegisterValue: Unable to set register 0x20 to 0x3d5: 			IOCTL failed with 22.
+OscCamSetRegisterValue: Unable to set register 0xaf to 0x0: 			IOCTL failed with 22.
+OscCamPresetRegs: Unable to set camera registers! (-5)
+OscCamSetRegisterValue: Unable to set register 0x72 to 0x34: 			IOCTL failed with 22.
+OscCamSetRegisterValue: Unable to set register 0xb to 0xffff: 			IOCTL failed with 22.
+OscCamPresetRegs: Unable to set shutter width! (-5)
+OscCamSetAreaOfInterest: Unable to set capture window: 				IOCTL failed with 22.
+OscCamSetAreaOfInterest(0, 0, 0, 0): Invalid parameter!
+OscCamPresetRegs: Unable to set area of interest! (-4)
+OscCamGetRegisterValue: Unable to get register 0xd: 				IOCTL failed with 22.
+OscCamSetRegisterValue: Unable to set register 0xd to 0x1dc0: 			IOCTL failed with 22.
+OscCamSetRegisterValue: Unable to set register 0xaf to 0x3: 			IOCTL failed with 22.
+OscCamSetRegisterValue: Unable to set register 0x7 to 0x388: 			IOCTL failed with 22.
+OscCamSetRegisterValue: Unable to set register 0x20 to 0x3d5: 			IOCTL failed with 22.
+OscCamSetAreaOfInterest: Unable to set capture window: 				IOCTL failed with 22.
+OscCamSetAreaOfInterest(0, 0, 752, 480): Invalid parameter!
+OscCamGetRegisterValue: Unable to get register 0xd: 				IOCTL failed with 22.
+OscCamSetRegisterValue: Unable to set register 0xd to 0x1ef8: 			IOCTL failed with 22.
+OscCamSetFrameBuffer: Unable to set framebuffer 0: 				IOCTL failed with 22.
+OscCamSetFrameBuffer(0, 360960, 0xc0fcb4, 1): Invalid parameter!
+OscCamSetFrameBuffer: Unable to set framebuffer 1: 				IOCTL failed with 22.
+OscCamSetFrameBuffer(1, 360960, 0xc67eb4, 1): Invalid parameter!
+OscCamCreateMultiBuffer: 					Invalid frame buffer in multibuffer.
+OscCamSetupCapture: Unable to set up capture on framebuffer 0: 			IOCTL failed with 22.
+OscCamSetupCapture(254): Invalid parameter!
+10OscCamSetupCapture: Unable to set up capture on framebuffer 0: 		IOCTL failed with 22.
+OscCamSetupCapture(254): Invalid parameter!
+10
+I don't know why?
+
+
+
+
+
+
+### comment: baettig
+##################################################
+
+OK. This probably means that the default application is still running and you try to start leanXalarm on top of it. The oscar framework can only run once on the camera which means that you have to stop the default application first.
+
+To do this, you can change the value of the runscript in the flash boot variables. Look at the existing values with
+ fw_printenv
+
+(on the camera)
+
+with fw_setenv you can change a boot varable (be careful though ;-)
+To run runapp.sh at boot time, simply change the variable like this:
+
+ fw_setenv runscript runapp.sh
+
+and then reboot the camera
+
+
+
+### comment: luoanlin
+##################################################
+
+Hi baeting! 
+Thank you for your help! Now I can run the leanXalarm. But I have some questions:
+1?Does the leanXcam run only one applicaton once? 
+2?Why can not the leanXcam detect the some moves which is a little fast during run the leanXalarm?
+Thank you again!
+luoanlin
+
+
+
+### comment: baettig
+##################################################
+
+Hi luoanlin. 
+
+1) leanXcam can run many applications just as any linux system. But it has only one camera which means that only one of these many applications should open the camera driver ;-)
+
+2) This is the time where you have to start programming or where we can do it for you (of course for a little fee ;-) leanXalarm is only a very simple demo and not optimized at all.
+
+Cheers, Reto
+
+
+
+

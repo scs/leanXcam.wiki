@@ -1,0 +1,31 @@
+title: Bittorrent tracker dead?
+
+I can't find my DVD with the SDK, so I tried the link on the download page, but the bittorrent tracker appears to be missing.  Is there an alternative source for the SDK?
+
+/Jacob
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+It seems the open bittorrent trackers changed their announce-URL from http to udp.
+
+I uploaded a new torrent file with an updated tracker list. Can you download the .torrent again and give it another try please?
+
+Kind regards
+
+Markus
+
+
+
+### comment: sparre
+##################################################
+
+That seems to have helped.  (Once I dropped "bittorrent" in favour of "Miro" as my bittorrent client.)
+
+/Jacob
+
+
+

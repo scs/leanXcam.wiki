@@ -1,0 +1,64 @@
+title: web-view-cpp compiler error
+
+Hello all,
+
+when I try to compile web-view-cpp using '''make''' I get the following error:
+
+ $ make
+ g++ -fPIC -o app_host build/camera_host.o build/image_processing_host.o build/ipc_host.o
+ build/main_class_host.o build/main_host.o oscar/library/libosc_host_dbg.a -Losc-cc/library -lm -losc
+ cc_leancv_host_dbg -losc-cc_leanXoverlay_host_dbg -losc-cc_vchecker_host_dbg 
+ /usr/bin/ld: cannot find -losc-cc_leancv_host_dbg
+ collect2: ld returned 1 exit status
+ make: *** [app_host] Error 1
+ $
+
+Can someone help?
+
+Reto
+
+
+### comment: cristafol
+##################################################
+
+Hello
+
+web-view-cpp has the following dependencies:
+
+uClinux v2.0-p1,
+Oscar v2.0-p1,
+Osc-CC module LeanCV
+
+I think you need download and compile  Osc-CC module LeanCV
+
+I had problems with the compilatation of leancv, I had to copy /osc-cc/Makefile_module  to /osc-cc/modules/leancv and rename to Makefile.
+Then do the make in /leancv, then copy the library files in /osc-cc/modules/leancv/library  to /osc-cc/library.
+
+Now you can do the web-view-cpp make. You will get the executables app_target and en /web_view_cpp/cgi_target, that you have to copy to /web_view_cpp/www/cgi_bin/ 
+and with the /web_view_cpp/www/ directory make a www.tar.gz file. 
+>> tar --create --file=www.tar .
+>> gzip www.tar
+
+Hope this helps you
+Kind regards
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello Christafol
+
+Thank you for helping! There should of course not be any problems compiling OSC-CC out of the box, so I looked into the matter. The problem in your case is that symlinks did not get extracted correctly from the archive you downloaded. This seems to happen when using the graphical archiving tool in the leanXcam SDK on .zip files as well as probably any Windows tools like WinZip, but it works perfectly when the archive is in .tar.gz format instead or if the Linux console utility 'unzip' is used. Of course I tested it with the console utility so I did not find out until now. :)
+Anyway, I changed the default download format for the sources to '.tar.gz' now, so it should at least work correctly also with the graphical Linux tool.
+
+Why do you manually create and copy app_target and www.tar.gz to the camera? This can all be done automatically with 'make deploy'.
+
+Kind regards
+
+Markus
+
+
+

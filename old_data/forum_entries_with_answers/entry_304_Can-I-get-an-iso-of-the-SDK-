@@ -1,0 +1,25 @@
+title: Can I get an iso of the SDK?
+
+Would it be possible to get an iso image of the ubuntu SDK, so I can install this directly on my computer instead of running it in a virtual machine on VirtualBox? It runs a bit slow (and especially, everything else runs a bit slow) with VirtualBox open.
+
+Alternatively, which packages are needed for the SDK?
+openCV, eclise (or other IDE), and?
+
+thanks in advance
+
+
+### comment: MarkusB
+##################################################
+
+Hi and welcome
+
+While it is possible to run the development environment natively on your machine, we do not provide an installation disk or similar for that and, due to the heterogenity of the Linux landscape, cannot provide any support for it.
+
+If you want to attempt it, the most important part is the cross-compiler toolchain obtainable from this homepage, and setting the corresponding environment variables so the OS can find the compiler executables. Check out the Blackfin uCLinux community page [http://docs.blackfin.uclinux.org/doku.php?id=toolchain here] for some general hints on how to set up your development machine as well as a list of packages to install and compare it to the configuration in the provided VirtualBox SDK.
+
+Kind regards
+
+Markus
+
+
+

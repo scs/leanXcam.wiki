@@ -1,0 +1,17 @@
+title: how can i use the uart port on bord
+
+Hi,
+
+ i want to establish serial communication with linxcam bord. can i use the onbord serial port uart0 for this purpuse.
+
+
+Nilesh
+
+
+### comment: MarkusB
+##################################################
+
+See answer supplied [http://leanxcam.origo.ethz.ch/node/243#comment-378 here].
+
+
+

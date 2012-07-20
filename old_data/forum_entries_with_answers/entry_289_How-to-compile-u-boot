@@ -1,0 +1,63 @@
+title: How to compile u-boot
+
+Hello!
+I try to compile the u-boot-1.1.6. 
+The steps are the follows:
+<code>
+export BUILD_DIR=/tmp/build
+make distclean
+make bf537-leanxcam_config
+make all
+</code>
+then some problems happened:
+It shows 
+<code>
+/opt/toolchain-bin/bfin-uclinux/bin/bfin-uclinux-ld.real: cpu/blackfin/system_map.o: No such file: No such file or directory
+make: *** [/tmp/build/u-boot] Error 1
+</code>
+I don't know what's wrong. Who can help me?
+thank you!
+
+luoanlin 
+
+
+
+
+### comment: sam
+##################################################
+
+Hi luoanlin,
+
+the u-boot source (v1.0-p1) is compiled as follow:
+
+   1. make -C "u-boot-1.1.6" bf537-leanxcam_config
+   2. make -C "u-boot-1.1.6"
+The generated loader file is: u-boot-1.1.6/u-boot.ldr
+
+Best,
+-Sam
+
+
+
+### comment: luoanlin
+##################################################
+
+Hi Sam,
+
+Thank you for your help!
+
+I can compile my u-boot now following your steps.
+
+Now I find the problem:
+
+I shouldn't use the command: export BUILD_DIR=/tmp/build
+
+
+luoanlin
+
+
+
+
+
+
+

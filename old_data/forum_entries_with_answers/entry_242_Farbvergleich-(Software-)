@@ -1,0 +1,62 @@
+title: Farbvergleich (Software?)
+
+Hallo zusammen.
+
+Ich bin ein absoluter XCam-Neuling und blicke auch leider noch nicht so ganz durch...
+
+Ich muss mit der XCam eine Farbauswahl (schwarz oder weiss) treffen um das Signal danach weiter zu verarbeiten. Das Programm hierzu sollte wenn möglich schon vorhanden sein. (Freeware?)
+
+Nun meine Frage: Gibt es zur Farbauswahl schon eine fertige Software zum Download. Oder hat jemand auf diesem Gebiet schon Erfahrungen gesammelt?
+
+Für jede Hilfe wäre ich sher dankbar und hoffe auf viele, viele Antworten...;-)
+
+Gruß, tmo.
+
+
+### comment: MarkusB
+##################################################
+
+Hallo tmo
+
+Ich habe leider Mühe zu verstehen, was dieses "Programm" genau machen und welches "Signal" herauskommen soll. Es stellt sich weiter die Frage, was "schwarz" ist, weil eine weisse Fläche wird bei schlechter Beleuchtung sehr dunkel wirken und eine schwarze Fläche wird aufgrund Reflektionen nie ganz schwarz aussehen. Man muss also mit relativen Helligkeiten arbeiten.
+
+Gruss
+
+Markus
+
+
+
+### comment: tmo
+##################################################
+
+Hallo Markus.
+Erstmal vielen Dank für deine Antwort.
+
+Ich möchte per Roboterarm einen farbigen Baustein vor die Kamera halten lassen (ob schwarz oder weiss sei jetzt mal dahin gestellt....Hauptsache ein Unterschied wird festgestellt)und diesen dann je nach Farbe von dem Arm einsortieren lassen.
+
+D.h. ich benötige eine Software, die den Baustein auf eine Farbe hin untersucht/vergleicht (evtl. mit Referenzbild?)und dann wiederum ein entsprechendes Signal ausgibt (das dann für die Ansteuerung von dem Arm verwendet werden soll). 
+Im einfachsten Fall wäre das z.B. eine 1 für Farbe x und eine 0 für Farbe y.
+
+Viele Grüße, Timo.
+
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Timo
+
+Dabei handelt es sich eigentlech eher um ein Vision-Algorithmus als ein leanXcam-Problem. Ich empfehle in solchen Fällen immer eine Algorithmen-Evaluation auf Testbildern mit Matlab o.Ä. durchzuführen und diese erst bei einer zufriedenstellenden Erkennungsrate auf die Kamera zu portieren. 
+Leider kann ich dir beim Algorithmus nicht gross weiterhelfen; du wirst jedenfalls kaum ein fertiges Programm finden dass deine Anforderungen genau erfüllt. Ich würde dir vorschlagen, dein Problem in Teilprobleme zu unterteilen: Segmentierung (Finden von Objekten im Bild), Klassifizierung (ist das Objekt ein Baustein?), Farbanalyse des Objekts. 
+
+Details zu den verschiedenen Verfahren zur Lösung der Teilprobleme finden sich in der Vision-Literatur.
+
+Viele Grüsse
+
+Markus
+
+
+

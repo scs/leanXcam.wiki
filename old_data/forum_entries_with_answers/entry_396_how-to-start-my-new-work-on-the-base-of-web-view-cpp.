@@ -1,0 +1,28 @@
+title: how to start my new work on the base of web-view-cpp.
+
+there are many documents in the project and i do not  know how to add my cord ///please help 
+
+
+### comment: MarkusB
+##################################################
+
+Hi and welcome
+
+Check out the documentation page of [http://leanxcam.origo.ethz.ch/wiki/web_view_cpp web-view-cpp here]. The easiest way is to adapt the CImageProcessor and implement your own algorithm.
+
+Kind regards
+
+Markus
+
+
+
+### comment: zcyhansen
+##################################################
+
+I am still confused, sometime,I add the libraries(such as opencv library) in the folder,but when I type the function in the program,error came out by saying that the function do not declare before.what is more ,what is the role about the "build" folder in the web-view-cpp project. 
+I am new about eclipse,and I used to use visual studio .
+
+thank you very much !!!!!
+
+
+

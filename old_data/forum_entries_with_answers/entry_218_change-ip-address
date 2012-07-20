@@ -1,0 +1,36 @@
+title: change ip address
+
+Hello!
+
+i want to change the ip address of the leanxcam from 192.168.1.10 to 192.168.10.10...
+
+with ifconfig the address isn't save permanently and so at the next start up the ip is reset to 192.168.1.10 again.
+is there an interfaces-file (like in "normal" linux) or must i change something in the bootloader?
+ 
+
+
+### comment: beat8
+##################################################
+
+Hello jthomas!
+
+the ip address is stored in a u-boot variable.
+you can permanently change your ip with
+ fw_setenv ipaddr 192.168.10.10
+if you want the leanXcam to use DHCP, you can do this with
+ fw_setenv ipaddr dhcp
+and to show the current ip, type
+ fw_printenv ipaddr
+
+Beat
+
+
+
+### comment: baettig
+##################################################
+
+http://leanxcam.origo.ethz.ch/wiki/users_guideusing_uclinux#U-Boot_environment_variables
+
+
+
+

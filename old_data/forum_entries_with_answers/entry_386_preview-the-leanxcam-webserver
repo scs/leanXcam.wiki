@@ -1,0 +1,51 @@
+title: preview the leanxcam webserver
+
+Can I run web_view_cpp example in Leanxcam board without connect to the webserwer. The application don't work when no connect with web. I whant that the aplication works all the time but sometimes i can preview the webserwer. I use leanxcam to obstacle avoidance UAV flying. When I lose my wifi range of earth station (computer PC) program will stops working. 
+
+Regards Kuba
+
+
+### comment: sam
+##################################################
+
+Hi Kuba,
+
+in case no ethernet connection is available at boot time, the leanXcam does switch into the fallback-mode and will not auto-start a registered application by default.
+
+See the following forum notice on how to disable the fallback-mode "run app without support of ethernate"
+[http://leanxcam.origo.ethz.ch/node/243]  
+
+General boot proceduce is documented in "Users Guide/Using uClinux" 
+[http://leanxcam.origo.ethz.ch/wiki/users_guideusing_uclinux#Boot_procedure_of_.C2.B5Clinux]
+
+Regards,
+-Sam
+
+
+
+
+### comment: korntaa
+##################################################
+
+Yes i agree with you sam. Program start but web-view-cpp aplication not work properly. The image was no checked. Program waiting when I connect with web. Thank you for help.
+
+regards 
+kuba
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello kuba
+
+Yes, you are correct, the web-view-cpp processing model only makes sense when the application can be always open in a web browser (hence "web-view" :) ). Other example applications (app-template/basic-template) do not suffer this restriction. Alternatively it should be quite easy to decouple the image acquisition and processing from web requests by copying the relevant actions from ipc.cpp to the main loop in main_class.cpp.
+
+Hope this helps.
+
+Kind regards
+
+Markus
+
+
+

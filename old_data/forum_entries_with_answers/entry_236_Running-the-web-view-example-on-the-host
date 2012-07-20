@@ -1,0 +1,106 @@
+title: Running the web-view example on the host
+
+Hi,
+
+I've a problem running the web-view example on the host side.
+The web application (http://localhost/index.xhtml)
+says "Application is offline, trying to connect to the application"
+
+ - I'm using the standard SDK-VM
+ - I copied the web stuff to /var/www using "make install"
+ - I changed #define HTTP_DIR in ipc.c to "/var/www"
+ - I started ./app_host
+ - In firefox "http://localhost"
+
+Is there anything else to do?
+Thanks for your help...
+
+
+
+
+
+### comment: chris_v
+##################################################
+
+I managed to change the cgi path in the apache2.conf to /var/www/cgi-bin
+but I still get the message "Application offline" in my browser.
+
+Entry in apache2/error.log:
+
+[error] [client 127.0.0.1] Premature end of script headers: cgi, referer: http://localhost/index.xhtml
+
+
+
+### comment: beat8
+##################################################
+
+Hi
+
+You shouldn't have to do anything else to get it running. Did you change something in the web-view code? Because the apache error means that the cgi-programm didn't output a (valid) html header.
+
+Also make sure you have the newest version of the web-view. Btw is it running fine on the leanXcam?
+
+best regards
+
+Beat
+
+
+
+### comment: chris_v
+##################################################
+
+Hi,
+
+With the newest version of the web-view, it's running.
+Thanks!
+
+Tip for other users:
+I had to change the www path to /var/www in ipc.c and in /etc/apache2/sites-enabled/000-default
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Chris
+
+Yes, that is a valid workaround. The other option would be to replace all occurences of /usr/lib/cgi-bin with /var/www/cgi-bin in /etc/apache2/sites-enabled/000-default.conf.
+
+The problem stems from a misconfigured apache server in the last version of the SDK; this should be fixed in the next version.
+
+Regards
+
+Markus
+
+
+
+### comment: lei
+##################################################
+
+hello Markus,
+
+I use the newest version of web-view and changed the things you mentioned. For the camera it can work correctly but it is still shows "offline" when I applied for the host.
+
+Do you have any other suggestions?
+
+thank you very much
+
+Best Regards
+
+Lei
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello Lei
+
+Which version of the SDK do you use? The one distributed on DVD or the most recent which is can be downloaded from the site?
+
+Kind regards
+
+Markus
+
+
+

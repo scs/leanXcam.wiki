@@ -1,0 +1,156 @@
+title: Parameterübergabe an netviewd?
+
+Hallo Forum,
+
+vor ein paar Wochen habe wir in unseren Fachbereich eine leanXcam bekommen. Nach den ersten Spielereien (Hauptsächlich die Modifikation von netviewd) mit der Funktionsweise haben wir die ersten Bildverarbeitende Filter programmiert die seperat für sich auch soweit funktionieren. Jetzt wollen wir Parameter an netviewd übergeben um die Filter einzeln aufrufen zu können. ./netviewd soll mit einem Steuerparameter zB. "sobel" oder "edge" aufgerufen werden. ./netview  stellt nach unserem Verständnis mit nc 192.168.1.10 die Verbindung zu Program /bin/netviewd her. Wie kann ein Parameter an main() übergeben werden. Leider sind wir in diesem Forum nach ähnlichen Themen noch nicht fündig geworden und hoffen ihr könnt uns helfen. Derzeit sind wir aber sehr begeistert von der Kamera :).
+
+MfG 
+dipl_fh
+
+PS.: Zum besseren Verständniss die wichtigen Programmierschnipsel
+<code>
+.
+.
+.
+
+OSC_ERR mainLoop(uint8 filter_wahl ) {
+
+	pFrameBuffer_2= malloc(WIDTH_CAPTURE * HEIGHT_CAPTURE);
+.
+.
+.
+
+	switch (filter_wahl)
+		{	case 0: pFrameBuffer_2 = pFrameBuffer;
+				break;
+			case 1: Relief_NW(pFrameBuffer);
+				break;
+			case 2: Sobel(pFrameBuffer);
+				break;
+			case 3: Binaer(pFrameBuffer);
+				break;
+			case 4: Laplace_1(pFrameBuffer);
+				break;
+			case 5:  Laplace_2(pFrameBuffer);
+				break;
+			case 6: Prewitt(pFrameBuffer);
+				break;
+			case 7: Smooth(pFrameBuffer);
+				break;
+			case 8: Edge(pFrameBuffer);
+				break;	
+		}
+
+.
+.
+.
+int main(const int argc, const char * argv[])
+{
+
+	if ((argc != 2) || (strcmp(argv[1], "sobel") == 0)){
+	auswahl = 2;
+	}
+	else { 
+	auswahl = 0;
+	}	
+	OSC_ERR err = SUCCESS;
+	
+	/* This initializes various parts of the framework and the application. */
+	err = init(argc, argv);
+	if (err != SUCCESS)
+	{
+		OscLog(ERROR, "%s: Initialization failed!(%d)\n", __func__, err);
+		return err;
+	}
+	OscLog(INFO, "Initialization successful!\n");
+	
+	/* Calls the main loop. This only returns on an error. */
+
+	auswahl=3;
+	mainLoop(auswahl);
+	
+	/* On an error, we unload the framework, before we exit. */
+	Unload();
+	return 0;
+}
+</code>
+
+
+### comment: Feuermurmel
+##################################################
+
+Hallo
+
+Es gibt mehrere Wege euer Problem zu lösen. Eine sehr flexible aber aufwändige Möglichkeit wäre, eure Applikation auf das "web-view" zu Portieren und die Applikation über das CGI-Interface zur Laufzeit zu konfigurieren. Für euch wäre es aber wahrscheinlich viel passender, wenn das netview-Skript es erlauben würde, Argumente über die TCP-Verbindung an den netviewd zu senden. Da ich ja testen musste, ob das überhaupt geht, habe ich es gleich implementiert.
+
+Wir sind zur Zeit daran, unsere Git Repositories auf [http://github.com/ Github] hochzuladen. Die URLs werden sich wahrscheinlich noch ändern, aber hier ist mal der commit mit den Änderungen zur Paramter-Übergabe:
+
+http://github.com/Feuermurmel/ux-view/commit/5f8861bfbacb2acf5bbec50457fa19559af0c12a (Download-Link ist oben in der mitte.)
+
+Ich habe die erweiterungen auf der Basis einer bereits etwas neueren Version gemacht, aber anhand des diffs könnt ihr sehen was ich alles ändern musste. Zum Test habe ich die Option '-i' eingeführt, welche das Bild nach der Aufnahme invertiert. Nun kann die Option nach einem '--' an das netview-Skript übergeben werden:
+
+ ./netview # normales bild
+ ./netview -- -i # invertiertes bild
+
+Ich hoffe, es funktioniert bei euch so gut wie bei mir, und bin für weitere Fragen und Erklärungen gerne offen!
+
+Herzliche Grüsse
+Michael
+
+
+
+### comment: dipl_fh
+##################################################
+
+Hallo,
+
+wir haben dank Deiner Hilfe und der kompletten ux-view Datei, die du zum downloaden bereit gestellt hast, alles zum laufen gebracht. Wir können jetzt mit zusätzlichen Parametern und case-Anweisungen verschiedene Filter ausführen. Also dafür schon mal herzlichen Dank auch für den schnellen Post! Das hat uns weiter gebracht! 
+Was jetzt das i-Tüpfelchen für diesen Code wäre: Eine Art RückgabeWert(Bsp: über einen printf-Befehl) beispielsweise Framerate oder Werte der Filter. Wenn Bedarf besteht werde ich den bereits bestehenden Code posten! Bis jetzt sind aber nur Convolutorische Filter(Sobel, Edge, etc.) implementiert. Ein Histogram wird derzeit noch angepasst läuft aber bereits. Für dieses wäre natürlich auch ein Rückgabewert sinnvoll zB in ein neues Fenster(derzeit schreiben wir die Werte in unseren Livestream). Ansonsten werde ich mich speziell noch mal mit dem Web-View Beispiel auseinandersetzen.
+
+Also in dem Sinne schon mal vielen Dank! Vlt hast du noch einen Lösungvorschlag für eine zusätzliche Ausgabefunktion. Falls nicht ist das nicht schlimm!
+
+Herzliche Grüße Nico
+
+
+
+### comment: Feuermurmel
+##################################################
+
+Hallo?
+
+Langsam sprengt ihr die Grenzen des inetd-Konzepts ;-)… Es gibt nun eigentlich zwei Wege; Entweder ihr verfolgt weiter das Konzept, dynamisch eine TCP-Verbindung zur Kamera herzustellen und alle Daten darüber hin und her zu schieben. Das hat den Vorteil, dass es simpel und effizient ist. Um allerdings mehrere Datenströme von der Kamera auf den Host zu übertragen, müsste man ein einfaches Multiplexing-Protokoll implementieren, welches es erlaubt aus der Applikation auf einzelne Datenströme Daten zu senden und diese auf dem Host wieder auseinander zu trenne und dann in mehrere mplayer-Instanzen und/oder eine Konsole/Datei umzuleiten.
+
+Die andere Möglichkeit ist, auf ein Web-Interface umzustellen und das/die live-Bilder und Text-Ausgaben dort darzustellen. Dann sind allerdings Frameraten über 5, maximal 10 Bilder pro Sekunde nicht mehr möglich.
+
+Vielleicht habe ich am Wochenende Zeit, mir die erste Möglichkeit mal genauer anzuschauen, evtl. hatte auch schon jemand anderes die gleiche Idee und das ganze schon implementiert…
+
+Bis dahin, solange es nur um Text-Ausgaben geht könnt ihr auch einfach den standard error stream dafür verwenden und das netviewd-Skript so anpassen, dass es diesen in irgend eine Datei umleitet:
+
+ diff --git a/netviewd.sh b/netviewd.sh
+ index 582de27..99b1ccc 100755
+ --- a/netviewd.sh
+ +++ b/netviewd.sh
+ @@ -1,4 +1,4 @@
+  #! /bin/sh
+  
+  read args
+ -"$0-bin" $args
+ +"$0-bin" $args 2> /tmp/`basename $0`.log
+
+Und dann könnt ihr über ssh mit tail -f auf der Kamera die Datei anschauen …
+
+ $ ssh 192.168.1.10 tail -f /tmp/netviewd.log
+
+… oder bevor das Programm gestartet wird, dort eine pipe erstellen und diese auf die Konsole auslesen:
+
+ $ ssh 192.168.1.10 cat /tmp/netviewd.log
+
+Es kann sein, dass ihr im angepassten netviewd.sh Skript den Namen der log-Datei hardcoden müsst, wenn bei euerer Version des uClinux kein basename dabei ist.
+
+Versucht mal, ob ihr das hinbekommt, ich hab's nicht getestet :-)…
+
+Grüsse,
+Michael
+
+
+

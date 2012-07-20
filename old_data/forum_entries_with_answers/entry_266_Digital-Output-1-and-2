@@ -1,0 +1,23 @@
+title: Digital Output 1 and 2
+
+Hello,
+
+I want to use digital output of leanXcam. How can I access into ?
+Is there a function to change states of digital output from OSCAR please ?
+
+Thank you.
+
+
+### comment: shrekounito
+##################################################
+
+Hello,
+
+I think I have the solution : http://leanxcam.origo.ethz.ch/wiki/oscar_software_framework_manualgeneral_purpose_input_output_module
+
+Digital outputs are controled by gpio in Oscar.
+
+Good bye.
+
+
+

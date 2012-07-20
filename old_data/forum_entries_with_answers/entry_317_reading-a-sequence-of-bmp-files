@@ -1,0 +1,65 @@
+title: reading a sequence of bmp files
+
+Hi,
+
+Using the Host mode, one Test image can be defined, but is there an easy method to read and process a sequence of bitmaps (in my case about 100 pictures)?
+
+Regards, Tobias
+
+
+### comment: MarkusB
+##################################################
+
+Hi Tobias
+
+Yes, of course, check out the [http://leanxcam.origo.ethz.ch/wiki/oscar_software_framework_manualfilename_reader_module FRD module] of Oscar. After configuring, the reader to be used by the camera module can be set with the following function:
+
+ OSC_ERR OscCamSetFileNameReader(void* hReaderHandle)
+
+Kind regards
+
+Markus
+
+
+
+### comment: schuere
+##################################################
+
+Hi, thanks to you the sequence reading works quite well now, but is there an additional option to define when the sequence should end or restart from picture one respectively? With a sequence number of 3, the code tries to get picture 1 to 999 but i only got 100 so after the last picture is read i am getting errors.
+Thanks again for your help.
+
+Best regards,
+
+Tobias
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Tobias
+
+No, I'm afraid this option does not exist yet. The sequence reader has more been conceived to repeatedly run through a number of images to test the performance and correctness of an algorithm, than to provide a continuous input for the camera.
+
+But if you need it, it should be an easy fix to add an option for it to just restart at 0 if the next image in sequence is missing.
+
+Kind regards
+
+Markus
+
+
+
+### comment: schuere
+##################################################
+
+Hi Markus,
+
+thanks for your help again, i think i will figure out something.
+
+Best regards,
+
+Tobias
+
+
+

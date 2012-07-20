@@ -1,0 +1,40 @@
+title: leanXcam board layout Gerbers?
+
+Hello,
+
+I see that the leanXcam board layout is available as a PDF file in the downloads area.  Is it possible to make this file available as a Gerber or other machine readable format?
+
+
+Thanks,<br/>
+MP
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello
+
+Sure, the leanXcam hardware is available Open Source under a [http://creativecommons.org/licenses/by-sa/2.0/ Creative Commons (CC-BY-SA)] license. Keep in mind that this means that any derivative works must attribute to the original creator ([http://www.scs.ch Supercomputing Systems AG]) and must be made public under the same license.
+
+Just write me an E-Mail with your address and company name to leanXcam@scs.ch and I will send them back to you. Of course I would also be interested to know if you're planning to produce the camera yourself or what you will be using it for.
+
+Kind regards
+
+Markus
+
+
+
+### comment: koolness
+##################################################
+
+Hi Markus,
+
+We are using the leanXcams for some prototyping work, and are considering making some boards ourselves.  Depending on how the economics work out, we may end up buying some more boards from you.  Thanks for providing the email address - I'll contact you should I need the production files.
+
+Thanks,<br/>
+MP
+
+
+
+

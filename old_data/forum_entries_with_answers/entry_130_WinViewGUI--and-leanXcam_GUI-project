@@ -1,0 +1,68 @@
+title: WinViewGUI  and leanXcam_GUI project
+
+
+1. The User Manual for leanXcam_GUI_User_Manual (delivered with the SDK CD-Rom WinViewGUI\leanXcam) is in German, do you have English version of that?
+
+2. I copied the LeanXCam_GUI project to my desktop computer running Windows Vista, and compiled it in VS2008, I did not get any compile error. I changed the camera ip address from default to 192.168.1.101 without problem and also verified by connecting to it using the Web Browser. Then I started the application and set the IP address to 192.168.1.101, which is the leanX camera ip address , using the combobox in the dialog box, then clicked the Start button. The label of the Start button turned to green as expected, but the application failed to connect to the camera. The dialog box constantly showed "Connecting to 192.168.1.101..." in red at the bottom of the window, there is no bitmap shown in the window as shown in the screen shot. Due to the manual is in German, I am not erectly sure what I should do to make leanXcam_GUI project talk to the camera. Please advice.
+
+3. I noticed that the TCP/IP port used in the GUI project is a hard coded number - 29000, but I could not find this info in any of the camera document. Please confirm the port number used in Camera.
+
+Thanks
+
+Huimin
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi and welcome
+
+1. No, unfortunately there is no english version. 
+2. Did you start the server part of the application on the camera? There should be a programm called win-view_target in /mnt/app on your camera that needs to be started before you connect to it by the GUI. If that is not the issue then it might be a firewall setting that prevents you from connecting.
+3. Application uses TCP port 49000 for streaming and UDP port 3212 for command packets.
+
+Hope this helps
+
+Markus
+
+
+
+### comment: huiminqi
+##################################################
+
+Thanks for your reply. 
+
+Sorry, I did not start the server part of the application on the camera, I did not know i should do that first.
+I am a first-time buyer, could you please give me some guidance on how to start a application on the camera? which document I need to read? I already read some but still can not get whole picture.
+
+
+Best regards
+
+Huimin
+
+
+
+### comment: baettig
+##################################################
+
+Hi Huimin
+
+Here's how you start the app:
+
+ telnet 192.168.1.10
+ cd /root
+ ./win-view_target
+
+If you can't find the program on the camera, you can compile it and copy it to the camera with the following command:
+
+ scp win-view_target root@192.168.1.10:.
+
+The password is always "oscar"
+
+Hope this helps!
+
+Reto
+
+
+

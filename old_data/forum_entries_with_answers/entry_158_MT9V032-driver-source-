@@ -1,0 +1,39 @@
+title: MT9V032 driver source?
+
+Hello,
+
+I was looking for the source-code for the uClinux driver for the MT9V032 imager.  I was pointed to the Software/src/uClinux_v1.2-p1.tar.gz file on the DVD-ROM which accompanied the leanXcam, but all I find in this file is a kernel config file which enables the driver (CONFIG_VIDEO_MT9V032=y).
+
+Can somebody point me to the actual source-code for the MT9V032 driver that is running with the the uClinux supplied with the leanXcam?
+
+
+Thank you,
+MP
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi and welcome
+
+The leanXcam uses the mt9v032_oscar driver, which has been specifically adapted to the requirements of the leanXcam. It consists of two files (mt9v032_oscar.c and mt9v032_oscar.h) in the subfolder linux-2.6.x/drivers/media/video/blackfin/. You can download the newest source code from our download page here (http://leanxcam.origo.ethz.ch/wiki/downloads).
+
+Regards
+
+Markus
+
+P.S.: I would recommend either the Linux unzip/untar facilities or 7zip for Windows to unpack the archive. WinZip seems to have some problems with big .tar.gz archives.
+
+
+
+### comment: koolness
+##################################################
+
+Thanks very much - I found it in the file uclinux_leanXcam_v1.2-p1.tar.gz.  For some reason the file included in the DVD has an empty linux-2.6.x directory.
+
+MP
+
+
+
+

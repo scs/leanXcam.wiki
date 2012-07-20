@@ -1,0 +1,144 @@
+title: CMOS camera supports prograssive scan trigger mode 
+
+does this COMS chip support progressive scan acq mode  
+
+
+### comment: MarkusB
+##################################################
+
+I am not exactly sure I understand your question correctly. But if you mean progressive as opposed to interlaced readout, then yes, this is supported and the default mode with which we capture images on the board.
+
+See also the limited data sheet of the CMOS sensor:
+
+http://www.mobisensesystems.com/fics/LimitedDataSheet_MT9V032_LDS.pdf
+
+
+
+### comment: jandr
+##################################################
+
+Hi, Markus.
+
+I coudn't understand from the previous post whether interlaced readout is supported too.
+I'm also interested in Pixel binning, especially row binning. I have set CAM_REG_READ_MODE register according to CMOS datasheet (http://sebast85.free.fr/MT9V032.pdf), but if I set target bit, OscCamReadPicture is blocked.
+If this is supported, how to configure it? 
+
+Best regards,
+Andrey
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Andrey
+
+Interlaced readout (Pixel binning) is supported by the sensor (as you have already discovered). Unfortunately it's not yet supported by the driver or the Oscar Framework. If you just activate Pixel Binning, by setting the corresponding register, only half the pixels expected by the DMA set up by the driver will be read out from the image sensor, causing the DMA to never finish and lock up.
+
+The fix would be to add support for pixel binning in the driver by adding a corresponding IOCTL which then adapts the number of expected pixels programmed into the DMA accordingly. An Oscar API call or your program could then make use of that IOCTL to configure interlaced readout.
+
+If you are interested in implementing this improvement, the driver sources are in ''linux-2.6.x/drivers/media/video/blackfin/mt9v032_oscar.c'' of the uCLinux source tree downloadable from this site.
+
+Kind regards
+
+Markus
+
+
+
+### comment: jandr
+##################################################
+
+Hi, Markus!
+
+I've download uCLinux sources from the site.
+So, I will take a look at sensor driver and inform you whether new patch is exist. 
+
+Best regards,
+Andrey
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Andrey
+
+Sounds great!
+
+By the way, the demo video of your 3D robot (http://www.youtube.com/watch?v=iRvZEhLwXWE) is quite impressive. Often you see small inaccuracies in such systems, which destroy the illusion of presence by making it appear that the artifical object "floats around" instead of staying fixed to a surface. In your video this does not seem to be the case, so congratulations!
+
+Does your current prototype already use leanXcam or are you now just adding it for your second prototype? I assume you use it to track the infrared LED's and thus the position of the viewers' head. Do you intend to do all position calculations on the leanXcam?
+
+In any case, a very promising and interesting project. I would love to learn more and keep in touch.
+
+Kind regards
+
+Markus
+
+
+
+### comment: jandr
+##################################################
+
+Hi, Markus.
+
+This prototype is already working on leanXcams (2 leanXcams), and we do some position calculations on the camera (but not all calculations). So we are going to use leanXcam in production system too. About infrared LED's your assumptions are correct.
+
+You are right: object is fixed to a surface even when you start your movement around this holographic table, so the illusion of presense is full (of course you see stereo image, not plain).
+
+Thank you for your feedback!
+
+Best regards,
+Andrey
+
+
+
+### comment: jandr
+##################################################
+
+Hi, Markus!
+
+But let's go back to interlaced readout and pixel binning.
+I've adapted driver and framework sources to use row binning (I think interlaced readout also have no problems, but I haven't tested it yet).
+
+But column binning presents some difficulties.
+As I understand from CMOS sensor datasheet in case of column binding not every pixel, but every 2nd or 4th pixel should be transferred by DMA. But when I configure DMA to WD_SIZE8 the system isn't working. If you open  mt9v032_oscar.c and just comment line oscCam_dev->ppidev->dma_config |= DMA_WDSIZE_16; (what mean that you set WDSIZE to 8 for DMA), you can reproduce this situation even withoud any binning. 
+
+Do you have any thoughts about this behavour? May be I wrong in any point. 
+
+I don't need currently column binning (row binning functionality is working for me) but if we solve this problem I can share code for binning with community and it can be good point for OSCAR framework.
+
+Best regards,
+Andrey
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Andrey
+
+Great work! 
+
+With regards to column binning, I actually interpret the data sheet differently, namely that the CMOS sensor only outputs every second pixel with half the original pixel clock. This would mean that no changes to the DMA word size are necessary, and only the number of expected horizontal pixels (DMA X-Size) needs to be halved/quartered. Or am I wrong?
+
+Best regards
+
+Markus
+
+
+
+### comment: jandr
+##################################################
+
+Markus,
+
+I've tried you suggestions with halving/quartering (by corresponding division in set_dma_x_count) at first too, but unfortunately without success.
+So I assumed that there's any special configuration needed (e.g. format of pixels that I've described).
+
+Best regards
+
+Andrey
+
+
+

@@ -1,0 +1,353 @@
+title: Probleme mit unserem Projekt
+
+Hallo alle zusammen,
+
+wir machen im Rahmen unseres Studiums ein Projekt mit der leanXcam. Davor hatten wir leider noch nichts mit Bildverarbeitung am Hut...
+Wir bräuchten ein Differenzbild. Die daten von OSC_PICTURE voneinander abzuziehen funktioniert nich (haben wir uns schon fast gedacht aber probieren kann man ja mal). Da wir neu auf dem Gebiet sind haben wir jetzt aber keinen anhaltspunkt wie man es noch Probieren kann. Oder gibt es vieleicht schon eine Funktion in einem der Module? Ansonsten wäre vieleicht die Hilfreich zu wissen was genau in den daten drinsteht und wie man dann z.B. jedes Pixel ansprechen kann.
+
+Außerdem haben wir noch ein paar Fragen bezüglich einigen Funktionen des Oscar Frameworks:
+
+OscCall:<br>
+	- Was macht die Funktion genau? Was ist der Unterschied wenn ich z.B. OscCall(OscBmpWrite,....) oder OscBmpWrite(...) aufrufe? Was ist besser?
+
+OscFunktion:<br>
+	- Wie kann man Werte zurück geben?
+Kann man eigentlich auch normale c-Funktionen schreiben oder giebt das Probleme? Ich mal schon eine ausprobiert da gabs Fehler. Muss man da dann irgendwas beachten falls es geht?
+
+OscErode/OscDilate:<br>
+	- Wie genau benutzt man diese Funktionen? Ich hab zwar den link hier gelesen (http://leanxcam.origo.ethz.ch/wiki/oscar_software_framework_manualvision_module) aber warum kommt da zwei mal &picBW und was ist pTempBufferHalf und &DISK8/&DISK2.
+
+Zu den Funktionen hab ich leider auch nichts im doxygen gefunden... weiß jemand warum die da nicht drin stehen?
+Wir bräuchten nämlich eventuell noch andere Funktionen aus dem Vis-Modul. Kann man irgendwo den Kompletten Funktionsumfang von den Modulen einsehen?
+
+Und zu guter letzt:<br>
+	- Hier (http://leanxcam.origo.ethz.ch/wiki/Tutorial#Camera) steht, dass wenn man bei OscCamSetShutterWidth 0 angibt, dass die Belichtungszeit dann automatisch eingestellt wird. Ist das nur in dem Beispiel so oder allgemein, bei uns funktioniert das nämlich nicht. Da kommt dann immer nur Schwarz/Weißes Rauschen. Oder geht das irgendwie über ein Funktion?<br>
+	- Und was auch merkwürdig ist: wenn ich die ShutterWidth neu setze, dann bleibt es, nach dem Compilieren und übertragen, beim ersten durchlauf, die alte Belichtungszeit und erst beim zweiten wirkt die neue. Weiß jemand womit das Phänomen zusammenhängt?
+
+vielen dank schonmal für eure Hilfe.
+
+
+
+### comment: beat8
+##################################################
+
+Hallo zusammen
+
+Soweit ich weiss, gibt es keine Funktion um zwei Bilder voneinander abzuziehen. Auf die Bilddaten Zugriff habt ihr mit OSC_PICTURE.data. Zwei Bilder zieht ihr etwa so voneinander ab (angenommen ihr habt die Bilder OSC_PICTURE pica und OSC_PICTURE picb mit der gleichen grösse):
+
+ for(int i=0; i<pica.width*pica.height; ++i) {
+     pica.data[i]=(uint8)abs((int)pica.data[i]-(int)picb.data[i]);
+ }
+Auf ein pixel greift ihr so zu: <code>pic.data[x + y*data.width]</code>.
+
+Das misteriöse OscCall ist ein Makro und simuliert zusammen mit OscFunction die try/catch funktionalität von C++. Tritt also zum beispiel in OscCall(OscBmpWrite,....) ein Fehler auf, so wir es wie ein throw in c++ gehandhabt. Mit OscBmpWrite(...) könnt ihr die Rückgabe der Funktion selber auswerten. Ihr müsst selbst entscheiden, was ihr verwenden wollt. 
+
+Natürlich kann man auch ganz 'normale' c-Funktionen schreiben. In diesen darf man aber keine Funktion mit OscCall aufrufen. Bei OscFunction's geschieht die Rückgabe über Argument Pointer. z.B:
+ int val;
+ OscCall(myFunc, &val);
+OscErode OscDilate: Die zwei mal &picBW heissen, dass das Input-Image gleich dem Output image ist und pTempBufferHalf wird für zwischenberechnungen gebraucht. DISK8 und DISK2 sind vordefinierte Strukturen, deklariet in der Datei oscar/include/vis.h (und definiert in der datei oscar/vis/morphology.c). Dort findet ihr auch eine genaue Beschreibung zu den Funktionen Erode und Dilate. Hier ein Beispiel-Aufruf:
+ uint8 tmp_buffer[OSC_CAM_MAX_IMAGE_WIDTH*OSC_CAM_MAX_IMAGE_HEIGHT];
+ OscVisDilate(&pic_in, &pic_out, tmp_buffer, &DISK2, 1);
+In doxigen findet ihr alle oscar Funktionen unter Files > Globals > Functions > o.
+
+Anscheinend funktioniert die Automatische Belichtungszeit tatsächlich nicht so. Benützt diesen Code:
+ uint16 reg_val;
+ OscCamGetRegisterValue(0xAF, &reg_val);
+ OscCamSetRegisterValue(0xAF, reg_val & ~0x1 | (uint16)bEnable_auto_exposure);
+Dass das Setzen der Belichtungszeit erst beim zweiten Bild angewendet wird, ist mir noch nie aufgefallen. Falls dies ein Problem ist, müsst ihr zuerst ein Bild einlesen, das ihr dann ignoriert.
+
+viel Erfolg
+
+Beat
+
+
+
+### comment: hs_ab
+##################################################
+
+Hey,
+
+vielen dank für die super Antwort. Hat schonmal einiges weiter geholfen...
+
+Was leider noch nicht funktionier ist das ansprechen von Pixeln. Selbst wenn ich nur ein Pixel einer Variable zuweißen will funktioniert das nicht.
+Es kommen immer der Fehler:
+warning: dereferencing 'void *' pointer
+error: void value not ignored as it ought to be
+
+Hast du da vieleicht ein Tipp?
+
+Nochmal zu der Dilate Funktion. Ich find die leider nicht im doxygen. Aber du hast sie ja super erklährt :)
+
+schöne Grüße
+
+
+
+### comment: beat8
+##################################################
+
+Hallo
+
+Kannst du mal den Code posten, wie du die Pixel ausliest?
+
+Gruss
+
+Beat
+
+
+
+### comment: hs_ab
+##################################################
+
+Hey,
+
+also ich habe es genau so probiert wie du es gepostet hast. Außerdem noch ohne die Casts und diverses anderes zeugs, z.B. ohne abs...
+
+<c>
+int DiffPic(void) {
+	int i;
+	for(i=0; i < pictureSet.pictureBgTemp.width * pictureSet.pictureBgTemp.height; ++i) {
+		pictureSet.pictureActual.data[i] = pictureSet.pictureBgTemp.data[i] - pictureSet.pictureActual.data[i];
+	}
+	return 0;
+}
+</c>
+
+gehen tut nur was wenn die eckigen Klammern weg sind, aber das bringt mir ja nix.
+
+Testweiße hatte ich auch mal nur ein Pixel ausgelesen:
+
+<c>
+int DiffPic(void) {
+	int i;
+	uint8 test;
+	test = pictureSet.pictureActual.data[1];
+	return 0;
+}
+</c>
+
+Aber hat alles nix geholfen.. :( jetzt fällt mir nichtsmehr ein.
+
+schöne Grüße Daniel
+
+
+
+### comment: beat8
+##################################################
+
+Hallo Daniel
+
+sehr wahrscheinlich zeigt der Pointer <code>pictureSet.pictureActual.data</code> gar nicht auf ein Bild. Du kannst das Bild etwa so auslesen:
+
+ OscCamSetupCapture(OSC_CAM_MULTI_BUFFER); 
+ OscGpioTriggerImage();
+ 
+ uint8* pPic;
+ OscCamReadPicture(OSC_CAM_MULTI_BUFFER, &pPic, 0, 0); 
+ if(pPic) {
+     pictureSet.pictureActual.data=pPic;
+     //process the image
+     
+ } else {
+    //error
+ }
+Dann sollte eigentlich der Zugriff auf die Bilddaten klappen, wenn kein Fehler in <code>OscCamReadPicture</code> aufgetreten ist.
+
+Gruss
+
+Beat
+
+
+
+### comment: hs_ab
+##################################################
+
+Hey nochmal,
+
+also eigentlich nutze ich das vorgefertigte basic template. Und da ist das ja schon drin, nicht?
+Ich kann ein Bild einlesen, abschpeichern und das gespeicherte Bild wieder laden. Funktioniert alles. Also müssten der Zeitger auch auf die daten Zeigen oder?
+Hier mal der (meiste) code. Ansonsten ist es im wesentlichen nur das basic template mit ein paar namensänderungen
+
+schöne Grüße Daniel
+
+main.c:
+<c>
+OscFunction(mainFunction, const int argc, const char * argv[])
+	uint8 *pCurRawImg = NULL;
+	OSC_ERR err;
+
+	/* Initialize system */
+	OscCall( Init, argc, argv);
+
+	OscCall( Config );
+
+	/* Image acquisation loop */
+	while( true)
+	{
+		OscGpioToggleTestLed(); /* Toggel test led (Ho) */
+
+		OscCall( OscCamSetupCapture, 0);	
+		OscCall( OscGpioTriggerImage);
+
+		while( true)
+		{
+			err = OscCamReadPicture( 0, &pCurRawImg, 0, CAMERA_TIMEOUT);
+
+			if(err == SUCCESS)
+			{ 
+				break;
+			}
+		}
+
+		pictureSet.pictureRaw.data = pCurRawImg;
+		OscCall( ProcessFrame );
+
+		if(envVar.BgTemp == true) {
+			break;
+		}
+	}	
+
+
+OscFunctionCatch()
+</c>
+
+ProcessFrame.c:
+<c>
+OscFunction(ProcessFrame)
+
+	/* Or debayer to quarter size grey image. Color sensor assumed. */
+	OscCall( OscVisVectorDebayerGrey, &pictureSet.pictureRaw, &pictureSet.pictureActual);
+
+
+	/* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
+	/* |                                                                 */
+	/* |                    Add your code here                           */
+	/* |                                                                 */
+	/* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
+
+	if(envVar.BgTemp == true) {
+		/* Write the resulting greyscale backgroun template image to disk. (Ho) */
+		OscCall( OscBmpWrite, &pictureSet.pictureActual, "BgTemp.bmp" );
+	}
+	else if(envVar.BgTemp == false) {
+		OscCall( OscBmpRead, &pictureSet.pictureBgTemp, "BgTemp.bmp" );
+		DiffPic();
+		OscCall( OscBmpWrite, &pictureSet.pictureActual, "Actual.bmp" );
+
+		if(envVar.bottleOk == true) {
+			//OscGpioSetTestLedColor(false, true); /* Turn the green LED on (Ho) */
+		}
+		else {
+			//OscGpioSetTestLedColor(true, false); /* Turn the red LED on (Ho) */
+		}
+	}
+
+	/* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
+
+OscFunctionEnd()
+</c>
+
+
+
+### comment: hs_ab
+##################################################
+
+Hallo,
+
+also der momentane stand ist, Differenzbild funktioniert. Nun gibt es aber neue Probleme.
+
+Dann wollte ich weiter machen mit der erode funktion. Leider hab ich die nirgends gefunden nicht. Dann hab ich mir mal das Framework neu runtergeladen und siehe da, es giebt auf einmal ganz viel mehr funktionen. In der SDK sind wohl nich von anfang an alle drin, kann das sein?
+
+Jetzt kann ich allerdings dieses neue Framework nicht compilieren da kommt ein Fehler:
+<c>
+make -RL --no-print-directory -f Makefile_module host
+gcc -c -std=gnu99 -Wall  -fgnu89-inline -DOSC_HOST -O2 -MD oscar.c -o build/oscar_host.o
+make -RL --no-print-directory -C  bmp host
+make[1]: *** No rule to make target `host'.  Stop.
+make: *** [bmp/host] Error 2
+</c>
+Kann mir da jemand weiter helfen?
+
+schöne Grüße
+Daniel
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Daniel
+
+Also eigentlich müsste das tun. Habt ihr mal probiert, das neu heruntergeladene Oscar noch einmal in einen anderen Ordner zu extrahieren und dort versucht zu kompilieren? Nur zum sicher sein, dass da keine "Leichen" vom alten Framework in die Quere kommen. 
+
+Gruss
+
+Markus
+
+
+
+### comment: hs_ab
+##################################################
+
+Also das mit dem neuen Ordner klappt auch nicht. Hab auch schon mit sudo probiert und für den ordner die rechte so vergeben das jeder alles darf. hilft alles nix.. kommt immer der selbe fehler..
+
+bei euch hat es immer auf anhieb funktioniert?
+
+schöne grüße
+Daniel
+
+
+
+### comment: hs_ab
+##################################################
+
+Warum auch immer, aber jetzt funktioniert es. Diesmal hab ich es neu herunter geladen entpackt und direkt compiliert. Sonst immer habe ich erst noch den ordner in oscar umbenannt.
+
+vielen dank für eure Hilfe
+hab bestimmt bald die nächste :D
+bis dann
+Daniel
+
+
+
+### comment: hs_ab
+##################################################
+
+Und schon ist sie da :) er hat doch nicht alles kompiliert, sondern nur den host. Ab der Kompilierung für das Target kommt
+
+/bin/bash: bfin-uclinux-gcc: command not found
+
+wenn ich aber bfin-uclinux-gcc ganz normal in die commandline eingebe, meckert er nicht außer, das er kein input file hat. schreib ich den Befehl so ab wie er von make ausgeführt wird kommt wieder command not found:
+
+bfin-uclinux-gcc -c -std=gnu99 -Wall -DOSC_TARGET -O2 -MD oscar.c -o build/oscar_target.o
+bfin-uclinux-gcc: command not found
+
+fällt dazu jemandem was ein?
+
+
+
+### comment: hs_ab
+##################################################
+
+Hallo zusammen,
+
+habe gerade das Problem, dass ich kein BW-Bild als BMP speichern kann. Geht das allgemein nicht? Aber irgendwie muss ich das doch speichern können, oder?
+
+schönen Gruß Daniel
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Daniel
+
+Das sollte schon gehen, ja. [[Oscar Software Framework Manual/Bitmap Module|Hier]] in der Dokumentation gibt es sogar ein Beispiel dazu. Wichtig ist, den Bildtyp in der OSC_PICTURE structure auf OSC_PICTURE_GREYSCALE zu setzen. 
+
+Findest du irgendwelche Unterschiede zwischen deinem Code und dem Beispiel?
+
+Gruss
+
+Markus
+
+
+

@@ -1,0 +1,52 @@
+title: What if user data memory got corrupted?
+
+Hi,
+
+My data memory may have been corrupted. When I list /mnt/app contents, ls returns the following:
+
+ls: ./www.tar.gz: Input/output error
+
+Here's dmesg output:
+
+Jan  1 00:01:37 leanxcam user.err kernel: JFFS2 error: (138) jffs2_get_inode_nodes: short read at 0x712d70: 0 instead of 144.
+
+Jan  1 00:01:37 leanxcam user.err kernel: JFFS2 error: (138) jffs2_do_read_inode_internal: cannot read nodes for ino 23, returned error is -5
+
+
+I can't copy/alter data from it anymore.
+Everytime I try to modify data in /mnt/app the camera hangs.
+
+Is there any way to fix this?
+
+Thanks in advance,
+
+Diego.
+
+
+EDIT: The file system image can be re-written with this command:
+
+mkfs.jffs2 -d /tmp/ -o /dev/mtdblock6
+
+The contents of /tmp will be flashed into /mnt/app.
+
+
+### comment: MarkusB
+##################################################
+
+Hi Diego
+
+Is this still an issue or were you able to fix this by rewriting the file system?
+
+Regards
+
+Markus
+
+
+
+### comment: diego_invisys
+##################################################
+
+Problem solved.
+
+
+

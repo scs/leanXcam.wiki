@@ -1,0 +1,45 @@
+title: wrong data CRC
+
+I found this when I startup my Leanxcam:
+
+NET: Registered protocol family 17
+VFS: Mounted root (ext2 filesystem).
+Freeing unused kernel memory: 100k freed
+dma_alloc_init: dma_page @ 0x001fd000 - 512 pages at 0x03e00000
+Mounting Application Flash...
+JFFS2 write-buffering enabled buffer (512) erasesize (8192)
+Empty flash at 0x00132fdc ends at 0x00133000
+Empty flash at 0x001d4398 ends at 0x001d4400
+Empty flash at 0x001d46f0 ends at 0x001d4800
+Loading Memory DMJ FeFnSl module...2 notice: (261) check_node_data: wrong data CRC in data node at 0x001d4568: read 0x736a6a73, calculated 0xe56b25ab.
+
+ bfmdma driver module set up OK
+bfin_request_exception (13, ex_dmach1) = 0
+bfmdma module init ex_dmach1: 035804c8
+Replacing /root with a symlink pointing to /mnt/app.
+JFFS2 notice: (261) check_node_data: wrong data CRC in data node at 0x001329e0: read 0x745e5b4f, calculated 0xe7138263.
+
+Welcome to:     __        __
+
+???????????????????
+
+
+  Does this mean spi flash hardware was wrong  or it's only a software's bug?  
+
+
+
+### comment: MarkusB
+##################################################
+
+Hey mvfree
+
+No need to worry, I've also seen this a lot of times. I believe its due to not cleaning unmounting the flash drive and synchronizing the file system cache in RAM with the flash drive when just turning of the leanXcam instead of shutting down (which is perfectly ok).
+
+So, I don't think there is need for concern, I've never seen data corruption due to it and the log messages during boot are also at log level 'notice', not 'warn' or even 'error'. Or have you experienced data loss?
+
+Kind regards
+
+Markus
+
+
+

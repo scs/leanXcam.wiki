@@ -1,0 +1,326 @@
+title: Cannot update uClinux to flash
+
+Hello,
+
+I have been playing around with recompiling the uClinux kernel and loading it via TFTP for the last two weeks.  Everything has been going well - loading and running over TFTP is no problem.
+
+Today I decided to update the leanXcam boot-flash, so that the camera can load my custom kernel without needing a TFTP server.  I used "scp" to copy my custom uImage to "/tmp", and then used the "imgupd" command to copy the new uImage to flash.  However, I am getting "Bad Data CRC" error on boot.  Over an RS-232 connection, I have also tried using "run updlinux" from the u-boot prompt, and get the same error.
+
+Here is a log of the leanXcam output to RS-232 when it boots from the uImage in flash:
+
+<pre>
+U-Boot 1.1.6 (ADI-2008R1.5) (Feb  6 2009 - 17:42:31)
+
+CPU:   ADSP bf537-0.3 (Detected Rev: 0.3)
+Board: LEANXCAM, SCS AG open source camera
+       Support: http://leanxcam.ch/
+Clock: VCO: 500 MHz, Core: 500 MHz, System: 125 MHz
+RAM:   64 MB
+In:    serial
+Out:   serial
+Err:   serial
+Net:   Blackfin EMAC
+MAC:   00:A0:10:00:7D:F7
+Hit any key to stop autoboot:  0
+## Booting image at 10028000 ...
+   Image Name:   uClinux Kernel and ext2
+   Image Type:   Blackfin Linux Kernel Image (gzip compressed)
+   Data Size:    2818495 Bytes =  2.7 MB
+   Load Address: 00001000
+   Entry Point:  001c4000
+   Verifying Checksum ... Bad Data CRC
+</pre>
+
+If I subsequently boot from TFTP, the same uImage runs fine:
+
+<pre>
+u-boot> run tstlinux
+Using Blackfin EMAC device
+TFTP from server 192.168.1.2; our IP address is 192.168.1.30
+Filename 'uImage'.
+Load address: 0x2000000
+Loading: #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         ###############################
+done
+Bytes transferred = 2818559 (2b01ff hex)
+## Booting image at 02000000 ...
+   Image Name:   uClinux Kernel and ext2
+   Image Type:   Blackfin Linux Kernel Image (gzip compressed)
+   Data Size:    2818495 Bytes =  2.7 MB
+   Load Address: 00001000
+   Entry Point:  001c4000
+   Verifying Checksum ... OK
+   Uncompressing Kernel Image ... OK
+Starting Kernel at = 1c4000
+Linux version 2.6.22.19-ADI-2008R1.5-Git_v1.2-p2-svn (oscar@oscar) (gcc version 4.1.2 (ADI svn)) #6 PREEMPT Sun Mar 14 19:11:21 PDT 2010
+Hardware Trace Active and Enabled
+Blackfin support (C) 2004-2007 Analog Devices, Inc.
+Compiled for ADSP-BF537 Rev 0.3
+[... and so on ...]
+</pre>
+
+Here is an output from "printenv" at the u-boot prompt.  I have modified the IP address, the "bootcmd" variable, and disabled the default run script:
+
+<pre>
+u-boot> printenv
+bootargs=root=/dev/mtdblock0 rw console=ttyBF0,115200
+bootdelay=2
+baudrate=115200
+loads_echo=1
+autoload=no
+rootpath=/romfs
+netmask=255.255.255.0
+hostname=bf537-leanXcam
+loadaddr=0x1000000
+flash_base_linux=0x10028000
+flash_base_monitor=0x10000000
+loadaddr-linux=0x2000000
+boot=bootm $(flash_base_linux)
+nokgdbargs=setenv bootargs root=/dev/mtdblock0 rw console=ttyBF0,115200
+nfsargs=setenv bootargs root=/dev/nfs rw
+nfsroot=$(serverip):$(rootpath) console=ttyBF0,57600
+upduboot=tftp $(loadaddr) u-boot.ldr; cp.b $(loadaddr) $(flash_base_monitor) $(filesize)
+updlinux=tftp $(loadaddr-linux) uImage; cp.b $(loadaddr-linux) $(flash_base_linux) $(filesize)
+tstuboot=tftp $(loadaddr) u-boot.bin; go $(loadaddr)
+tstlinux=tftp $(loadaddr-linux) uImage; bootm $(loadaddr-linux)
+serverip=192.168.1.2
+gatewayip=192.168.1.2
+ethaddr=00:a0:10:00:7d:f7
+hwrev=LX_1.1_C
+ipaddr=192.168.1.30
+bootcmd=run boot
+stdin=serial
+stdout=serial
+stderr=serial
+ethact=Blackfin EMAC
+
+Environment size: 954/16380 bytes
+</pre>
+
+Any ideas what the problem could be?
+
+
+Thanks,<br/>
+MP
+
+
+### comment: koolness
+##################################################
+
+I think I found the problem - I believe the problem is the following environment variable:
+
+<pre>
+boot=bootm $(flash_base_linux)
+</pre>
+
+The camera boots fine if this is changed to:
+
+<pre>
+boot=bootm $(loadaddr-linux)
+</pre>
+
+Not sure why the camera came pre-programmed this way...
+
+
+MP
+
+
+
+### comment: koolness
+##################################################
+
+Sorry - but the above was not a fix.  I thought it was working because it was running a kernel that was already loaded into memory (via TFTP)
+
+
+MP
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello MP
+
+Hmmm, you really seem to have a problem with your flash. I would suggest you to do the following things to confirm whether your flash is really defect or not:
+
+* In uCLinux, erase the Linux partition of the flash completely with
+ flash_eraseall /dev/linux
+followed by a reinstallation
+ imgupd uImage
+Then see if the erase helped. 
+* In U-Boot, copy the contents of the Linux partition to RAM and try to boot from there:
+ cp.b $(flash_base_linux) $(loadaddr-linux) 0x3d8000
+ bootm $(loadaddr-linux)
+
+Good luck!
+
+Regards
+
+Markus
+
+
+
+### comment: koolness
+##################################################
+
+Markus,
+
+I did an "eraseall /dev/linux" (my camera did not have a "flash_eraseall" command) and then repeated the "imgupd" procedure, but get the same "Bad Data CRC" error.
+
+I have been trying to find out which part of the memory is a problem by doing comparisons:
+
+<pre>
+u-boot> cp.b 10028000 2000000 2b01ff
+u-boot> tftp 0x3000000 uImage
+Using Blackfin EMAC device
+TFTP from server 192.168.1.2; our IP address is 192.168.1.30
+Filename 'uImage'.
+Load address: 0x3000000
+Loading: #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         ###############################
+done
+Bytes transferred = 2818559 (2b01ff hex)
+u-boot> cmp.b 2000000 3000000 2b01ff
+byte at 0x020e8000 (0x20) != byte at 0x030e8000 (0x32)
+Total of 950272 bytes were the same
+u-boot>
+</pre>
+
+I tried the same procedure as above before running "eraseall" and got a mismatch at the same address.  0x10028000+0xe8000 is 0x10110000.  Maybe this segment in the flash has gone bad?
+
+
+Thanks,<br/>
+Milind
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Milind
+
+Thank you for your cooperation in trying to assess the cause of the problem. I'm afraid your flash is indeed faulty and needs to be replaced. I'm sorry for any inconvenience caused. If you would be so kind as to contact [http://www.systronics.ch/wwwdeutsch/produkte/vision/frame_vision.html Systronics] and ask them to exchange your camera, that would probably be the simplest solution. Maybe you could also provide a link to this forum thread when reporting the faulty behavior.
+
+Kind regards
+
+Markus
+
+
+
+### comment: koolness
+##################################################
+
+Hi Markus,
+
+I have contacted Systronics to initiate an RMA type transaction.
+
+In the meantime, I should have tried this earlier, but I think I've found a workaround.  As I indicated in the last post, it seemed as if the 64KiB flash segment at 0x10110000 was bad.  So I tried the following in u-boot:
+
+<pre>
+u-boot> tftp 2000000 uImage
+Using Blackfin EMAC device
+TFTP from server 192.168.1.2; our IP address is 192.168.1.30
+Filename 'uImage'.
+Load address: 0x2000000
+Loading: #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         ###############################
+done
+Bytes transferred = 2818559 (2b01ff hex)
+u-boot> cp.b 2000000 10120000 2b01ff
+</pre>
+If I then do:
+<pre>
+u-boot> bootm 10120000
+</pre>
+the kernel loads and runs fine without CRC errors.  Granted, this leaves me under 3MiB of usable flash space, but it's enough for my current kernel.  I will go ahead with the RMA when I finish with the current immediate need for the camera.
+
+
+Thanks,<br/>
+Milind
+
+
+
+
+### comment: mso99
+##################################################
+
+Hi, 
+i don't really think this is an hardware issue. 
+
+I use a srv-1 cam, not a leanXCam. Their hardware is based on the same processor (BF537) the cam module is different. Anyway compiling and installing Linux seems to follow the same procedure.
+
+This is what I have done for my srv-1 board:
+
+-flashed a provided U-Boot and Linux image for my srv-1
+ this worked perfect.
+
+- I decided to compile my own u-boot. No Problem.
+- Installed it. No Problem.
+
+- Compiled my own linux. No Problem.
+- Installed my own linux.
+   ---> I get the same problem as you:
+        Verifying Checksum ... Bad Data CRC   !?!?!
+
+My srv-1 board is quite new. Every other application runs.
+The difference between my own compiled linux and the provided linux is the file size. (mine: 3.42 MB provided: 3 MB)
+
+As this problem appears on both hardware boards leanXcam and srv-1 I assume this is not a real hardware problem.
+
+Maybe it's a software bug for big image sizes. To exclude a hardware issue, it would be cool if you could send your image, which is not working, to someone else who could check if it is running on his leanxcam board.
+u-boot versions should be compared.
+
+
+
+
+
+
+
+### comment: koolness
+##################################################
+
+Hi mso99,
+
+I installed the same kernel image on another leanXcam (using "boot updlinux" from the u-boot prompt), and this leanXcam does not show the bad CRC error.  Since the same image works with a new leanXcam, but does not with the old one, I contend this is a HW problem.
+
+One thing I noticed while playing with the old and (presumably) defective leanXcam was that the "imgupd" takes a different amount of time to run than the "updlinux" method from u-boot.  This has made me suspicious of "imgupd", and I will be using "updlinux" for any future experiments.
+
+You are welcome to try my uImage.  Is there a way I can send you a large file?
+
+
+Thanks,<br/>
+Milind
+
+
+
+### comment: mso99
+##################################################
+
+don't think  this would work, as I don'T have a leanXcam but a bf537 based srv-1 cam.
+
+hm strange, my cam is brand new. so I don't hope it's a hardware problem...
+
+
+

@@ -1,0 +1,121 @@
+title: Beispiele kompilieren
+
+Hallo, 
+
+ich habe heute versucht die Beispiele, die im Downloadbereich verfügbar sind, zu kompilieren. Leider habe ich bis jetzt nicht geschafft, da der Makefile für eine ältere Version des Compilers geschrieben zu sein scheint. Genauer gesagt habe ich versucht das Beispiel "bmp_target" zu kompilieren. Vorher habe ich die Pfade für "lib" und "inc" im Makefile angepasst. Dies sind die Warnungen und Fehler, die ich dabei zurückbekommen habe: 
+
+<pre>
+oscar@oscar:~/Desktop/tutorial$ make get
+Configured Oscar framework.
+oscar@oscar:~/Desktop/tutorial$ make bmp_target
+Compiling for target..
+bfin-uclinux-gcc bmp.c lib/libosc_target.a -Wall -pedantic -O2 -DOSC_TARGET \
+	-DOSC_TARGET -Wl,-elf2flt="-s 1048576" -lbfdsp -o bmp_target
+In file included from inc/oscar.h:34,
+                 from bmp.c:24:
+inc/version.h:32:8: warning: C++ style comments are not allowed in ISO C90
+inc/version.h:32:8: warning: (this will be reported only once per input file)
+In file included from inc/oscar.h:35,
+                 from bmp.c:24:
+inc/error.h:24:39: warning: ISO C does not permit named variadic macros
+inc/error.h:27:32: warning: ISO C does not permit named variadic macros
+inc/error.h:48:1: warning: C++ style comments are not allowed in ISO C90
+inc/error.h:48:1: warning: (this will be reported only once per input file)
+inc/error.h:95:34: warning: ISO C does not permit named variadic macros
+inc/error.h:102:27: warning: ISO C does not permit named variadic macros
+inc/error.h:114:31: warning: ISO C does not permit named variadic macros
+inc/error.h:129:27: warning: ISO C does not permit named variadic macros
+inc/error.h:147:39: warning: ISO C does not permit named variadic macros
+inc/error.h:160:35: warning: ISO C does not permit named variadic macros
+inc/error.h:165:27: warning: ISO C does not permit named variadic macros
+inc/error.h:173:25: warning: ISO C does not permit named variadic macros
+inc/error.h:180:28: warning: ISO C does not permit named variadic macros
+inc/error.h:185:27: warning: ISO C does not permit named variadic macros
+In file included from inc/pool.h:27,
+                 from inc/oscar.h:36,
+                 from bmp.c:24:
+inc/support.h:53:8: warning: C++ style comments are not allowed in ISO C90
+inc/support.h:53:8: warning: (this will be reported only once per input file)
+In file included from inc/oscar.h:36,
+                 from bmp.c:24:
+inc/pool.h:72:8: warning: C++ style comments are not allowed in ISO C90
+inc/pool.h:72:8: warning: (this will be reported only once per input file)
+In file included from inc/oscar.h:37,
+                 from bmp.c:24:
+inc/list.h:76:8: warning: C++ style comments are not allowed in ISO C90
+inc/list.h:76:8: warning: (this will be reported only once per input file)
+In file included from bmp.c:24:
+inc/oscar.h:47: warning: ISO C90 does not support flexible array members
+In file included from bmp.c:24:
+inc/oscar.h:54:27: warning: ISO C does not permit named variadic macros
+In file included from inc/board.h:4,
+                 from inc/oscar.h:106,
+                 from bmp.c:24:
+inc/cfg.h:116: warning: comma at end of enumerator list
+In file included from inc/board.h:14,
+                 from inc/oscar.h:106,
+                 from bmp.c:24:
+inc/sim.h:82:8: warning: C++ style comments are not allowed in ISO C90
+inc/sim.h:82:8: warning: (this will be reported only once per input file)
+In file included from inc/board.h:15,
+                 from inc/oscar.h:106,
+                 from bmp.c:24:
+inc/srd.h:89:8: warning: C++ style comments are not allowed in ISO C90
+inc/srd.h:89:8: warning: (this will be reported only once per input file)
+In file included from inc/board.h:16,
+                 from inc/oscar.h:106,
+                 from bmp.c:24:
+inc/sup.h:119: warning: ISO C90 does not support ‘long long’
+inc/sup.h:175: warning: ISO C90 does not support ‘long long’
+inc/sup.h:175: warning: ISO C90 does not support ‘long long’
+inc/sup.h:189: warning: ISO C90 does not support ‘long long’
+inc/sup.h:189: warning: ISO C90 does not support ‘long long’
+inc/sup.h:203: warning: ISO C90 does not support ‘long long’
+inc/sup.h:203: warning: ISO C90 does not support ‘long long’
+In file included from inc/board.h:16,
+                 from inc/oscar.h:106,
+                 from bmp.c:24:
+inc/sup.h:428:8: warning: C++ style comments are not allowed in ISO C90
+inc/sup.h:428:8: warning: (this will be reported only once per input file)
+In file included from inc/board.h:17,
+                 from inc/oscar.h:106,
+                 from bmp.c:24:
+inc/swr.h:118:8: warning: C++ style comments are not allowed in ISO C90
+inc/swr.h:118:8: warning: (this will be reported only once per input file)
+In file included from inc/board.h:18,
+                 from inc/oscar.h:106,
+                 from bmp.c:24:
+inc/vis.h:354:8: warning: C++ style comments are not allowed in ISO C90
+inc/vis.h:354:8: warning: (this will be reported only once per input file)
+bmp.c: In function ‘main’:
+bmp.c:44: error: initializer element is not constant
+bmp.c:44: error: (near initialization for ‘_modules[0]’)
+bmp.c:44: warning: ISO C forbids braced-groups within expressions
+bmp.c:47: warning: implicit declaration of function ‘OscBmpCreate’
+bmp.c:64: warning: implicit declaration of function ‘OscBmpDestroy’
+make: *** [bmp_target] Error 1
+</pre>
+
+
+Leider weiß ich nicht, welche Compilereinstellungen für diese Version nötig sind. (gcc version 4.2.4 (Ubuntu 4.2.4-1ubuntu3))
+Ich verwende das SDK vom Juni 2009. 
+
+Weiß jemand, welche Einstellungen im Makefile nötig sind, damit das Beispiel fehlerfrei compiliert wird?
+Vielen Dank im Voraus
+Pascal
+
+
+### comment: brossi
+##################################################
+
+Hallo Pascal,
+
+Das Tutorial ist nicht mit dem neuen Framework kompatibel. Am besten arbeitest du mit app-template oder basic-template und dem [[Oscar Software Framework Manual]]. (Wir arbeiten zurzeit daran dieses Manual für die neuste Framework-Version anzupassen.)
+
+Falls du trotzdem das Tutorial verwenden möchtest, lade die ältere Framework-Version v1.3-p1 herunter, extrahiere den Ordner "OSCAR_v1.3-p1" ins Tutorial-Verzeichnis, erzeuge das Framework (Skript "configure" ausführen, dann make) und ändere im Makefile den symlink (@ [ -d "./Oscar_v1.3-p1" ] && ln -sf ./Oscar_v1.3-p1 oscar).
+
+Gruss
+Steven
+
+
+

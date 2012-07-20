@@ -1,0 +1,70 @@
+title: basic-template error
+
+It works OK after "make" and "make deploy" and "make run".
+In putty I can see "Count is xxx".
+
+But when I delete the line:
+  OscCall( OscVisDebayer, data.pictureRaw.data, OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_HEIGHT, enBayerOrder, data.pictureColor.data);
+
+when run,I can't see "Count is xxx" in putyy.
+
+Can someone tell me why? 
+Thanks !
+
+Below is my "process_frame.c", and I didn't change the main.c.
+
+#include "template.h"
+int s16MyCount=0;
+OscFunction(ProcessFrame)
+	enum EnBayerOrder enBayerOrder;
+
+	/* Debayer to full size color image. Color sensor assumed. */
+     OscCall( OscCamGetBayerOrder, &enBayerOrder, 0, 0);// get the raw datas RGB order
+     //OscCall( OscVisDebayer, data.pictureRaw.data, OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_HEIGHT, enBayerOrder, data.pictureColor.data);
+    
+
+	/* Or debayer to quarter size grey image. Color sensor assumed. */
+   OscCall( OscVisVectorDebayerGrey, &data.pictureRaw, &data.pictureGrey);
+    s16MyCount ++;
+    if( (s16MyCount & 0x00ff) ==0x0000ff)
+    {
+      printf("\n Count is %d",s16MyCount);
+
+    }
+
+	/* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
+	/* |                                                                 */
+	/* |                    Add your code here                           */
+	/* |                                                                 */
+	/* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
+OscFunctionEnd()
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+I think it is due to data.pictureRaw not being initialized with the picture dimensions. Try to add this (either somewhere in main.c or at the top of your process_frame function):
+
+  data.pictureRaw.width = OSC_CAM_MAX_IMAGE_WIDTH;
+  data.pictureRaw.height = OSC_CAM_MAX_IMAGE_HEIGHT;
+
+In any case, I would recommend you to use web-view-cpp as a starting point for your application instead of basic-template.
+
+Kind regards
+
+Markus
+
+
+
+### comment: mvfree
+##################################################
+
+Tomorrow I will try your suggest. 
+I have simply test the web-view application(not -cpp) and it works well. But I reviewed the source files, they are too complicated for me. I want to check the image locally on the machine,but I have no idea about where I can insert my check_frame() function. 
+On this site,I didn't find the detail description about this application,can you give me more ?
+ Thanks again!
+
+
+

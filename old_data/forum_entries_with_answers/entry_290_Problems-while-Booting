@@ -1,0 +1,225 @@
+title: Problems while Booting
+
+Hallo zusammen,
+
+ich arbeite an einer LeanXcam, die gemeinsam mit einem Sensor der kontiniuierlich ein daten via RS232 sendet, betrieben wird.
+Der Sensor beginnt unmittelbar nach dem Einschalten der Versorgungsspannung zu senden. 
+
+Das scheint den Bootvorgang erheblich zu stören. Wenn der Sensor bereits beim Bootvorgang angeschlossen ist, erhalte ich keinen Zugriff auf den Ethernet Port. Auch die rote Signal LED, welche anzeigt dass eine Applikation läuft, erlischt nicht. Ich vermute das Board hängt sich bereits beim Booten auf.
+Wenn der Sensor erst nach dem Booten angeschlossen bzw. mit Spannung versorgt wird, laufen sowohl die LeanXcam als auch die Applikation einwandfrei.
+
+Ich suche nun nach anderen Möglichkeiten um dieses Problem zu lösen, als den Sensor über einen der IO Ports einzuschalten. 
+Kann man den RS232 Port während des Bootvorganges deaktivieren?
+
+Ich arbeite übrigends das erste Mal mit einer LeanXcam und uclinux und bin generell noch ein Programmier-Neuling.
+Bitte verzeiht mir daher, dass ich vielleicht die eine oder andere "blöde" Frage stellen muss.
+
+MFG
+
+
+PS.: Ich kann das Ganze natürlich auch auf Englisch schildern, wenn nötig bitte einfach sagen.
+
+
+### comment: sam
+##################################################
+
+Hallo herzog-wbs,
+
+während dem Aufstarten der leanXcam kommt zuerst der Bootloader U-Boot zum Zuge, welcher anschliessend das Betriebssystem uClinux startet. U-Boot nutzt eine konfigurierbare Verzögerung (Umgebungsvariable bootdelay) vor dem Autostart von uClinux. Während dieser Zeit kann U-Boot mit einem ankommenden Zeichen auf der seriellen Schnittstelle unterbrochen werden und geht in den interaktiven Modus über. Als Folge davon wird uClinux und eine möglicherweise konfigurierte Applikation nicht gestartet.
+
+Um U-Boot nicht unterbrechbar zu machen, kann der bootdelay auf 0 gesetzt werden  (allerdings wird man konsequenterweise U-Boot nicht mehr in den interaktiven Modus bringen können).
+ >Linux promt> fw_setenv bootdelay 0
+
+Gruss,
+-Sam
+
+
+
+
+
+### comment: herzog-wbs
+##################################################
+
+Danke für die Antwort,
+
+diese Idee ist mir auch schon gekommen, ich werde das aber lassen. Die lösung mit einem der GPIO's tuts auch.
+in der Zwischenzeit habe ich es aber geschafft das Uboot bzw. die ein Einstellungen im Envoirement zu crashen.
+
+Nun kann ich weder mit SSH oder Putty auf das Board zugreifen auch ein anpingen funktioniert nicht.
+Wenn ich via rs232 im Bootloader bin kann ich über tftp auf meinen server zugreifen. Daraus schließe ich dass der Ethernet Port an sich funktioniert.
+Aus dem Protokoll des tftp-Servers kann ich auch entnehmen dass ich die Richtige IP eingebe wenn ich versuche mit SSH oder Putty zu verbinden.
+Ein Update des Bootloaders und von uclinux habe ich bereits gemacht.
+
+Meine Envoirement-Einstellungen sind:
+
+bootcmd=run boot<\r><\n>
+
+bootdelay=2<\r><\n>
+
+baudrate=115200<\r><\n>
+
+loads_echo=1<\r><\n>
+
+autoload=no<\r><\n>
+
+rootpath=/romfs<\r><\n>
+
+hostname=bf537-leanXcam<\r><\n>
+
+loadaddr=0x1000000<\r><\n>
+
+flash_base_linux=0x10028000<\r><\n>
+
+flash_base_monitor=0x10000000<\r><\n>
+
+loadaddr-linux=0x2000000<\r><\n>
+
+boot=bootm $(flash_base_linux)<\r><\n>
+
+nokgdbargs=setenv bootargs root=/dev/mtdblock0 rw console=ttyBF0,115200<\r><\n>
+
+nfsargs=setenv bootargs root=/dev/nfs rw <\r><\n>
+
+nfsroot=$(serverip):$(rootpath) console=ttyBF0,57600<\r><\n>
+
+upduboot=tftp $(loadaddr) u-boot.ldr; cp.b $(loadaddr) $(flash_base_monitor) $(filesize) <\r><\n>
+
+updlinux=tftp $(loadaddr-linux) uImage; cp.b $(loadaddr-linux) $(flash_base_linux) $(filesize)<\r><\n>
+
+tstuboot=tftp $(loadaddr) u-boot.bin; go $(loadaddr)<\r><\n>
+
+tstlinux=tftp $(loadaddr-linux) uImage; bootm $(loadaddr-linux)<\r><\n>
+
+ethaddr=00:a0:10:00:7d:e4<\r><\n>
+
+hwrev=LX_1.1_C<\r><\n>
+
+ethact=Blackfin EMAC<\r><\n>
+
+filesize=2c9019<\r><\n>
+
+fileaddr=2000000<\r><\n>
+
+gatewayip=192.168.1.2<\r><\n>
+
+netmask=255.255.255.0<\r><\n>
+
+ipaddr=192.168.1.11<\r><\n>
+
+serverip=192.168.1.232<\r><\n>
+
+stdin=serial<\r><\n>
+
+stdout=serial<\r><\n>
+
+stderr=serial<\r><\n>
+
+Environment size: 935/16380 bytes<\r><\n>
+
+
+gibt es eine Möglichkeit dem bootloader "saubere" Einstellungen zu übertragen? 
+Ich dache das geht vielleicht mit einem Update des Bootloaders, dem war aber nicht so.
+
+ich hoffe mir kann da jemand weiterhelfen.
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo
+
+Ein Zugriff über SSH, respektive Putty, funktioniert in nicht wenn sich die Kamera noch im Bootloader befindet, sondern erst wenn sie fertig in uCLinux gebootet hat.
+
+Welche Fehlermeldung wird von der Kamera über RS232 ausgegeben, wenn versucht wird, in uCLinux zu booten anstatt auf die Bootloader-Konsole zuzugreifen? Ich sehe in den Umgebungsvariablen auf den ersten Blick keine Ungereimtheiten. 
+
+Gruss
+
+Markus
+
+
+
+### comment: herzog-wbs
+##################################################
+
+hallo Markus,
+
+Danke für die Antwort.
+
+Ich bin darüber im Klaren dass ich nicht über SSH auf das Board zugreifen kann solange ucLinux noch nicht gebootet hat.
+Das Problem is: Linux bootet nicht, bzw nicht fertig.
+
+Ich habe es fertig gebracht mir den Bootvorgang am Hyperterminal anzeigen zu lassen.
+Folgende Meldung kommt zum Schluss:
+
+NET: Registered protocol family 17
+
+VFS: Cannot open root device "<NULL>" or unknown-block(0,0)
+
+Please append a correct "root=" boot option; here are the available partitions:
+
+1f00            8192 mtdblock0 (driver?)
+
+1f01             128 mtdblock1 (driver?)
+
+1f02              16 mtdblock2 (driver?)
+
+1f03              16 mtdblock3 (driver?)
+
+1f04            3936 mtdblock4 (driver?)
+
+1f05            4096 mtdblock5 (driver?)
+
+Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(0,0)
+
+
+
+Werden die Bootargs im Envoirement des Uboot eingestellt? Wenn ja wie?
+
+
+
+
+
+### comment: herzog-wbs
+##################################################
+
+Ich sollte aufhören Fragen zu stellen und diese dann sofort selbst zu bantworten!
+
+Ja man kann/muss bootargs im Envoirement des Uboot einstellen damit uclinux richtig bootet.
+
+mit bootargs "root=/dev/mtdblock0" rw klappt es!
+
+in einer anderen Zeile heißt es:
+
+nokgdbargs=setenv bootargs "root=/dev/mtdblock0 rw console=ttyBF0,57600"
+Ich frag mich noch was das "nokgdbargs" bedeuten könnte?
+
+Wie auch immer:
+
+Danke an alle die sich für mich den Kopf zubrochen haben!
+
+LG Andi
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Andi
+
+Ja, jetzt fehlt mir auch auf das die Environment-Variable 'bootargs' in der Liste fehlt. ;-) Gratulation zum Selber-Lösen! 
+
+Der vollständige, standardmässig konfigurierte Eintrag für bootargs ist:
+
+ root=/dev/mtdblock0 rw console=ttyBF0,115200
+
+Ohne den zweiten Teil gibt es einfach keine Boot-Konsole über RS232.
+
+Mit bestem Gruss
+
+Markus
+
+P.S.: KGDB ist der Linux kernel debugger. Dieser wird nur benötigt wenn am Linux Kernel gearbeitet wird.
+
+
+

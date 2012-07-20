@@ -1,0 +1,206 @@
+title: Double buffering issue
+
+Hi,
+
+i'm trying to improve processor usage by implementing double buffer. The old code looks like this:
+
+<c>
+//-----OLD CODE----
+
+while( true )
+{
+    //aquire frame
+    setup();
+    trigger();
+    capture();
+    //
+
+   some_processing(); //process frame
+}
+</c>
+
+Here's the new code (not working properly):
+
+<c>
+//-----NEW CODE----
+
+//aquire frame N
+setup();
+trigger();
+capture();
+//
+
+while( true )
+{
+    //setup frame N+1
+    setup();
+    trigger();
+    //
+
+   some_processing(); //process frame N
+
+   //trigger(); //(stupid) second trigger
+   capture(); //wait until frame N+1 is done
+}
+</c>
+
+
+The problem is that frame N+1 is never done. The function blocks forever unless I put a second trigger() call before the capture function. Is that normal?
+Here's a sample that reproduces the problem:
+
+<c>
+#include <oscar.h>
+
+static uint8 frameBuffer0[OSC_CAM_MAX_IMAGE_WIDTH * OSC_CAM_MAX_IMAGE_HEIGHT];
+static uint8 frameBuffer1[OSC_CAM_MAX_IMAGE_WIDTH * OSC_CAM_MAX_IMAGE_HEIGHT];
+static uint8 fbGray[(OSC_CAM_MAX_IMAGE_WIDTH / 2) * (OSC_CAM_MAX_IMAGE_HEIGHT / 2)];
+
+int main()
+{
+	struct OSC_PICTURE rawPic, outPic;
+
+	OscCreate(
+		&OscModule_cam,
+		&OscModule_bmp,
+		&OscModule_vis,
+		&OscModule_gpio,
+		&OscModule_log );
+
+	OscLogSetConsoleLogLevel( DEBUG );
+	OscLogSetFileLogLevel( DEBUG );
+
+	OscCamPresetRegs();
+	OscCamSetupPerspective( OSC_CAM_PERSPECTIVE_180DEG_ROTATE);
+	OscCamSetShutterWidth( 5000 );
+	OscCamSetAreaOfInterest( 0, 0, OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_HEIGHT );
+
+	OscCamSetFrameBuffer( 0, OSC_CAM_MAX_IMAGE_WIDTH * OSC_CAM_MAX_IMAGE_HEIGHT, frameBuffer0, TRUE );
+	OscCamSetFrameBuffer( 1, OSC_CAM_MAX_IMAGE_WIDTH * OSC_CAM_MAX_IMAGE_HEIGHT, frameBuffer1, TRUE );
+
+	uint8 doubleBufferIDs[2] = { 0, 1 };
+	OscCamCreateMultiBuffer( 2, doubleBufferIDs );
+
+	rawPic.width = OSC_CAM_MAX_IMAGE_WIDTH;
+	rawPic.height = OSC_CAM_MAX_IMAGE_HEIGHT;
+	outPic.type = OSC_PICTURE_GREYSCALE;
+	outPic.data = fbGray;
+
+	//aquire Frame N
+	OscCamSetupCapture( OSC_CAM_MULTI_BUFFER );
+	OscGpioTriggerImage();
+	OscCamReadPicture( OSC_CAM_MULTI_BUFFER, (uint8**) (&(rawPic.data)), 0, 0 );
+	//
+
+	for( int i = 0; i < 10; i++ )
+	{
+		//setup Frame N+1
+		OscCamSetupCapture( OSC_CAM_MULTI_BUFFER );
+		OscGpioTriggerImage();
+		//
+
+		//some processing with Frame N
+		OscVisVectorDebayerGrey( &rawPic, &outPic );
+
+		char buff[15];
+		sprintf( buff, "/tmpfs/gray_img_%d.bmp", i );
+		OscBmpWrite( &outPic, buff );
+		//
+
+		//aquire Frame N+1
+		//OscGpioTriggerImage(); //uncomment to make it work!
+		OscCamReadPicture( OSC_CAM_MULTI_BUFFER, (uint8**) (&(rawPic.data)), 0, 0 ); //blocks forever
+	}
+
+	OscDestroy();
+
+	return 0;
+}
+</c>
+
+I've built the code with these commands:
+
+bfin-uclinux-g++ -DOSC_TARGET -I../../../oscar/include -O3 -mfast-fp -Wall -c -fmessage-length=0 -mcpu=bf537-0.3 -MMD -MP -MF"main.d" -MT"main.d" -o"main.o" "../main.cpp"
+
+bfin-uclinux-g++ -L../../../oscar/library -mcpu=bf537-0.3 -elf2flt -o"output" -Wl,-elf2flt="-s 1048576" ./main.o -losc_target -lm -lbfdsp
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Diego
+
+I think I know what the problem is. Due to the loop setup you are effectively triggering a new image (almost) instantly after the last one was transferred to the processor (OscCamReadPicture). The problem there is that the CMOS sensor requires a small delay (vertical blank time) before being ready again to capture a new image. The way the code is arranged the triggering of the next image falls right into this vertical blank time. The second trigger command though, the one that works, is executed late enough, because time-intensive calculations are done in between. 
+
+The solution is to insert a short sleep (or a busy loop/calculations) of 1-2 milliseconds between OscCamReadPicture() and OscGpioTriggerImage(). 
+
+You can do this with:
+ usleep(2000);
+
+This work-around is also used in our template applications.
+
+Kind regards
+
+Markus
+
+
+
+### comment: diego_invisys
+##################################################
+
+Thanks for your promptly reply. I've changed the code and everything is fine now. As you suggested, I've inserted some code that never takes less than 3 ms to complete, time enough to prepare the sensor for the next frame. Processor usage is over 98%!. Thank you very much. Here's a snap:
+
+<c>
+//-----NEW CODE----
+
+//aquire frame N
+setup();
+trigger();
+capture();
+pre_processing(); //added code
+//
+
+while( true )
+{
+    //setup frame N+1
+    setup();
+    trigger();
+    //
+
+   major_processing(); //process frame N
+
+   capture(); //wait until frame N+1 is done
+   pre_processing(); //added code
+}
+</c>
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Congratulations, glad to having been able to help with this problem. 
+
+Pardon my curiosity, but what frame rate are you achieving now? With what kind of algorithm? 
+
+Kind Regards
+
+Markus
+
+
+
+### comment: diego_invisys
+##################################################
+
+Markus,
+
+currently I can capture and process 14 frames per second, which is more than sufficient for my people counting/tracking algorithm. Basically, it's the OpenCV blob tracker as described in http://opencv.willowgarage.com/wiki/VideoSurveillance with added functionality. It handles occlusion and (partially...) shadows.
+
+
+Regards,
+
+Diego.
+
+
+

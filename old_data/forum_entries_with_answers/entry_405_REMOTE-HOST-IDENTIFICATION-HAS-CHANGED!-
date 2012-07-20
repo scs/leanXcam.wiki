@@ -1,0 +1,41 @@
+title: REMOTE HOST IDENTIFICATION HAS CHANGED! 
+
+today I use a new cam.but when I make deploy ,I can move the file into the target .and the follows are the messages return.
+
+make deploy 
+rm -rf web_view_cpp.app
+cp -rL app web_view_cpp.app
+tar c -h -C www . | gzip > web_view_cpp.app/www.tar.gz
+tar c web_view_cpp.app | ssh root@192.168.1.10 'rm -rf web_view_cpp.app && tar x -C /mnt/app/' || true
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+Someone could be eavesdropping on you right now (man-in-the-middle attack)!
+It is also possible that the RSA host key has just been changed.
+The fingerprint for the RSA key sent by the remote host is
+d0:ac:60:51:d3:d0:4a:9e:fe:44:c6:6c:93:f9:6d:98.
+Please contact your system administrator.
+Add correct host key in /home/oscar/.ssh/known_hosts to get rid of this message.
+Offending key in /home/oscar/.ssh/known_hosts:1
+RSA host key for 192.168.1.10 has changed and you have requested strict checking.
+Host key verification failed.
+
+
+ By the way I can telnet to the cam!!! and I have open the file"known_hosts",but what can I do next. there is a list of code in this file that hard to understand.
+
+please help.
+your
+
+
+### comment: MarkusB
+##################################################
+
+This message is coming from your host, not the leanXcam. Just delete the first line of known_hosts (/home/oscar/.ssh/known_hosts:1) and then it should be fine. Alternatively you can also delete everything in known_hosts, it shouldn't break anything.
+
+Kind regards
+
+Markus
+
+
+

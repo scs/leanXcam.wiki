@@ -1,0 +1,224 @@
+title: script started in runapp.sh, but no more access from network
+
+I tried to start the example script alarm_target from the tutorial. To start, I put the following line in the runapp.sh script
+[ -x alarm_target ] && ./alarm_target
+
+The script works (we put two led's on gpio) but now, every connection will be refused
+x@x:/tutorial$ ssh root@192.168.1.10
+ssh: connect to host 192.168.1.10 port 22: Connection refused
+
+FTP doesn't work either. Is there any other way to connect to the camera and remove the execution line from the runapp.sh script except this try: http://leanxcam.origo.ethz.ch/wiki/users_guide_using_uclinux#Recovering_a_corrupted_system
+
+Thx a lot
+
+Martin
+
+
+### comment: MarkusB
+##################################################
+
+Hi Martin
+
+Your situation unfortunately sounds all too familiar. The problem is that, due to a bug in the linux shell used on the camera (msh), the runapp.sh script started in /etc/rc is started in the foreground instead of the background. Because your runapp.sh script starts alarm_target also in the foreground, it never finishes. Finally, inittab, which starts all the network daemons (FTP, web, ssh etc.) is only executed AFTER /etc/rc returns (which is never the case).
+
+Long story short: 
+Your camera is not reachable over the network anymore (unless you find a way to crash your alarm_target application!?). You will need access to the serial port. Once you have access to the U-Boot console though, you do not necessarily have to reinstall U-Boot and Linux but can temporarily disable launching runapp.sh with the following commands:
+
+ setenv runscript
+ saveenv
+ boot
+
+Afterwards, your camera should be reachable over the network again. You can then modify the runapp.sh script to launch your application in the background. Do NOT simply put an ampersand (&) behind the command launching your app, but rather rewrite it like this:
+
+ if [ -x alarm_target ]; then
+    ./alarm_target &
+ fi
+
+Otherwise the shell bug mentioned above will leave you with a bricked camera again. I'm not 100% sure but I think this should really start it in the background. Afterwards you can reactivate the automatic launching by executing:
+
+ fw_setenv runscript runapp.sh
+
+In any case, I would strongly recommend you (and everyone else) to update to the newest Version of our Linux, which has a workaround in place to prevent this behavior. 
+
+We apologize for the inconvenience and whish you good luck with your salvage operation.
+
+Markus
+
+
+
+
+
+### comment: kurmamar
+##################################################
+
+Hi Markus
+Thanks for the answer. We tried connecting the board over RS232 with minicom, hyperterminal and ldrviewer. We couldn't connect with one of them. Is there any reply message of the board?
+
+After we sent the 3 commands (setenv etc..) and tried to connect over RJ45, we get the answer "No route to host". If we removed the jumper and tried again (removed the power supply during removing the jumper), we got the old message "Connection refused".
+
+We're pretty sure that the cables are connected correctly.
+
+Martin
+
+
+
+### comment: MarkusB
+##################################################
+
+Did you try booting the camera WITHOUT boot jumper? If you have the RS232 cable attached and open the COM port with a terminal program (Hyperterminal/minicom/TTerm etc.) while booting, you should see a lot of text output as the bootloader and then Linux boots (Probing of hardware, initialization of drivers etc.). After the boot process finishes you should see the startup message of your alarm_target program and afterwards your console should be blocked (because alarm_target never exits).
+
+Now, at the very start of the boot process you should see a message similar to:
+
+ Press any key to stop booting  5
+
+and a small countdown. After pressing a key while this message displays this should give you access to the bootloader (U-Boot) console. This is where you enter the commands I mentioned in the last post.
+
+I'm sorry if I was a bit unclear. If you have the boot jumper on, the camera tries to boot FROM the serial port instead of the flash, meaning that you have to supply it with an executable (the boot loader) with the help of the ldrviewer program. This is only ever necessary after production or when the boot loader on the flash has been corrupted.
+
+I hope this solves your issue, otherwise I'm a bit puzzled. Please do keep us up posted on your progress. I will not be reachable today but can check back tomorrow morning.
+
+Good luck!
+
+Markus
+
+
+
+### comment: kurmamar
+##################################################
+
+Hi Markus
+
+Thanks for the help.
+
+We had to remove the boot jumper. Afterwards we didn't receive any signal. With the KO we tested the pins of the serial port for any traffic. That's why we changed the RX and the TX cable and with a working terminal (hterm), we got finally the text you described.
+
+With your manual (http://leanxcam.origo.ethz.ch/wiki/users_guide_using_uclinux#Updating_uClinux_and_U-Boot) we updated to the current versions, changed the runapp.sh entries and now it works.
+
+Perhaps we'll see each other at the Absolvententag Winterthur on 11th March 2009
+
+Martin
+
+
+For them with the same problem, this could be useful links:
+
+http://docs.blackfin.uclinux.org/doku.php?id=bootloaders:u-boot
+
+http://docs.blackfin.uclinux.org/doku.php?id=setting_up_a_tftp_server
+
+
+
+### comment: Amaiatxu
+##################################################
+
+Hi!
+
+
+I've started using leanXcam recently, and though at the beginning I had no problem to connect or to see the image over the web browser, suddenly last week all the problems began. I haven't even tried any application, so I'm quite confused about which the causes of the problem are.
+To start I wasn't able to see the image on the web browser, and when checking whether all the files where in the right place I found out that neither runnap.sh nor www.tar.gz where at the camera. So to solve it, I tried to update the uClinux as it is explained in http://leanxcam.origo.ethz.ch/wiki/users_guide_using_uclinux, but I didn't do it for U-Boot. So now I can't access the camera anyhow....
+Now I should follow what is said in  http://leanxcam.origo.ethz.ch/wiki/users_guide_using_uclinux#Recovering_a_corrupted_system external, but I'm afraid of making it worse and breaking it permanently, so I'm looking for some advise.
+
+Thank you!
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Amaia
+
+According to your description I assume it assume it was the uClinux update that somehow went wrong (power removal during update?). The camera should still work after updating uClinux without updating U-Boot.
+
+I updated the section [http://leanxcam.origo.ethz.ch/wiki/users_guide_using_uclinux#Recovering_a_corrupted_system 'Recovering a corrupted system'] for you and for others, trying to make it a bit clearer. Please go through the steps in [http://leanxcam.origo.ethz.ch/wiki/users_guide_using_uclinux#Diagnosing_the_type_of_failure 'Diagnosing the type of failure'] and if you have concrete questions, ask them here. 
+
+Good luck and don't despair, I'm sure we will be able to save your camera.
+
+Markus
+
+
+
+### comment: Amaiatxu
+##################################################
+
+Hi!!
+
+You were right, I've finally connected the camera through the serial port, create de runnap.sh in mnt/app. And it seems to work, but still there's something wrong. When trying to connect over the web browser it appears: "403 Forbidden
+Your client does not have permission to get URL / from this server. " and I think that's due to the missed file www.tar.gz. How could I recover it? Can you sent it to me please?
+
+Thanks for all,
+
+Amaia
+
+
+
+### comment: baettig
+##################################################
+
+Hi!
+
+Download the example applications: [ http://leanxcam.origo.ethz.ch/download/940 ]
+and compile the web viewer:
+
+ cd Applications_v1.0/viewers/web-view
+ make config
+ make
+ make deploy
+
+This builds the web viewer application and copies it to the camera. Everything is packed in a single file: www.tar.gz
+
+If you add the following line to the runapp.sh, it will be unpacked when you boot the camera:
+ [ -e www.tar.gz ] && gzip -d < www.tar.gz | tar -x -C /home/httpd/
+That's it. Enjoy ;-)
+
+Reto
+
+
+
+### comment: Amaiatxu
+##################################################
+
+Hi!
+
+Sorry again!! But it seems to be impossible that I can make anything works... I've done what you told me but obtained the following answer:
+
+alejarazu@alejarazu:~/Applications_v1.0/viewers/web-view$ make config
+Enter the path to the framework you want to use, [oscar]: oscar
+Enter the IP address of the target device [130.206.160.252]: 130.206.160.252
+Configured Oscar framework.
+alejarazu@alejarazu:~/Applications_v1.0/viewers/web-view$ make 
+make: *** No hay ninguna regla para construir el objetivo `inc/*.h', necesario para `target'.  Alto. <There's no rule to make 'inc/*.h', necessary for 'target'>
+alejarazu@alejarazu:~/Applications_v1.0/viewers/web-view$ 
+
+So, where should I be when doing this, or what else do I need?
+I'm so lost... 
+
+In my laptop I've got Windows vista, and so I installed VirtualBox. And in another PC I'm working under linux, and I did what you tell me but it is then when it appeared the error that I show you above..
+
+Any idea of what should I do?
+
+Thank you so much,
+
+Amaia
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Amaia
+
+The problem is probably that the Oscar framework, which is needed by the application template, is not compiled. Download the Oscar framework from [http://leanxcam.origo.ethz.ch/download/1170 here] and extract it to your web-view directory. This should create the subfolder Oscar_v1.3-p1. Rename the folder, configure and compile the framework as follows:
+
+ cd web-view
+ mv Oscar_v1.3-p1 oscar
+ make config
+ make
+
+Afterwards, retry to compile web-view; it should work this time.
+
+Good luck
+
+Markus
+
+
+

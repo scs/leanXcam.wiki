@@ -1,0 +1,154 @@
+title: leanXstream und aktueller Framework oscar2.0 
+
+Hallo Zusammen,
+
+mit dem Framework oscar1.3 haben wir die Programmme leanXstream und leanXalarm zum Laufen bekommen. Jetzt da wir mit dem neuen Framework oscar2.0 arbeiten wollen (zB. wegen General purpose Input Output Module (GPIO)) hätten wir gern gewusst, wie man es mit dem aktuellen Framework leanXstream zum Laufen  bringen kann. Gib es irgendwas, das zu ändern ist, damit das Kompilieren von leanXstream klappt?
+
+Vielen Dank für die Anwort.
+
+Pololo. 
+
+
+### comment: MarkusB
+##################################################
+
+Hallo
+
+leanXstream wurde von einer unabhängigen Drittpartei geschrieben, und deshalb können wir nur beschränkten Support für dieses Programm bieten.
+
+Grundsätzlich sollte die Anpassung nicht allzu aufwendig sein, eventuell reicht es schon, den Oscar Initialisierungs-Code von der alten auf die neue Art umzuändern (siehe [[Oscar Software Framework Manual/General Framework API Usage for Oscar]]. 
+Ebenso müssen die Pfade zu den Header-Dateien und Bibliotheken im Makefile angepasst werden. Eventuell ist es daher am Einfachsten, einfach das Makefile von z.Bsp. app-template zu übernehmen oder sich zumindest davon inspirieren zu lassen.
+
+Probiert es doch einfach einmal, ich kann euch vielleicht Tipps geben wenn ihr irgendwo ansteht.
+
+Gruss
+
+Markus
+
+
+
+
+### comment: pololo
+##################################################
+
+Hallo Markus,
+
+wir haben die Pfade zu den Header-Datei und Bibliotheken im Makefile angepasst, aber beim Kompilieren von LeanXstream werden Fehlermeldungen und Warnungen angezeigt, die teilweise von der inkludierten Datei error.h im leanXmain.c, oder von leanXip.c stammen. 
+
+Außerdem haben wir den Initialisierungs-Code in der Datei leanXmain.c nicht umgeändert. Ist dies der Grund für die Fehler?
+
+Was dein zweiter Tipp angeht, haben wir uns schwer getan, und nicht geschafft das Makefile von app-template als Basis zu nehmen, denn wir sind neue Anwender von Linux und wir müssen uns ersmal einarbeiten, um überhaupt was damit anzufangen.
+
+Hier ist ein Teil der Fehlermeldung:
+
+Compiling for target..
+bfin-uclinux-gcc  leanXmain.c leanXtools.c leanXip.c lib/libosc_target.a -Wall -pedantic -std=gnu99 -O2 -DOSC_TARGET \
+	-Wl,-elf2flt="-s 1048576" -lbfdsp -o BMP_Bilder_target
+bfin-uclinux-gcc: lib/libosc_target.a: No such file or directory
+In file included from inc/oscar.h:35,
+                 from leanXmain.c:21:
+inc/error.h:24:39: warning: ISO C does not permit named variadic macros
+In file included from inc/oscar.h:35,
+                 from leanXmain.c:21:
+inc/error.h:25: warning: parameter names (without types) in function declaration
+inc/error.h:27:32: warning: ISO C does not permit named variadic macros
+inc/error.h: In function ‘name’:
+inc/error.h:28: warning: type of ‘args’ defaults to ‘int’
+inc/error.h:46: warning: ISO C forbids braced-groups within expressions
+inc/error.h:53: error: ‘e’ undeclared (first use in this function)
+inc/error.h:53: error: (Each undeclared identifier is reported only once
+inc/error.h:53: error: for each function it appears in.)
+inc/error.h:54: warning: implicit declaration of function ‘length’
+inc/error.h:63: warning: ISO C forbids braced-groups within expressions
+inc/error.h:69: warning: initialization makes integer from pointer without a cast
+
+inc/error.h:107: error: expected identifier or ‘(’ before ‘{’ token
+inc/error.h:114:31: warning: ISO C does not permit named variadic macros
+inc/error.h:115: error: expected identifier or ‘(’ before ‘{’ token
+
+In file included from inc/board.h:18,
+                 from inc/oscar.h:106,
+                 from leanXmain.c:21:
+inc/vis.h:57:1: warning: this is the location of the previous definition
+leanXmain.c:36: error: array type has incomplete element type
+leanXmain.c:37: error: ‘OscLogCreate’ undeclared here (not in a function)
+leanXmain.c:37: error: ‘OscLogDestroy’ undeclared here (not in a function)
+leanXmain.c:38: error: ‘OscBmpCreate’ undeclared here (not in a function)
+leanXmain.c:38: error: ‘OscBmpDestroy’ undeclared here (not in a function)
+leanXmain.c:39: error: ‘OscCamCreate’ undeclared here (not in a function)
+leanXmain.c:39: error: ‘OscCamDestroy’ undeclared here (not in a function)
+leanXmain.c:40: error: ‘OscVisCreate’ undeclared here (not in a function)
+leanXmain.c:40: error: ‘OscVisDestroy’ undeclared here (not in a function)
+leanXmain.c:41: error: ‘OscGpioCreate’ undeclared here (not in a function)
+leanXmain.c:41: error: ‘OscGpioDestroy’ undeclared here (not in a function)
+leanXmain.c:42: error: ‘OscJpgCreate’ undeclared here (not in a function)
+leanXmain.c:42: error: ‘OscJpgDestroy’ undeclared here (not in a function)
+
+
+
+Kannst du dich evtl. bei uns unter alphine.omega"at"freenet.de melden.
+Wir bräuchten da etwas mehr Unterstützung.
+
+vielen Dank schonmal
+Pololo
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo
+
+Ich würde das lieber über das Forum machen; damit ist dann auch anderen Leuten geholfen, welche ein ähnliches Problem haben.
+
+Wie ich eigentlich schon sagte, leanXstream wurde von einer Drittperson geschrieben und für spezifischen Support für diese Applikation müsst ihr auf den Author zugehen. Ich bin mir aber bewusst, dass die Migration von Oscar v1.3 auf v2.0 etwas mühsam sein kann, deshalb habe ich eine allgemeingültige Anleitung mit ein paar Hinweisen für die Portierung verfasst. Ihr findet sie [[Oscar Software Framework Manual/Upgrading Oscar|hier]].
+Probiert das mal aus und schaut wie weit ihr kommt.
+
+Darf man wissen, an was für einem Projekt auf der leanXcam ihr gerade arbeitet?
+
+Gruss
+
+Markus
+
+
+
+### comment: pololo
+##################################################
+
+
+Hallo Markus,
+das Ziel unseres Projekts ist der Aufbau einer Einlaßkontrolle. Dafür soll durch Schalterdruck eine Einzelbildaufnahme auf der Kamera zusammen mit dem Auslösen eines Blitzes erfolgen. Anschließend soll ein weiterer Schalter durch die Kamera selbst ausgelöst werden.
+
+Wir haben die Portierungs-Anleitung befolgt und die LeanXstream-Datei "leanXmain.c" angepasst. Nach dem anpassen des Bilbliothekenpfads, sind nun die Dateien leanXstream_target, leanXstream_host und leanXstream_target.gdb erzeugt worden. 
+Nun stehen wir  vor dem Problem dass sich "writebmpc.c" nicht ausführen lässt.
+Folgende Fehler treten jetzt beim Kompilieren von leanXsteam auf:
+writebmps.c: In function ‘main’:
+writebmps.c:22: error: initializer element is not constant
+writebmps.c:22: error: (near initialization for ‘_modules[0]’)
+
+Gibt es vielleicht noch weitere Dateien die wir anpassen müssen?
+
+Falls du uns nicht weiter helfen kannst, weisst du wie wir den Author von leanXstream kontaktieren können?
+Selbstverständlich werden wir alle Infos die wir von ihm bekommen ins Forum eintragen. Das gleiche gilt auch für den Fall das du uns per Email schreibst.
+
+Gruss 
+Pololo
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Pololo
+
+Eine Einlasskontrolle? Was darf ich mir darunter denn genau vorstellen? 
+
+Ja klar, meine Anleitung ist sehr generell geschrieben. Im Fall von leanXstream wird noch ein zweites Programme kompiliert, nämlich writebmps. Deshalb müssen dort dieselben Anpassungen auch gemacht werden. 
+Damit ich das jedoch herausfinden konnte, musste ich die Portierung selber vornehmen. Deshalb macht es keinen Sinn wenn ihr die Arbeit nochmal macht. Ihr findet das Resultat [[Applications#leanXstream - A simple image storing and video streaming server|hier]]. Keine Garantien!
+
+Gruss
+
+Markus
+
+
+

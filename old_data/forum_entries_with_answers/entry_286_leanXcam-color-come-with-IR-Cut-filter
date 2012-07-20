@@ -1,0 +1,30 @@
+title: leanXcam color come with IR-Cut filter
+
+Hi, Markus
+
+It seems that leanXcam color have a IR-Cut filter. Can you confirm this?
+Do you know the features of this filter? 
+
+In the wiki :
+Infrared-Cut filter
+leanXcams come without IR-Cut filter. This enables applications with infrared light. The disadvantage is, that colors might be wrong in sunlight or halogen light. If you want to see realistic colours, you might want to use a lensholder or lens with integrated IR-Cut filter. A lensholder which works fine is the following:
+
+
+Best regards, Cristóbal
+
+
+### comment: MarkusB
+##################################################
+
+Hello Cristóbal
+
+Yes, you are correct, the documentation was not up-to-date, thanks for bringing this to attention. I [[hardware#Infrared-Cut_filter|fixed]] it now.
+
+The default filter is FIRC-650 (650nm IR-Cut) and integrated in the lens holder.
+
+Kind regards
+
+Markus
+
+
+

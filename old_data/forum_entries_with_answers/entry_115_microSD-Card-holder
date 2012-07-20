@@ -1,0 +1,103 @@
+title: microSD Card holder
+
+Hello,
+about the microSD Card holder, to have the posibility to add a flash memory, do is necessary to specify in the order of camera to add this option or i can mount by my self? If i can do by my self, can you specify wich model of connector and microSD Card i can mount? The Operative system is ready to comunicate with microSD Card?. If not what i have to do?
+Thank'you very much, best regards
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+As of now, the microSD card holder is not an officially supported feature of the leanXcam. The reason for this are instabilities in the driver. The actual functionality was tested to work, but it caused some crashes and system instabilities. 
+
+But you are very welcome to try it anyway. A good place to start may be this page: http://docs.blackfin.uclinux.org/doku.php?id=linux-kernel:drivers:spi_mmc&s[]=mmc . All the tools and drivers described there should already be installed on your camera.
+
+A card that has been found to work well by others is the 2GB SanDisk SD-Card, but others should work as well. Cards greater than 2 GB are not supported, since they use a different communication protocol. 
+
+Good luck
+
+Markus
+
+
+
+### comment: rapmue
+##################################################
+
+Hi
+
+in my application, i should have the ability to save pictures over a day. one method i found out, is to put files over ftp to a server and save my images. this requires an internetaccess, which is eventually not available.
+
+so i tried to mount a microsdcard, as it described in the link above. but nothing of the described device or names matched on my camera.
+how could i activate the driver? and which version of driver is installed?
+
+i found something called block device mmc under /proc/devices, but i don't know how to use.
+
+i hope someone could help me.
+
+raphael
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Raphael
+
+You are right, the device node necessary for experimenting with the on-board MMC card is missing on the camera. Apparently the corresponding configuration was removed, since the MMC card does not really work with the installed version of the driver anyway. I apologize if I made things confusing with my previous post.
+
+If you would like to try activating MMC support you would have to download the uCLinux source code from our download page and apply the changes mentioned http://docs.blackfin.uclinux.org/doku.php?id=linux-kernel:drivers:spi_mmc&s to the boardconfig file (arch/blackfin/mach-bf537/boards/leanXcam.c) as well as the kernel configuration and recompile Linux with these settings. The problem is that this would not help you much, since the version of the MMC driver shipped with this release of uClinux crashed the kernel regularly when we tested it. This is why the SD/MMC slot is not advertised or officially supported on the leanXcam. 
+
+There's a chance that the MMC driver shipped in the newest release of uClinux (downloadable from blackfin.uclinux.org) would work with leanXcam. Porting this version to leanXcam unfortunately is something that requires quite a bit of work and know-how. You are very welcome to try this out though, everything you need should be available for download from this site and http://blackfin.uclinux.org.
+
+If it is critical to your application to have SD-Card support and you would like professional support in making this happen, please revisit the 'Services' section on the front page of this site for information on how to contact us.
+
+Regards
+
+Markus
+
+
+
+### comment: rapmue
+##################################################
+
+Hi Markus,
+
+I tried to compile Linux and the Kernel. But there is something strange... If i compile just the basic settings (BF 537, leanXcam) my image size is 3.7MB. I couldn't find out, what you didn't select in the basic uImage in the download section.
+
+is there a config file available, which i could use to compile everything and just change the mmc thing? i tried to remove some packages, but then i get some errors when compiling the kernel.
+
+thank you if you could help me.
+
+regards
+
+raphael
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Raphael
+
+On my machine, downloading the source of uClinux version v1.2-p2 and just typing:
+
+ cd uclinux
+ make SCS/BF537_LEANXCAM_config
+ make
+
+compiles successfully with the size of images/uImage being 2.57 MB.
+
+Have you tried deleting the folder and re-extracting the archive or making a 'make distclean' once? This will of course void any changes made to the config. I think the module objects from previous compiles are not removed with a 'make clean' and end up in the uImage, making it larger over time. 
+
+It took me a while to figure it out again, but to make MMC (partially) work you only have to activate the user space programs used to format the MMC cards and to make the driver (which is already in the kernel image) load. These requires changes to two files (linux-2.6.x/arch/blackfin/mach-bf537/boards/leanxcam.c and vendors/SCS/BF537_LEANXCAM/config.vendor.2.6.x). You can temporarily find modified versions of these files here: www.scs.ch/~mberner/ . The information on how to actually use the driver is here: http://docs.blackfin.uclinux.org/doku.php?id=linux-kernel:drivers:spi_mmc&s[]=mmc
+
+I can not test this here since I don't have a suitable SD card available, so no guarantees. In any case, I must warn you again, it will NOT be stable, which is why SD/MMC support is not mentioned in the official leanXcam feature list for now.
+
+Hope to have helped
+
+Markus
+
+
+

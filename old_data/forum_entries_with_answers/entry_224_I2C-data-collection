@@ -1,0 +1,47 @@
+title: I2C data collection
+
+Hello,
+
+I would like to use the leanXcam to collect data synchronously from an I2C device at 1 ms intervals.  I would like to collect this data for a duration of several hours at a time.
+
+One way to do this that I can think of is to speed up the system timer from the default rate of 250 Hz to 1000 Hz, and then use the Linux kernel's timer API to schedule I2C reads.
+
+Another way is to use the Blackfin's general-purpose timers.
+
+Which of the above timing mechanism's would you recommend using here?
+
+
+Thanks,
+MP
+
+
+
+### comment: hackfin
+##################################################
+
+Hi,
+
+this is a very tricky thing. It depends on how much latency you can tolerate. I've had set up a realtime system a while ago where the i2c framework had introduced significant jitter. I don't know exact numbers specific to the i2c FW because the realtime emphasis was on another interface, but I would estimate a latency up to 100us in user space.
+However, if you do everything in kernel space with a dedicated driver, you might at least be able to synchronously read the data with little jitter.
+The other option is to use the Xenomai Realtime extensions to improve user space process scheduling latencies, if you need a rather synchronous process reaction to your i2c data.
+
+Greetings,
+
+- Martin
+
+
+
+
+### comment: koolness
+##################################################
+
+Hi Martin,
+
+Thanks for your response.  I am coming to the same conclusion as I look into this more.  I have decided to go down the path of writing a dedicated driver - as far as I can tell, the existing I2C driver architecture does not support a mode to trigger an I2C transaction from inside an interrupt service routine.  I too saw the Xenomai RT extensions, but I thought it may be simpler to do a quick-and-dirty dedicated driver.  Hope this does not prove to be wrong...
+
+
+MP
+
+
+
+

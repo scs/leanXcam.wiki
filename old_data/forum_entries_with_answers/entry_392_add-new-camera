@@ -1,0 +1,23 @@
+title: add new camera
+
+Can I add another camera to leanxcam. If so then, what the camera is good and how I can do it.  
+
+regards
+Kuba
+
+
+### comment: sam
+##################################################
+
+Hi Kuba,
+
+the leanXcam is equipped with the Aptina sensors MT9V032C12ST* (monochrome or color version). The hardware, the Oscar software framework and the Linux device driver is designed for this type. We do not support alternative sensor types (eg. with higher resolution). 
+
+Since the leanXcam is completely open-source, your are free to redesign hardware/software to interface with an alternative sensor device.
+
+Kind Regards, -Sam
+
+
+
+
+

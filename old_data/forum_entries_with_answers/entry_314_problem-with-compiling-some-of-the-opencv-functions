@@ -1,0 +1,100 @@
+title: problem with compiling some of the opencv functions
+
+HI
+
+I have problem with compilation my application witch use opencv library. Some functions are working properly but some not for example:
+hist = cvCreateHist( 1, hist_size, CV_HIST_ARRAY, ranges, 1 ); 
+
+when I compile function cvCreateHist (in line above) I have an error:
+
+make: *** [app_target] Error1
+
+The second question is , when I put in my program some function to print a line on image 
+(For example  command cvLine(image, cvPoint(10,20), cvPoint(40,60), CV_RGB(255,0,0), 1);)
+
+I have error in leanxcam:
+
+IPC Request:GetImageInfo
+IPC Request:GetImage_1
+
+OpenCV Error: Bad flag (parameter or structure field) (Unrecognized or unsupported array type) in cvGetMat, file cxcore/cxarray.cpp, line 2470
+terminate called after throwing an instance of 'cv::Exception'
+Abort
+The application quit with an exit status of 134.
+
+thanks in advance 
+Jakub Cie?luk
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi and welcome
+
+So you have two problems.
+
+ make: *** [app_target] Error1
+That's not the actual error message, but just the compiler quitting due to an earlier error. Can you please show the full output (or at least the last 30 lines or so) or the compilation? 
+
+About the second error I'm not sure, as I'm no expert in OpenCV. From afar it doesn't look like something leanXcam-specific. Does the same code run correctly on the host PC? Otherwise one would have to debug the piece of code where the exception is thrown, and check if any of the parameters to this function are somehow invalid.
+
+Kind regards
+
+Markus
+
+
+
+### comment: kuba25
+##################################################
+
+Hi Markus thanks a lot for your respond.I paste all of my error message witch i get during my compile. 
+
+make all 
+g++ -c -Wall -Ioscar/include -I../opencv-2.x.x/include/opencv -I../osc-cc/modules/leancv/include -DOSC_HOST -D'APP_NAME="web_view_cpp"' -g -MD main.cpp -o build/main_host.o
+g++ -fPIC -o app_host build/camera_host.o build/image_processing_host.o build/ipc_host.o build/main_class_host.o build/main_host.o oscar/library/libosc_host_dbg.a -L../osc-cc/library -lm -losc-cc_leancv_host_dbg -L../opencv-2.x.x/build-host/src/.libs -lcvaux -lcv -lcxcore -lpthread -ldl -lrt -lz
+bfin-uclinux-g++ -c -Wall -Ioscar/include -I../opencv-2.x.x/include/opencv -I../osc-cc/modules/leancv/include -DOSC_TARGET -D'APP_NAME="web_view_cpp"' -ggdb3 -MD main.cpp -o build/main_target.o
+bfin-uclinux-g++ -elf2flt="-s 1048576" -o app_target build/camera_target.o build/image_processing_target.o build/ipc_target.o build/main_class_target.o build/main_target.o oscar/library/libosc_target_dbg.a -L../osc-cc/library -lm -lbfdsp -losc-cc_leancv_target_dbg -L../opencv-2.x.x/build-target/src/.libs -lbfdsp -lcvaux -lcv -lcxcore -lpthread -lrt
+../opencv-2.x.x/build-target/src/.libs/libcxcore.a(lib_cxcore_la-cxpersistence.o): In function `icvClose(CvFileStorage*)':
+cxcore/cxpersistence.cpp:(.text+0xbce): undefined reference to `_gzclose'
+../opencv-2.x.x/build-target/src/.libs/libcxcore.a(lib_cxcore_la-cxpersistence.o): In function `icvEof(CvFileStorage*)':
+cxcore/cxpersistence.cpp:(.text+0x40ce): undefined reference to `_gzeof'
+../opencv-2.x.x/build-target/src/.libs/libcxcore.a(lib_cxcore_la-cxpersistence.o): In function `icvGets(CvFileStorage*, char*, int)':
+cxcore/cxpersistence.cpp:(.text+0x42c6): undefined reference to `_gzgets'
+../opencv-2.x.x/build-target/src/.libs/libcxcore.a(lib_cxcore_la-cxpersistence.o): In function `icvPuts(CvFileStorage*, char const*)':
+cxcore/cxpersistence.cpp:(.text+0x47cc): undefined reference to `_gzputs'
+../opencv-2.x.x/build-target/src/.libs/libcxcore.a(lib_cxcore_la-cxpersistence.o): In function `icvRewind(CvFileStorage*)':
+cxcore/cxpersistence.cpp:(.text+0x1930e): undefined reference to `_gzrewind'
+../opencv-2.x.x/build-target/src/.libs/libcxcore.a(lib_cxcore_la-cxpersistence.o): In function `_cvOpenFileStorage':
+cxcore/cxpersistence.cpp:(.text+0x19a42): undefined reference to `_gzopen'
+collect2: ld returned 1 exit status
+make: *** [app_target] Error 1   
+
+The second problem is that i cant change the image in image_procesing.cpp for examle plot a line in opencv operation cvLine(); This works in PC but I have problem in leanxcam. 
+ 
+Could you help me, please?? 
+
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+You seem to have struck the same problem as here: http://leanxcam.origo.ethz.ch/node/312
+
+Due to the minimal system configuration, the shared library for opening compressed data structures (libz) is not installed out of the box on leanXcam. Are you sure you need to use these persistence funtions (FileStorage class: icvOpen/Close..) also on the camera? Making it run could be a bit of effort. Here's a starting point: https://docs.blackfin.uclinux.org/doku.php?id=toolchain:creating_libraries
+
+If you need to store and load something from file on the camera, there are other options. The easiest is just to use the standard C library functions for open(), read(), write() and close().
+
+As for you second problem I honestly have no idea why it does not work on the camera. You say that the exactly same code works fine on the PC?
+
+Kind regards
+
+Markus
+
+
+

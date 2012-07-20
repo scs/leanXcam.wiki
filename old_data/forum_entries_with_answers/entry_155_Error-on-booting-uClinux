@@ -1,0 +1,156 @@
+title: Error on booting uClinux
+
+Hallo Zusammen,
+
+Mir wurde gestern eine leanXcam gegeben, welche ich auf den neuesten Stand (uClinux) bringen, und dann eine eigene Application entwickeln sollte.
+Nun habe ich mich daran gemacht, mich durch das Wiki, die UserGuides und das Tutorial zu arbeiten.
+Nachdem ich jedoch ein uClinux update auf v1.2-p1 machte, sprach die Camera nicht mehr auf pings und dergleichen an.
+
+Ich hing mich über RS232 auf das Board, sah mich mit putty mal etwas um.
+Was ich herausgefunden habe, ist, dass beim Booten des Kernels die Checksum-Prüfung immer fehlschlägt und die Camera deshalb gar nicht bootet. (BootPic)
+
+Hier sind alle Variablen des Bootloaders (printenv)
+Dort muss ich lediglich die ServerIp auf meinen Host umstellen, ansonsten dürfte alles korrekt sein.
+
+Nun, wenn ich "run tstlinux" ausführen, funktioniert zuerst die Checksum-Prüfung (wie beim BootPic, nur mit OK) aber beim mounten des Application Flash folgt (CRC failure (tstlinux))
+
+Ich bin ehrlich gesagt etwas ratlos, dazu kommt noch, dass ich noch ziemlicher Anfänger bin, was Linux betrifft,
+und mit dessen Eigenheiten sehr wenig vertraut bin.
+
+Ich hoffe ich konnte mein Problem vertändlich schildern, und hoffe auf baldige Antwort.
+(Falls ich das ganze ins Englishe übersetzen soll, bitte einfach sagen)
+
+Liebe Grüße
+Wolfgang
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Wolfgang
+
+Da scheinen ja gerade mehrere Dinge schiefgegangen zu sein beim Update, oder hat eventuell sogar die Kamera einen Defekt? Wir werden sehen.
+
+So wie ich das verstehe, bootet das Linux über TFTP wieder ("run tstlinux"), aber neben dem boot flash (boot loader und Linux) ist auch noch das application flash (wo die Programme abgelegt werden) korrupt. Dies führt zu diesen Fehlern und Warnungen vom JFFS2 file system. Falls das Betriebssystem ansonsten funktioniert und die Kommandozeile über telnet oder putty funktionsfähig ist, würde ich folgendes Vorgehen vorschlagen:
+
+ root:> eraseall /dev/mtd6
+
+Dies dauert eine Weilchen und löscht den gesamten Inhalt des application flashs und sollte damit die bestehenden Inkonsistenzen und CRC Fehler beheben. Die Änderung wird jedoch erst nach einem Neustart wirksam.
+
+ root:> reboot
+
+Danach sollte der Ordner /mnt/app leer sein und die Fehler verschwunden. Falls das geklappt hat, kann man in Ruhe das Linux auf dem boot flash noch einmal überschreiben. Dies sollte nach Anleitung funktionieren (uImage per FTP auf Kamera, dann "imgupd" ausführen).
+
+Ich hoffe das hilft fürs Erste weiter. 
+
+Gruss
+
+Markus
+
+
+
+
+### comment: wolfgang
+##################################################
+
+Hallo Markus,
+
+Vielen Danke für deine schnelle Antwort.
+
+Die Kamera dürfte keinen Defekt haben, da sie noch vor dem imgupdate funktioniert hat.
+
+Nun, ich habe im "tstlinux" den erase und den reboot gemacht, danach kamen in der Tat die CRC-Fehler nicht mehr.
+
+Im tftp-gebooteten Linux konnte ich auch wieder über das Netzwerk auf die Kamera zugreifen (was ja im bootloader nicht funktioniert), daraufhin, habe ich das uImage mit ftp hochgeladen, und das Update durchgeführt.
+Danach führte ich einen Reboot durch. An der Bootsitutaion hat sich leider nichts verändert. Es ist nach wie vor "Verifying Checksum ... Bad Data CRC".
+
+Was ich hier noch ausführlicher sagen sollte, ich hänge mit putty an der seriellen schnittstelle der Kamera, von dort aus habe ich den erase/reboot und das update ausgeführt. Ebenso ist in der Bootloader-Console das Board/die Kamera nicht über das Netzwerk erreichbar. Ich kann zwar den Host, DHCP und alle anderen Pingen, die Kamera jedoch nicht. Das ist aber normal, soweit ich das verstanden habe, oder?
+
+Dass der Bootloader defekt ist, kann ich ja ausschließen, da sonst Linux gar nicht hätte booten können.
+
+Liebe Grüße
+Wolfgang
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Wolfgang
+
+Ich bin mir nicht so sicher ob da nicht doch etwas mit der Hardware im Argen liegt. U-Boot selber detektiert nämlich auch eine fehlerhafte Checksumme auf seinen Variablen.
+
+Einen Möglichkeit haben wir noch. Wir können versuchen, das ganze boot-flash mit dem Produktionsimage der neuesten Serie zu überschreiben und damit U-Boot und Linux in einem Schritt neu drauf zu laden. Dazu folgendes Vorgehen:
+
+1. Das flash image von hier (http://www.scs.ch/~mberner/boot-flash) herunterladen und in deinem tftp-root Ordner speichern (derselbe wie für uImage) 
+
+2. Kamera in den boot loader booten und image herüberladen:
+
+ tftp $(loadaddr-linux) boot-flash
+
+3. Boot flash image schreiben:
+
+ cp.b $(loadaddr-linux) $(flash_base_monitor) $(filesize)
+
+4. Rebooten und beten:
+
+ reboot
+
+Viel Glück!
+
+Markus
+
+P.S.: Falls das klappt solltest du auf jeden Fall die MAC Adresse, die auf einem Kleber an deiner Kamera steht, wieder konfigurieren. In Linux:
+
+ fw_setenv ethaddr <AA:BB:CC:DD:EE:FF>
+
+
+
+### comment: wolfgang
+##################################################
+
+Hallo Markus
+
+Leider hat das Überschreiben des boot-flash nicht den gewünschten Erfolg erzielt. Ich befürchte eher das Gegenteil. ;)
+
+Nach dem rebooten, hatte ich überhaupt keinen Zugriff mehr auf das Board, deshalb wollte ich den Bootloader mit ldrviewer neu aufspielen.
+
+Ich weiß nicht, ob dieses U-boot korrekt aufgespielt wurde, da nach Abschluss des Ladens durch den ldrviewer eine Fehlermeldung kam, mit dem Inhalt, dass zu viele Daten empfangen werden, und ich "Evaluate CTS" disablen musste, damit das Autobaud funktionierte.
+
+Daraufhin warf ich putty an, und siehe da, ich kam in den bootloader. Als nächstes steckte ich das Lan-Kabel an.
+In der Konsole führte ich aus:
+<blockcode>setenv ipaddr 192.168.1.10
+setenv netmask 255.255.255.0
+setenv serverip 192.168.1.217
+run upduboot
+run updlinux
+saveenv</blockcode>
+
+
+Dies hat grundsätzlich alles funktioniert. Nur nachdem ich den Boot-Jumper wieder rausnahm, das Lan-Kabel abzog und einen restart machte, hatte ich wieder gar keinen Zugriff, putty blieb leer.
+Die Mac-Adresse konnte ich nicht setzen, da der Sticker wo sie draufstehen sollte, aus mir nicht bekannten Gründen nicht vorhanden ist.
+
+Irgendwo muss ich einen Fehler gemacht haben, nur ich sehe nicht wo ...
+
+Vielen Dank für die Mühe
+
+Liebe Grüße
+Wolfgang
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Wolfgang
+
+Ich bin leider langsam mit meinem Latein am Ende. Ich denke nicht, dass du etwas falsch gemacht hast. Offenbar werden immer diejenigen Sektionen im Flash korrupt, welche neu geschrieben wurden. Ich vermute, dies hängt mit einem Hardware-Defekt zusammen.
+
+Ich würde dir vorschlagen, die Kamera als Garantiefall an Syslogic zurückzuschicken, oder bei uns direkt eine Neue zu holen. Tut mir leid, ich denke du hast einfach Pech gehabt mit deiner Kamera.
+
+Gruss
+
+Markus
+
+
+

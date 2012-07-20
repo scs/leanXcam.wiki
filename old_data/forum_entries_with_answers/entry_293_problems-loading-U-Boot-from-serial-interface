@@ -1,0 +1,33 @@
+title: problems loading U-Boot from serial interface
+
+Good Afternoon, 
+
+We have an LeanXcam and it's working quite fine. So we are trying to reproduce it here, because of Brazilian taxes is too expensive to import electronic stuff. 
+
+Anyway, we have a first hardware version produced here but we are facing problems to boot the Bootloader via Serial port. We are using the bfin-uclinux-ldr to load the u-boot.ldr file via serial but it is quite not working. 
+
+We can get the autobaud answer from the processor and it seems that all the file is loaded correctly, but after finished sending we get no more answer from the processor.
+
+Can you help us somehow? Is there some test that we can do to find out what is wrong with the HW?
+
+
+Thanks in advance, 
+Liane Michele Lubrigati 
+
+InviSys SVC Ltda | Av. São Gabriel, 481 | Colombo PR Brazil | 83404-000
+Tel: +55 41 36218444 | Fax: +55 41 36218001 | www.invisys.com.br
+
+
+### comment: MarkusB
+##################################################
+
+Hello
+
+I am sorry, please understand that we can not provide free support for hardware that was not manufactured by our partner Systronics. If you are interested in software and/or hardware support, please obtain your hardware from them or contact us (leanxcam@scs.ch) about a support contract or licensing terms.
+
+Kind regards
+
+Markus
+
+
+

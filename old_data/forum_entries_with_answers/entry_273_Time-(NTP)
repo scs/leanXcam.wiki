@@ -1,0 +1,27 @@
+title: Time (NTP)
+
+Hello all,
+
+I just configured the environment variable ntpserver to a ntp server and rebooted leanXcam. The command date still returns a completely incorrect value. I am running uCLinux v2.0-p4. Are there additional steps needed to get the right time on the leanXcam?
+
+Thanks and regards,
+Reto
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello Reto
+
+Have you tried whether the NTP server is reachable from the the camera? The easiest way to do that is to do a '''ping'''-command on the IP address of the server. If the camera is only connected to your laptop, it most likely will not have access to the internet unless you configured your laptop as a gateway.
+
+Also, you can try to manually execute the NTP command to debug it:
+ ntpdate -t 5 <IP-Address>
+
+Kind regards
+
+Markus
+
+
+

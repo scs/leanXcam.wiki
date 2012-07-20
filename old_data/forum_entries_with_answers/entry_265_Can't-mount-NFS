@@ -1,0 +1,83 @@
+title: Can't mount NFS
+
+Hello,
+
+I have installed and set up NFS server on Virtual Machine provided on this website (/etc/exports configured with /home/oscar/nfs-share 192.168.1.10(rw,sync)).
+The NFS server is started but when I want to mount the directory on the leanXcam I can't and I have that :
+
+root:/mnt> mkdir /mnt/nfs
+root:/mnt> mount -o nfsvers=3,tcp,rsize=1024,wsize=1024,nolock 192.168.1.2:/home/oscar/nfs-share /mnt/nfs/
+mount: mounting 192.168.1.2:/home/oscar/nfs-share on /mnt/nfs/ failed: No such file or directory
+root:/mnt> 
+
+I don't understand why it's not good. Somebody has an idea please ?
+
+Thank you.
+
+
+### comment: MarkusB
+##################################################
+
+Hello and welcome
+
+Which version of uCLinux are you using? I believe that, at least in the most recent versions, NFS client support is not enabled by default for size reasons.
+
+Kind regards
+
+Markus
+
+
+
+### comment: shrekounito
+##################################################
+
+Hello,
+
+Thank you.
+
+I am using the uClinux v2.0-p1 with BusyBox v1.13.4.
+Should I upgrade uClinux and compile it with NFS client ?
+
+In fact, I look for a solution to avoid to copy program in the Flash every time. Is there an another solution please ?
+
+Thank you.
+
+Best regards.
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello
+
+Yes, if you really need NFS that would be the way to go. You will find instructions about what exactly to configure [http://docs.blackfin.uclinux.org/doku.php?id=uclinux-dist:nfs here].
+
+But, if you are just looking for a way to shorten the wait during development and testing, you can also install the application to the RAM file system instead of the flash. This of course has the drawback that it won't persist after a reboot. 
+On the leanXcam, only /mnt/app/ is persistent memory (flash) - any other directory is in the RAM file system. So you might want to adapt the 'deploy' command in your Makefile to install it directly under "/" for example. In the most recent version of the sample applications (web-view, web-view-cpp) there actually is a constant called 'DEPLOY_DIR' in the Makefile, which determines where the application is installed when invoking 'make deploy'.
+
+Hope to have helped.
+
+Best regards
+
+Markus
+
+
+
+
+### comment: shrekounito
+##################################################
+
+Hello,
+
+Thank you for these tips.
+I have just test to place application in RAM and it works very well (and very fast !).
+
+I will try to install new uClinux in few days.
+
+Thank you very much.
+
+Best regards.
+
+
+

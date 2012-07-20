@@ -1,0 +1,40 @@
+title: compile the u-boot
+
+Hello!
+
+Now I try to compile my own u-boot.ldr, however, some problems happen. 
+
+I use the command in the terminal: 
+
+make bf537-leanxcam_config
+
+It shows:
+
+rm: cannot remove `board/*/config.tmp': Protocol error
+
+rm: cannot remove `board/*/*/config.tmp': Protocol error
+
+make: *** [unconfig] Error 1
+
+What's wrong!
+
+Best regards!
+
+luoanlin
+
+
+### comment: MarkusB
+##################################################
+
+Hello
+
+I just tested it and it work for me with the downloaded v1.0-p1 source code. It seems like you have trouble accessing or deleting certain files. Are you trying to compile it in a VirtualBox shared folder or on a network drive? Have you tried manually deleting all 'config.tmp' files in subfolders?
+
+ find . -name config.tmp | xargs rm -f
+
+Kind regards
+
+Markus
+
+
+

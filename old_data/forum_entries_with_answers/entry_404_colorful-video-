@@ -1,0 +1,20 @@
+title: colorful video 
+
+ sorry for asking so much questions!!but I really need hel
+the web-view-cpp project start with a gray image .and can I change it to a colorful image? and how? which function?
+ thx!!!!!
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+What you need to get from a raw image to one with RGB colors is a [http://en.wikipedia.org/wiki/Bayer_filter debayering function]. The Oscar framework offers several such functions depending on your requirement for speed and image quality, for example OscVisDebayer() as used in the web-view-cpp example.  
+
+Kind regards
+
+Markus
+
+
+

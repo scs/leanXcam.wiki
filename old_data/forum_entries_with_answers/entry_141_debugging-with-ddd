@@ -1,0 +1,154 @@
+title: debugging with ddd
+
+Hi!
+
+I've been trying to debug (in fact, to run step by step) following the steps you say in the documentation, and it doesn't work. Actually when trying to debug any of the examples of the tutorial it happens that:
+
+-if I do it this way:
+
+root:/mnt/app> gdbserver 130.206.160.252:7777 bmp_target 
+
+Cannot exec bmp_target: No such file or directory.
+Process bmp_target created; pid = 163
+Child exited with retcode = 7f 
+Aborting server; child exited with 127
+
+-so I do:
+
+root:/mnt/app> gdbserver 130.206.160.252:7777 ./bmp_target 
+Process ./bmp_target created; pid = 165
+Listening on port 7777
+Remote debugging from host 130.206.172.165
+
+-and it goes...
+
+-then in my computer I do:
+
+oscar@oscar:~/examples/tutorial$ ddd alarm_target.gdb -debugger bfin-uclinux-gdb
+
+ddd: Symbol `_XmStrings' has different size in shared object, consider re-linking
+Warning: XmStringGetNextComponent: unknown type 139915072
+(Annoyed?  Try 'Edit->Preferences->General->Suppress X Warnings'!)
+Warning: XmStringGetNextComponent: unknown type 139810032
+oscar@oscar:~/examples/tutorial$ scp bmp_target root@130.206.160.252:/mnt/app
+root@130.206.160.252's password: 
+bmp_target                                    100%   32KB  31.9KB/s   00:00    
+oscar@oscar:~/examples/tutorial$ ddd bmp_target.gdb -debugger bfin-uclinux-gdb
+ddd: Symbol `_XmStrings' has different size in shared object, consider re-linking
+Warning: XmStringGetNextComponent: unknown type 139908704
+(Annoyed?  Try 'Edit->Preferences->General->Suppress X Warnings'!)
+Warning: XmStringGetNextComponent: unknown type 139908728
+
+
+-But then ddd opens oscar.c...
+-There I do:
+
+ 130.206.160.252: No such file or directory.
+
+(gdb) target remote 130.206.160.252:7777
+0x00600044 in _stext ()
+(gdb) 
+
+-And so, I cannot reach the program I wanted...
+
+Am I doing something wrong?
+
+Amaia
+
+
+
+### comment: Amaiatxu
+##################################################
+
+I forgot to say!
+
+when I try to run the program from ddd, in the camera it stops listening and says:
+
+Killing inferior
+
+and the process stops..
+
+Amaia
+
+
+
+### comment: baettig
+##################################################
+
+Hi Amaia
+
+That happens when you "run" the program.
+For remote debugging, you only have to "continue" the program after you connected to the gdb server. It's very confusing...
+
+Reto
+
+
+
+### comment: Amaiatxu
+##################################################
+
+Hi!
+
+ok! by doing continue it doesn't happen the error of killing inferior, but what about the fact that the program opened is always oscar.c instead of the one I want to try (bmp_target, for example)??
+
+the steps I follow are these:
+
+
+ On the board
+
+root:/mnt/app> gdbserver 130.206.160.252:7777 ./bmp_target 
+Process ./bmp_target created; pid = 158
+Listening on port 7777
+
+On the host
+
+oscar@oscar:~/examples/tutorial$ ddd bmp_target.gdb -debugger bfin-uclinux-gdb(gdb)
+
+On ddd's command line
+
+target remote 130.206.160.252:7777
+0x00600044 in _stext ()
+
+But I can't see the code for bmp_target....
+
+Is that what should happen?
+
+Amaia
+
+
+
+
+### comment: Amaiatxu
+##################################################
+
+Hi!
+I've solved the debugging problem. What I did, was to write in the Makefile the -g flag in all the target executable binaries, so that they would have the debugging info... Then following the instructions of the documentation everything was fine, and I could see the program I wanted to debug in the ddd. But still I'm quite curious, because I thought that by just following the instructions it should work... Any comments?
+
+Amaia
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Amaia
+
+Yes, it should work out of the box (at least for the app_template). For the tutorials I'm not sure and it is possible these are not configured with debug symbols out of the box. Did you have this problem with the application template or the tutorial programs?
+
+Greetings
+
+Markus
+
+
+
+### comment: Amaiatxu
+##################################################
+
+I had the problem when trying to debug the tutorial examples, and in fact I haven't tried with the application template, but anyway I can debug properly now, so it's ok.
+
+Thanks for all,
+
+Amaia
+
+
+

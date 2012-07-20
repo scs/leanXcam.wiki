@@ -1,0 +1,59 @@
+title: OscCfgRegisterFile - any Unregister Method?
+
+Hi there
+
+Is there any unregister method for configuration files? I get this log-entry in /var/log/log (Jan  1 03:03:16 leanxcam user.err OSC: OscCfgRegisterFile: too many handles open (3=3) ! )
+I'll write some parameters in a config file - from different contents and thats why I want to close the file every time and I don't want to handle a global config-file variable.
+As you see I destroy the Cfg, but the RegisterFile can't be closed.
+
+Thanks
+
+Martin
+
+
+Code-Schnipp:
+function_x {
+...
+    CFG_FILE_CONTENT_HANDLE hCfg;
+    const char fileName[] = GLOBAL_CONFIG_FILE;
+
+    /* Initialize config module */
+    OscCfgCreate(&data.hFramework);
+
+    /* Register config file */
+    OscCfgRegisterFile(&hCjupfg, fileName, 1024);
+...
+
+    err = OscCfgFlushContent(hCfg);
+    if (err != SUCCESS) {
+        OscLog(DEBUG, "CGI: Error flush Content in setRefPoints in cfg.c! (%d)\n", err);
+        return err;
+    }
+
+    /* Destroy support module */
+    OscCfgDestroy(&data.hFramework);
+...
+} /*end function_x*/
+
+
+### comment: MarkusB
+##################################################
+
+Hi Martin
+
+No, there currently is no explicit method for unregistering configuration files. Unloading the module (OscCfgDestroy) should reset the state of the module and thus free the memory and clear all references to previously registered files though. If I understand you correctly, you call your cited function_x from several places in your program but after 3 invocations it fails with the mentioned error. Since you create and destroy the config module every time in function_x, a call to function_x should be totally independent from any previous invocation.
+
+This is not the recommended way to use the module, but it should work anyway.
+
+I checked in the code but came to the conclusion that this is handled correctly. Nonetheless, I have an idea what might be the problem. Is it possible that you use (or at least load) the config module somewhere else in your code? This can be an explicit call to OscCfgCreate() or automatic loading with OscLoadDependencies(). The way module management in OSCar works is that there exists a use counter for each module which is incremented with OscXXXCreate and decremented with each OscXXXDestroy. The module is only really unloaded when this counter reaches 0. Otherwise OscXXXDestroy has no direct effect. Now, if you openend the Cfg module elsewhere in your code, its use counter is already at one at thus never reaches zero while the program is running. That is why the state of the module is carried over from one invocation of function_x to the next.
+
+Let me know if this is indeed the problem.
+
+MarkusB
+
+P.S.: I am currently in the army and thus not able to respond quickly.
+
+P.P.S.: If you would like to add a method to explicitely unregister configuration files, feel free to do so. We would gladly add this improvement to our code and make it available to others.
+
+
+

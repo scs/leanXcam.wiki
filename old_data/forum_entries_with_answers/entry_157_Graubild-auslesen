@@ -1,0 +1,89 @@
+title: Graubild auslesen
+
+Guten Tag
+
+Was muss ich bei diesen Programmzeilen ändern, um ein Array zu erhalten, dass nur die Grauwerte des jeweiligen Pixels (also 3mal weniger Werte) enthält und dieses Graustufenbild dann abspeichert?
+Momentan enthält das Array die Farbwerte, die ich aber nicht benötige. Meine Bildauswertung muss nur mit Grauwerten umgehen können.
+
+main.c
+-----------------------------------------------------------------
+/* Initialize picture structures */
+	data.pictureGrey.data = data.u8GreyImage;
+	data.pictureGrey.width = OSC_CAM_MAX_IMAGE_WIDTH;
+	data.pictureGrey.height = OSC_CAM_MAX_IMAGE_HEIGHT;
+	data.pictureGrey.type =   OSC_PICTURE_GREYSCALE;
+
+	data.pictureColor.data = data.u8ColorImage;
+	data.pictureColor.width = OSC_CAM_MAX_IMAGE_WIDTH;
+	data.pictureColor.height = OSC_CAM_MAX_IMAGE_HEIGHT;
+	data.pictureColor.type =  OSC_PICTURE_BGR_24;
+
+	err = OscCamReadPicture( 0, &pCurRawImg, 0, CAMERA_TIMEOUT);
+------------------------------------------------------------------
+process_frame.c
+------------------------------------------------------------------
+OscCall( OscCamGetBayerOrder, &enBayerOrder, 0, 0);
+
+//Debayern
+OscCall( OscVisDebayer, data.pictureRaw.data, OSC_CAM_MAX_IMAGE_WIDTH, OSC_CAM_MAX_IMAGE_HEIGHT, enBayerOrder, data.pictureColor.data);
+//Rohdaten in Array schreiben
+pImg = (uint8*)data.pictureRaw.data;
+//Bild abspeichern
+OscCall( OscBmpWrite, &data.pictureColor, "/home/httpd/out.bmp~");
+-------------------------------------------------------------------
+
+mfg ueni
+
+
+### comment: MarkusB
+##################################################
+
+Hallo
+
+Es gibt im Framework momentan mehrere Funktionen, um aus dem Rohbild ein Graustufenbild zu erhalten, OscVisVectorDebayerGrey ist die Performanteste davon. Sie alle reduzieren jedoch die Bildbreite sowie die Bildhöhe um die Hälfte, da jeweils zwei grüne, ein rotes und ein grünes Rohpixel zu einem Grauwert kombiniert werden. Ein Graubild in voller Grösse macht normalerweise wenig Sinn, da die zusätzlichen Pixel durch Interpolation aus den reduzierten berechnet werden müssen.
+
+Dein Code würde damit etwa so aussehen:
+
+main.c:
+ data.pictureGrey.data = data.u8GreyImage; 
+ data.pictureGrey.width = OSC_CAM_MAX_IMAGE_WIDTH/2; 
+ data.pictureGrey.height = OSC_CAM_MAX_IMAGE_HEIGHT/2; 
+ data.pictureGrey.type = OSC_PICTURE_GREYSCALE;
+
+process_frame.c:
+ struct OSC_PICTURE pictureRaw;
+
+ /* Gather the meta-data of the image in the description structure 
+    of the picture. */
+ pictureRaw.width = OSC_CAM_MAX_IMAGE_WIDTH;
+ pictureRaw.height = OSC_CAM_MAX_IMAGE_HEIGHT;
+ pictureRaw.data = pRawImg;
+
+ /* Use a framework function to debayer the image to greyscale. */
+ OscCall( OscVisVectorDebayerGrey, &data.pictureRaw, &data.pictureGrey);
+
+ /* Write the resulting greyscale image to disk. */
+ OscCall( OscBmpWrite, &data.pictureGrey, "/home/httpd/out.bmp");
+
+Ich habe jetzt das nicht konkret ausprobiert aber etwa so sollte das klappen. Ich nehme dabei an, du hast bereits eine Struktur namens data.pictureGrey angelegt.
+
+Gruss
+
+Markus
+
+
+
+
+### comment: ueni
+##################################################
+
+Hallo Markus
+
+Besten Dank für die rasche Antwort!!
+Hat einwandfrei funktioniert!
+
+Vielen Dank und gruss
+ueni
+
+
+

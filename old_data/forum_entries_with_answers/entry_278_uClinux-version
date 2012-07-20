@@ -1,0 +1,41 @@
+title: uClinux version
+
+Hi all,
+
+I am a bit confused what uClinux is running on my leanXcam.
+
+In the console I get the following result:
+
+ uname -r
+ 2.6.28.10-ADI-2009R1.1-Git_v2.0-p4
+
+In the web-view application I read:
+
+ Camera information
+ Camera model: LX_1.1_B
+ Sensor type: Color
+ µClinux version: v1.2-p1
+
+Am I running 2.0-p4 or 1.2-p1?
+
+Thanks for any hint!
+
+Reto
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello Reto
+
+You are definitely running v2.0-p4. web-view only showed v1.2-p1 due to a bug in the way the version string is parsed in Oscar. I fixed this bug in the newest version of Oscar (v2.1-p1), so if you update and recompile it, web-view should show the correct version.
+
+Thank you for noticing this problem!
+
+Kind regards
+
+Markus
+
+
+

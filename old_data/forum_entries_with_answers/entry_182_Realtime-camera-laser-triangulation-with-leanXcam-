@@ -1,0 +1,99 @@
+title: Realtime camera laser triangulation with leanXcam?
+
+Hello everyone!
+
+I came across the leanXcam while I was looking for smart cameras on google. I'd like to use leanXcam for
+camera triangulation - calculating distance for multiple points from a projected laser line and outputting 
+distance information via UART.
+
+I haven't done any video processing before, so this topic is new to me. I'm just wondering if the DSP will be
+capable of doing such calculations at a rate > 25Hz?
+
+Thanks in advance!
+
+
+### comment: flberger
+##################################################
+
+Here is some extra information that may be helpful on my topic: 
+
+If still available, I'd go for the B/W Version of leanXCam... which wouldn't need debayerisation during image processing and  therefore safe a lot of time.
+For my projection I'd use a green or red line projection laser in combination with an appropriate interference filter in front of the camera optics.
+That will result in a high-contrast image that mainly contains the projected laser line.
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi and welcome
+
+This certainly sounds like an interesting application.
+It is always very hard to make performance estimation without knowing the exact parameters of the setup and the algorithm. I think 25 FPS is an ambitious goal for real-time processing. There are many factors that can make a big difference:
+
+* What do you mean by real-time? Does every frame have to be processed before the next arrives without tolerance of error or does it just have to be able to process 25 frame on average every second (i.e. the images can be analyzed asynchronously to the image acquisition)? Keep in mind that leanXcam is not a real-time system in the stricter sense.
+* Does the whole image have to be searched for the laser line, or is the area of interest constrained to a strip by the setup?
+* Do you require sub-pixel accuracy on every pixel of the line, or is a more crude calculation of height sufficient? Or, asked differently, do you want to measure the exact height of an object or just check if a feature is "there" or not?
+
+Most importantly, you would have to sketch the exact algorithm you would like to use and calculate how many operations need to be done to process a whole image from this estimation. Then, and only then, can one give a serious performance estimation.
+
+From previous experience I think that it should be doable if most of above factors are in your favor. But I also think it will still require some optimization effort along the lines of:
+* Use a look-up table for trigonometric calculations
+* Restrict the area of interest to the minimum.
+* Reduce consumption of memory bandwidth by combining several operations in one loop
+* No floating-point calculations. Use fix-points math where applicable.
+
+Again, this is to be taken with a grain of salt. I hope to have helped anyway.
+
+Regards
+
+Markus
+
+P.S.: If you would like professional assistance in implementation or optimization of your algorithm, please contact us under leanXcam@leanXcam.org .
+
+
+
+### comment: flberger
+##################################################
+
+Hi Markus!
+
+Well, in this case realtime means just in time, fast enough for our control application... 
+a delay of a few milliseconds would not be a problem. Therefore an average rate of 25
+frames should be sufficient. Which is in my case still a rough guess.
+
+I'm planing to use such a multiple point triangulation system for an
+autonomous model car, that drives through a simple circuit:
+
+http://www.fh-joanneum.at/global/show_picture.asp?id=aaaaaaaaaadqzfz
+http://www.fh-joanneum.at/global/show_picture.asp?id=aaaaaaaaaadrbgp
+
+The vehicle does not only rely on this camera triangulation, my plan is to use
+the camera triangulation to detect corners.
+
+Therefore I'd like to determine several points with the camera to make an estimation
+about the circuit's course. And I will additionally use faster and more
+precise single point IR triangulations sensors, to determine wall distance
+and approaching speed.
+
+Probably we won't need the whole resolution of the camera. But I guess
+we have to try it to find out how much measuring points are really needed to safely 
+determine open corners.
+
+My college and I are having experience with uav's, which are based on inertial navigation and gps.
+This little project is new to us, but we do not really like to use these boring "Sharp" single point IR-
+triangulation sensors only. That's why I came up with the camera idea, which would be real fun if
+doable!
+
+It would be awesome if you guys could help us with the implementation. But first of all, I'll get one
+of your leanXcams. It is a really interesting topic so we definitely want to go for it.
+
+Further we need to make our plans more precise and decide which additional sensors we are going to use, 
+and how to "fuse" them. 
+
+Kind regards,
+
+Florian
+
+
+

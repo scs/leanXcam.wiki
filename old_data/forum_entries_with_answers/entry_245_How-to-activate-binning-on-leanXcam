@@ -1,0 +1,45 @@
+title: How to activate binning on leanXcam
+
+Hi,
+
+I'm not sure whether this is hardware or framework...
+
+For my application I need a high frame rate, but do not depend on high spatial resolution. The mt9v032 sensor supports 2- and 4-fold binning according the the limited data sheet available online. However, I can't find how to switch on binning via the oscar framework. I assume I have to set some register of the sensor?
+
+Anyone using this feature?
+
+Thanks,
+   Jens.
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Jens
+
+Binning is currently not supported in the video driver used on the leanXcam, and consequently there are no API functions in Oscar. You could activate binning in the sensor by setting certain registers; the problem is that the driver will then get confused because there is less data coming from the sensor than it expects.
+
+Have you though about using different optics with a higher field of view to be able to reduce the area of interest where your object resides and thus to achieve higher frame rates at the cost of resolution? 
+
+Kind regards
+
+Markus
+
+
+
+### comment: jlindemann
+##################################################
+
+Hi Markus,
+
+I use the lens from the starter set combined with a small panorama mirror. I was lucky to find this combination working "out of the box", but I can check if a change of the lens solves my problem.
+
+However, setting the chip to binning mode would be the cheapest solution. I could try to patch the framework to set correct expectations for the image size... Where can I get information on the registers to set?
+
+Best regards,
+Jens.
+
+
+
+

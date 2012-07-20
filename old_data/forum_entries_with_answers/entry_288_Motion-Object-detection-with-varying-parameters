@@ -1,0 +1,55 @@
+title: Motion/Object detection with varying parameters
+
+Hi,
+ 
+Through your camera SDK,we want an application developed that could do the following;
+
+1.) Capture a predefined object in the image i.e. an unattended luggage bag 
+2.) Capture images that are repetitive i.e. a security personnel conducting body search and if it misses a search,camera should be able to identify this due to lack of repetitive action in the image
+3.) Capture repetitive/similar movements i.e. person hovering around an area in repetitive motion i.e. back and forth or in circles
+ 
+Could you please provide your feedback based on the camera feature in relation to the above and if its built to address the above requirements?
+ 
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi and welcome
+
+The problems you are describing are all very hard to do in a realistic environment (changing lighting, reflections, ...), so it mostly depends on the sophistication of your algorithms to achieve a realistic result and the type of the camera is secondary. If you already developed these algorithms it's a question of how much computational power they need. If it's a lot, you might be better off with a PC-based solution.
+
+The camera itself does not come with out-of-the-box support for any of these problems. All the building blocks (like OpenCV-support) are there though and it is fully programmable, so if you have a prototype software working on a PC you should also be able to make it work on leanXcam.
+
+If you are in a very early stage and do not yet know how to solve these problems, consider to contact SCS at www.scs-vision.ch to tap into their experience in vision algorithms and successfully developing and deploying vision systems in the field.
+
+Kind regards
+
+Markus
+
+
+
+
+### comment: hazy
+##################################################
+
+I tried contacting them but they don't seem to reply.The email I tried was info@scs.ch and info@scs-vision.ch
+
+
+Also,what is Open CV is it an open source development environment?
+
+
+
+
+### comment: men
+##################################################
+
+info@scs.ch is fine, but your mail seems to have been filtered out by our spam filter. If you like, you can get in contact with us on +41 43 456 16 00.
+
+OpenCV is a computer vision software library - see http://en.wikipedia.org/wiki/OpenCV.
+
+Best Regards, Men
+
+
+

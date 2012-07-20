@@ -1,0 +1,96 @@
+title: Camera Speed
+
+Hello 
+I have tried to get the leanxcam as fast as possible.
+I disabled snapshot mode, I set the ROI to 752x60. Then I reduced the vertical blank to 4.
+With that I reached about 1.96ms/frame.
+With a width of 600 I even reached 1.6ms/frame.
+I tried to set the height of the ROI to less than 60, but I could not.
+Neither the command for the ROI worked nor the direct writing to the register.
+Where is the built in limit? Can I change it?
+
+Can anyone help me with that.
+
+Klaus
+
+
+### comment: MarkusB
+##################################################
+
+Hello Klaus
+
+What do you mean with 'it did not work'? Was there an error returned by the framework functions or did you see no further decrease in the frame time? I'm not aware of any limit for the height of the ROI. 
+Another idea: If you are using the app-template as basis for your experiments, are you aware that there is a 1ms sleep in the state machine to make sure not to violate the vertical blank time (because this causes strange effect in the sensor).
+
+Markus
+
+
+
+### comment: klamux
+##################################################
+
+Hi Markus,
+I am using the Win-view program, with a couple of additions in mainstate.c and the c# Gui with additions to send commands (e.g. set register, set ROI..) for tests.
+
+There was an error message for the height < 60:
+
+" Unable to set capture window:                           
+ IOCTL failed with 22.
+ ApplyParameters: Failed to change ROI ! (-5)
+"
+Klaus
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Klaus
+
+I was able to reproduce your problem, but did not find an obvious cause. I am not aware of a hardware limitation for the minimum frame height. The problem definitely seems to be in the driver. I will look into the matter as soon as time allows.
+
+Until then
+
+Markus
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Klaus
+
+I just found out that you are correct in that there is a limitation on the minimum width (80) and height (60) in the shipped version of the sensor driver. This had already been fixed on our live sources, so I did not find it during my first glance at the source code. 
+Your issue should simply be corrected by updating your Linux. Unfortunately the newest version with the fix is not available for download just yet. But I will see to it that we release a new version as soon as possible and announce it here once that is done.
+
+Hope to have helped,
+
+Markus
+
+
+
+### comment: klamux
+##################################################
+
+Thans for your help!
+I am looking forward to the new version.
+
+Klaus
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Klaus (and everyone else)
+
+The new Linux image with this fix and some exciting new features has been released and can be downloaded [http://leanxcam.origo.ethz.ch/download/1150 here]. Also, make sure to [http://leanxcam.origo.ethz.ch/download/1139 fetch] the newest version of the Oscar framework if you haven't already. The change log can be inspected on the respective download page.
+
+Have fun and I'm looking forward to your feedback.
+
+Markus
+
+
+

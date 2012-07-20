@@ -1,0 +1,50 @@
+title: Sensor registers and exposure time control
+
+Hi all,
+
+in Doc -> Sensor Registers page i read:
+
+** The most important registers are:
+** Gain: 0x35 (Analog Gain = 0.0625x(Bits 6:0) for Gains 1-2, 0x125*(Bits 6:0) for Gains 2-4)
+** AEC : 0xAF, Bit 0 (1 Sets automatic exposure to "ON")
+** AGC : 0xAF, Bit 1 (1 Sets automatic exposure to "ON")
+
+(note that probably there is a copy/paste mistake in the 4th line)
+
+Please, is it possible to have a complete list of the registers that can be read/write?
+I would like to realize a procedure like the following:
+
+1. acquire and save on the camera n frames (where n * frame size < available RAM) with n different exposure time;
+2. compute on the camera the n acquired frames;
+3. send the resulting frame to the host.
+
+is there an API function to read/write registers?
+
+thank you in advance
+
+
+### comment: MarkusB
+##################################################
+
+Hey there
+
+* Copy-paste error corrected, thank you.
+* Unfortunately, CMOS sensor manufacturers are a very secretive creed. As such the full data sheet for the MT9v032 CMOS sensor from Aptina (previously Micron) is only obtainable from the manufacturer by signing an NDA. As such, we are not allowed to disclose any information contained therein, including (in my interpretation at least), the register definitions. This is also the reason why they are not enclosed in the code anywhere. I recommend you to search the net a bit though. What you're looking for is the full data sheet (mt9v032.pdf), not the flyer or the limited data sheet. I'm sure you'll get lucky ;).
+* The task you describe should also be achievable with the standard API function. Set the exposure time simply with OscCamSetShutterWidth(). Generate the full function reference of the framework by typing
+ make doc
+in your oscar folder.
+* The function you're looking for is OscCamSetRegisterValue()/OscCamGetRegisterValue().
+
+Good luck
+
+Markus
+
+
+
+### comment: d.cascella
+##################################################
+
+Thank you Markus.
+
+
+

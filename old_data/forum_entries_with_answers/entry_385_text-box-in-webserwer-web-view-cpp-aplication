@@ -1,0 +1,37 @@
+title: text box in webserwer web-view-cpp aplication
+
+Hi I want to use a webserwer from web-view-cpp program, to set a brightness threshold value. In html i use text box to write value,
+
+  <input type="text" class="input" id="threshold" name="threshold"  size="4" value = ""/>
+
+and in ipc.cpp i read message. 
+
+if (strcmp(key, "threshold") == 0){
+long int threshold = strtol(value, NULL, 10);		
+}
+
+But the application does not see that the values ??entered. What am I doing wrong?
+
+Regards 
+Jakub Ciesluk
+
+
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+The Javascript belonging to the web page and running in your browser needs to communicate the content of your text field to the camera. I think only checkboxes, radio buttons and sliders are implemented in the Javascript for web-view-cpp at the moment, but not text-boxes.
+You can either extend functions.js to also support text-boxes or use one of the other styles of input for your value.
+
+Kind regards
+
+Markus
+
+
+

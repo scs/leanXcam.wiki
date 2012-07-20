@@ -1,0 +1,74 @@
+title: digital Output at startup
+
+Hallo,
+
+ich nutze die digitalen Ausgänge der Kamera in meinem Programm.
+Es läuft alles so weit so gut, doch beim Starten der Cam (power on) werden die Ausgänge gleich durchgesteuert, bevor ich mein Programm gestartet habe.
+Gibt es eine Möglichkeit die digitalen Ausgänge beim Starten der Kamera auszuschalten?
+
+Roman
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Roman
+
+Kannst du bitte herausfinden, in welcher Phase des Aufstartens die Ausgänge getrieben werden? Passiert das direkt nach Power-on (im boot loader), während dem Starten von Linux oder erst nachdem das Linux fertig gebootet ist?
+
+Markus
+
+
+
+### comment: rgmix
+##################################################
+
+Hallo Markus,
+
+sorry, dass ich mich erst jetzt melde, hatte viel zu tun.
+Also, ich habe versucht den Bootvorgang über die serielle Schnittstelle zu verfolgen, die Ausgänge werden während des Starts von Linux geschaltet(niederohmig) und bleiben in diesem Zustand.
+
+An dieser Stelle gleich eine weitere Frage: Wie schalte ich den fallback-mode aus.
+Ich habe es mit dem Befehl fw_setenv fallback_disable versucht, hilft aber nicht. 
+
+Gruß
+
+Roman
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Roman
+
+Ich habe zwar gerade keine Kamera zur Hand aber probiere es doch mal mit 
+ fw_setenv fallback_disabled 1
+
+Was die GPIO Outputs während dem Starten angeht ist das sehr ungünstig, aber so wie es aussieht leider ziemlich tief in der Treiberarchitektur verankert. Wir werden uns das auf jeden Fall für den nächsten Linux-Release im Hinterkopf behalten.
+
+Gruss
+
+Markus
+
+
+
+### comment: rgmix
+##################################################
+
+Hallo Markus,
+
+Danke, 
+mit fw_setenv fallback_disabled 1 wird der Mode ausgeschaltet, hätte selbst drauf kommen können :)
+
+Gruß
+
+Roman
+
+
+
+

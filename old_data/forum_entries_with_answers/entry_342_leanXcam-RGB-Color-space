@@ -1,0 +1,69 @@
+title: leanXcam RGB Color space
+
+Hi,
+
+I currently doing the image processing pipeline of a digital still camera on my computer using raw image of my LeanXcam for the input of the pipeline.
+I would like to know in which RGB color space leanXcam works ?
+And if it's a RGB color space that depend of the sensor, does someone have the the transformation matrix from the leanXcam RGB color space to XYZ color space ?
+
+Thank you for the attention you bring to this topic. I hope to have an answer soon.
+ 
+Yours faithfully,
+  
+Julien
+
+
+ 
+
+
+### comment: MarkusB
+##################################################
+
+Hi Julien
+
+The sensor used on the leanXcam is the MT9v032 from Aptina. They unfortunately do not make a statement about the name of their color space, as, with any sensor, it will be quite imperfect anyway. The do have sensitivity curves for the quantum efficiency of the different colors in their data sheet though, if this is of any help to you.
+
+I'm not an expert on color spaces, so I'm afraid I can't help you with the transformation matrix. But maybe you'll find something on the internet or someone else has experience? In any case, if you need to have absolute colors, make sure to use the supplied Infrared cutoff filter, or use an even better one, as IR will strongly distort your color space.
+
+Standardized color spaces are a tricky thing. Are you sure you need it for your problem?
+
+Best regards
+
+Markus
+
+
+
+### comment: stormtrooper
+##################################################
+
+Hi
+ 
+ thank you for your answer Markus. 
+
+Currently, I made demosaicing on the raw image and the white balancing. The result of this steps give me a image with a blue tone. For me, this comes from the color space of the sensor. So, I really need to go in a standardized color spaces in order to have the color characteristics near the human vision system.
+
+Otherwise, do you think that this blue tone could came from IR ?
+
+Best regards,
+
+Julien
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Julien
+
+I doubt that blue comes from IR, as its furthest away from the IR spectrum and as long as you keep the supplied IR filter on, you should be fine. Although, we've seen weird phenomenons without IR, even white patterns on dark background appearing darker than then the background in the image, because they were made of different materials. But an IR cut filter fixes this.
+
+Usually you see more of a greenish discoloration than blue. Have you checked your lighting conditions? Is it the same problem in sunlight as under artificial lighting?
+
+And I'm sorry but I don't have a handy color correction formula for the leanXcam.
+
+Kind regards
+
+Markus
+
+
+

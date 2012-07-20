@@ -1,0 +1,57 @@
+title: Auto white balance? 
+
+Hi All
+
+I set up the cam with a shutter width of 50ms and turned off all (?) calibration modules (watch code below). The main goal is to show color images on a website with auto refresh (every few "miliseconds"). The problem is, that some images are brighter than other images - even the ambient light is exactly the same.
+Which other settings could I try to avoid this problem? 
+
+Thanks, Martin
+
+
+...
+err = OscCamSetShutterWidth(50);...
+
+/* no calibration */
+
+OscClbSetupCalibrate(OSC_CLB_CALIBRATE_FPN, FALSE);
+
+OscClbSetupCalibrate(OSC_CLB_CALIBRATE_PRNU, FALSE);
+
+OscClbSetupCalibrate(OSC_CLB_CALIBRATE_FPN_PRNU, FALSE);
+...
+
+
+EDIT:
+Selected Calibration configuration not yet supported!
+
+
+### comment: baettig
+##################################################
+
+Hello Martin
+
+Can you send me your code? I'd like to reproduce the problem.
+baettig(at)scs.ch
+
+Thanks
+
+Reto
+
+
+
+### comment: baettig
+##################################################
+
+Thanks for the code. It works fine on my camera.
+
+If you set the shutter width to 50, this means 50 microseconds, not 50 miliseconds!
+At this shutter width, you will see a different brightness every frame if you capture a scene with artificial light (especially if you use fluorescent lamps or other gas-discharge lamps) because the lamp brightness oscillates with 100Hz (2x50Hz from the AC).
+
+In daylight, with halogen light or with a special electronic starter for the fluorescent lamp, you will not have these problems.
+
+Hope this helps
+
+Reto
+
+
+

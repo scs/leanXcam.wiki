@@ -1,0 +1,218 @@
+title: i2c bus
+
+hallo zusammen,
+
+ich versuche gerade herauszufinden, wie man die i2c-pins ansteuert (um einen PCF8574 zu bedienen). 
+kann mir jemand weiterhelfen? oder mir sagen, wo in der documentation die infos über i2c versteckt sind? 
+oder gehört i2c in die gpio-kategorie, hat aber andere pin-nummern als die pins in den beispielen?
+
+vielen dank!
+
+daniel
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Daniel
+
+I2C ist leider (noch) nicht Teil des Oscar-Frameworks. Soll die Kamera auf dem I2C bus als master oder als slave wirken? Wenn der Blackfin der master ist, kann die im Chip eingebaute Hardware-Unterstützung benutzt werden welche auf den im Hardware Manual dokumentierten I2C header herausgeführt wird. I2C wird im Moment schon so im master-Modus benutzt um den CMOS Sensor zu konfigurieren. Dies geschieht jedoch im Kamera-Treiber im Kernel.
+
+Wenn du aus deinem Programm (Userland) direkt I2C bedienen willst, kannst du dafür den userspace Treiber (/dev/i2c-X) benutzen. Unter http://www.mjmwired.net/kernel/Documentation/i2c/dev-interface findest du eine Anleitung wie das geht. Leider hat das meines Wissens noch niemand ausprobiert und ich habe auch keine Erfahrung damit, also lass uns bitte wissen ob es funktioniert!
+
+Falls du die Kamera als slave ansteuern will, wirds etwas schwieriger. Dafür müsste wahrscheinlich der bit-banging Treiber im Kernel aktiviert und über normale GPIOs kommuniziert werden.
+
+Gruss
+
+Markus
+
+
+
+### comment: ctamirror
+##################################################
+
+hallo markus
+
+danke für die antwort!
+die kamera sollte als master wirken, also ist die ganze bitbanging-geschichte glücklicherweise unnötig.
+ich bin dran, der obigen anleitung zu folgen, jedoch ist das i2c tools package nicht auf der kamera installiert. kann man das nachholen? wenn ja, wie?
+und wie kann man programme auf die cam laden, ohne den deploy-befehl im sdk zu benutzen (also lediglich via konsole)?
+ich würde eben gerne i2c testen, ohne den umweg über oscar zu machen.
+
+merci und gruss,
+
+daniel
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Daniel
+
+Das I2C package ist tatsächlich nicht installiert, aber für den eigentlichen Betrieb von I2C auch nicht notwenig. Es enthält lediglich einige Tools um I2C Devices zu debuggen. Falls du es  installieren möchtest, müsstest du den uClinux source code herunterladen und in der Konfiguration ('make config_menuconfig') das entsprechende Package anwählen (ich glaube es heisst lm_sensors). Aus dem angepassten Kernel kannst du dann ein neues uImage kompilieren, welches die Tools enthält. Oder du kopierst das entstandene Binary einfach manuell auf das data-flash in der Kamera.
+
+Betreffend dem Übertragen von Programmen auf die Kamera: Da gibt es mehrere Varianten. Aus einem Linux-System find ich scp am bequemsten. Es geht jedoch auch über FTP etc. Du findest eine Anleitung für die verschiedenen Methoden unter http://leanxcam.origo.ethz.ch/wiki/users_guideusing_uclinux .
+
+Gruss
+
+Markus
+
+
+
+### comment: ctamirror
+##################################################
+
+hallo,
+
+ich bin gerade dabei, den kernel neu zu komplilieren: gibt es irgendwo eine liste mit den benötigten packages? lm_sensors habe ich gefunden, aber da sind ja noch ca. 100 weitere, die man anwählen kann...
+
+und wenn lm sensors installiert ist, kann man dann die i2c-ports einfach detektieren und ansteuern? oder brauchts da noch was zusätzliches?
+
+gruss,
+
+daniel
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Daniel
+
+Eine Liste der standardmässig auf der leanXcam installierten Packages existiert nicht und ist nicht nötig, da es eine Default-Konfiguration für die Kompilation von uCLinux für die leanXcam gibt. Wäre auch ziemlich mühsam, diese alle manuell zu konfigurieren.
+
+Ich habe dir unter [[Users Guide/Development#Changing the default uCLinux configuration]] einen Guide geschrieben, wie genau man bei Änderungen an der Grundkonfiguration vorgehen sollte. 
+
+Ich habe leider keine Erfahrung mit i2c-tools und auch kein I2C device zum testen, deshalb kann ich dir nicht sagen ob noch etwas Zusätzliches notwendig ist. http://docs.blackfin.uclinux.org/doku.php?id=i2c könnte dir eventuell behilflich sein.
+
+Gruss
+
+Markus
+
+P.S.: Ehrlich gesagt läuft bei mir die uCLinux-Kompilation nicht fertig, wenn ich lm_sensors anschalte. Ich vermute, dass dieses Package nicht korrekt in den uCLinux Quellcode-Baum integriert wurde. Die Programme selber werden allerdings generiert, du findest sie nach der Kompilation unter uclinux/user/lm_sensors/prog/* und kannst sie zum Ausprobieren einmal manuell auf die Kamera laden.
+
+
+
+### comment: kiwijoghurt
+##################################################
+
+Hallo,
+
+wir haben bereits versucht mit dem I2C Linux-Kernel-Treiber auf der leanXcam einen I/O-Expander(PCF8574) anzusteuern.
+Um den I/O-Expander per I2C mit 5V anzusteuern, benutzen wir einen "logic level shifter" von SparkFun(http://www.sparkfun.com/commerce/product_info.php?products_id=8745).
+Wir können den I2C-Kernel-Treiber verwenden, jedoch können wir nicht richtig mit dem I/O-Expander kommunizieren, obwohl wir mit einem Oszilloskop Aktivitäten des I2C-Busses der leanXcam nachweisen konnten (mit und ohne "level shifter" das gleiche Ergebnis). Wir haben die Vermutung, dass die Taktfrequenz des I2C-Bustreibers der leanXcam über der Taktfrequenz des I/O-Expanders(100 khz) liegt. Im Datenblatt des Blackfins steht der Takt kann bis zu 400 khz betragen.
+Leider haben wir im Internet nicht den endgültigen Bus-Takt gefunden, den die leanXcam nutzt.
+
+Frage: Welchen Bustakt nutzt der Treiber standardmäßig bzw. kann man diesen auch verändern?
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo
+
+Ich habe mal kurz im uCLinux Source Code nachgekuckt, und der Bus Takt des I2C wird glaube ich über die Variable CONFIG_I2C_BLACKFIN_TWI_CLK_KHZ eingestellt. Bei der leanXcam ist diese Variable auf dem Standardwert von 50kHz belassen. Falls ihr ausprobieren möchtet, könnt diese Variable in der Kernel Konfiguration unter 'Device Drivers > I2C Support > I2C Hardware Bus Support > Blackfin TWI I2C clock' umstellen und den Kernel neu kompilieren. Anleitung dazu findet ihr [[Users Guide/Development#uCLinux|hier]].
+
+Gruss
+
+Markus
+
+
+
+### comment: kiwijoghurt
+##################################################
+
+Hallo
+
+Vielen dank Markus. Ich denke wir werden die Geschwindigkeit etwas erhöhen.
+Wir haben den PCF8574 mittlerweile zum Laufen bekommen. Wenn Interesse besteht können wir gerne weitere Informationen (Schaltplan, Code) hier einstellen.
+
+
+Grüße
+
+Kiwijoghurt
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo
+
+Gern geschehen und danke für das Angebot, welches ich gerne annehme. Wir sind eigentlich immer interessiert an wiederverwendbaren Codestücken und Informationen, welche anderen leanXcam-Usern helfen könnten. Ihr könnt die Dateien gerne entweder hier einstellen oder mir auf ''leanXcam (ät) leanXcam (punkt) ch'' zumailen. 
+
+Ich denke ich werde bei Gelegenheit eine kleine Dokumentationsseite mit solchen Anleitungen 'for the community, from the community' erstellen.
+
+Gruss
+
+Markus
+
+P.S.: Ich find eure Anwendung übrigens super, go Team Kiwijoghurt! Kommt ihr gut voran mit eurem neuen Roboter?
+
+
+
+### comment: kiwijoghurt
+##################################################
+
+Hallo,
+
+es gibt leider ein Problem. Ich erreiche die angegebene Mailadresse nicht bzw. der Mailserver nimmt die Mail nicht an.
+
+does_not_like_recipient./Remote_host_said:_550_5.1.1...._User_unknown/Giving_up
+
+Ich weiß nicht ob das Problem bei mir liegt ober am Server, ich tippe aber auf den Mailserver, denn die IP eures Mailservers wurde richtig aufgelöst. Außerdem habe ich versucht die Mail von 2 verschiedenen Servern aus ab zu schicken.  
+Ich werde es heute nochmal versuchen, wenn ich geschlafen habe :)
+
+Sonst bin ich zu erreichen unter pascal(at)kiwijoghurt(dot)org
+
+Gruß 
+
+Pascal, Team Kiwijoghurt
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Pascal
+
+Du brauchst nicht weiter versuchen, da ist allerdings was auf unserer Seite nicht in Ordnung. Ich werd mal schauen, dass das gefixt wird. Bis dahin, kannst du es gerne einmal auf leanXcam (ät) scs (punkt) ch verschicken, dies sollte funktionieren.
+
+Entschuldige für die Umstände und Gruss
+
+Markus
+
+
+
+### comment: ctamirror
+##################################################
+
+hallo,
+
+die komplikation bei der kompilation ist ja genau das problem! damit i2c-detect die vorhandenen i2c-anschlüsse erkennt, muss ja das µClinux wissen, was es mit dem befehl anstellen soll (für das wäre ja lm_sensors gedacht)... die programme sind bei mir nicht da, nur die dazugehörigen textfiles. ich denke, die kompilation stürzt bei mir vor der executable-generierung ab.
+
+kann man da, abgesehen von warten, bis eine neue version da ist, nichts machen? bzw. weiss man, wie kiwijoghurt den expander angesteuert hat?
+
+danke und gruss,
+
+daniel
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Daniel
+
+Wie ich weiter oben schon einmal geschrieben habe, ist i2c-detect etc. und damit lm_sensors nicht nötig, wenn die Adresse des Slaves (normalerweise fix) bekannt ist. Team Kiwijoghurt hat den direkten Ansatz für die Kommunikation mit ihrem Slave gewählt und nun grosszügigerweise Beispielcode zur Verfügung gestellt. Du findest ihn '''[[Users Guide/Board connectivity#I2C (Inter-Integrated Circuit)|hier]]'''.
+
+Falls du sicher bist, dass du trotzdem lm_sensors benötigst, kann ich die Binaries nochmal kompilieren und dir zukommen lassen. Ob sie funktionieren, weiss ich allerdings nicht.
+
+Gruss
+
+Markus
+
+
+

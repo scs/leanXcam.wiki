@@ -1,0 +1,275 @@
+title: leanXcam for Beginners
+
+Hallo,
+
+seit kurzem bin ich stolzer Besitzer einer leanXcam und experimentiere damit ein bisschen rum.
+
+Letztens habe ich das "Users Guide" durchstöbert und Punkt für Punkt abgearbeitet. Als ich die Applikation mit ./template_host auf dem host starten wollte, wurden die im Bild angehängten Fehler ausgespuckt. Kann mir jemand behilflich sein?
+
+Danke im voraus
+
+P.S. Existieren Applikationen, die die mit der Kamera aufgenommenen Bilder manipulieren (z.B. Tiefpassfiltern o.a.) und auf dem Web-Interface ausgeben? Das würde mir den Einstieg um ein vielfaches erleichtern.
+
+
+### comment: baettig
+##################################################
+
+Hallo
+
+Ich konnte den Fehler reproduzieren. Grund ist, dass die GPIOs auf dem Host nicht existieren. Mit dem angehängten Patch werden die Bibliotheken richtig geladen.
+Ich kläre morgen mal ab, ob das template auf dem host überhaupt richtig funktioniert. Es könnte sein, dass man es nur auf der Kamera getestet hat (die Frage ist, ob der Webserver auf dem Host überhaupt läuft und richtig konfiguriert ist)
+
+Gruss, Reto
+
+<code>
+--- main.old    2009-01-05 22:45:42.000000000 +0100
++++ main.c      2009-01-05 22:48:11.000000000 +0100
+@@ -39,8 +39,7 @@
+        { "cam", OscCamCreate, OscCamDestroy },
+        { "hsm", OscHsmCreate, OscHsmDestroy },
+        { "ipc", OscIpcCreate, OscIpcDestroy },
+-       { "vis", OscVisCreate, OscVisDestroy },
+-       { "gpio", OscGpioCreate, OscGpioDestroy }
++       { "vis", OscVisCreate, OscVisDestroy }
+ };
+
+ /*********************************************************************//*!
+@@ -73,6 +72,10 @@
+                goto dep_err;
+        }
+
++#if defined(OSC_TARGET)
++       OscGpioCreate(data.hFramework);
++#endif
++
+        /********* Seed the random generator *************/
+        srand(OscSupCycGet());
+
+@@ -146,6 +149,10 @@
+ frd_err:
+ #endif
+        OscUnloadDependencies(data.hFramework, deps, sizeof(deps)/sizeof(struct OSC_DEPENDENCY));
++#if defined(OSC_TARGET)
++       OscGpioDestroy(data.hFramework);
++#endif
++
+ dep_err:
+        OscDestroy(&data.hFramework);
+</code>
+
+
+
+### comment: baettig
+##################################################
+
+Hallo noch einmal
+
+Der Tiefpassfilter kann im File process_frame.c eingefügt werden. Dort wo "Add your code here" steht.
+
+Wenn das noch nicht hilft: bitte wieder melden ;-)
+
+Gruss, Reto
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo und willkommen
+
+Ihrer Fehlermeldung nach zu urteilen, kann das Programm die Log-Datei (osc_log) nicht öffnen. Möglicherweise wurden im dazugehörigen Ordner die Schreibrechte entfernt.
+
+Funktioniert 'touch osc_log' und erstellt eine Datei mit diesem Namen?
+Falls nicht, bitte mit 'chmod a+w app-template -R' den Ordner beschreibbar machen.
+
+Der Tipp von Reto umgeht ein anderes Problem. Ein offizieller Patch dazu folgt bald.
+
+Gruss
+
+Markus
+
+
+
+### comment: karlvoth
+##################################################
+
+Habe die Änderungsvorschläge übernommen und die Applikation auf dem Host starten können. Auf der Kamera läuft es auch. 
+
+Vielen Dank für die Hilfe an dieser Stelle!
+
+
+
+### comment: karlvoth
+##################################################
+
+Hallo,
+
+ich habe in die Datei process_frame.c des application-templates eine Filterung (3x3) und eine automatische Kontrastanpassung (Suche nach min,max und anschließende Streckung des Grauwertbereiches) für die größtmögliche Auflösung implementiert. Im Vorfeld habe ich das Farbbild in ein Grauwertbild umgewandelt. Um einen Anhaltspunkt für die Rechengeschwindigkeit zu erhalten, lasse ich die LED bei jedem Aufruf der Methode togglen. 
+
+Mit diesen Verarbeitungsalgorithmen erreiche ich lediglich eine mittlere Verarbeitungsgeschwindigkeit von ca. 1 Sekunde. Was muss ich tun, um das System zu beschleunigen? Welche Geschwindigkeiten lassen sich mit dem oben genannten Fallbeispiel ungefähr erreichen?
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo
+
+Spontan fallen mir folgende Möglichkeiten ein, um den Programmablauf zu beschleunigen:
+
+- Wie ist das Umwandeln in ein Graubild gemacht? Und wird dies vor oder nach dem Debayern gemacht? Die Debayering-Funktion im Framework (noch) nicht sehr gut optimiert und verwendet einen relativ aufwändigen Algorithmus, um eine gute Bildqualität zu erreichen. Wenn möglich sollte man sich daher diesen Schritt sparen und direkt die Rohdaten in ein Graubild umwandeln.
+
+- Eventuell mehrere Berechnungen zusammenlegen (zum Beispiel Minimum und Maximum schon während der Umwandlung in ein Graubild berechnen)
+
+- Wenn das 3x3 Filter separierbar ist, zuerst horizontal durchrechnen und dann vertikal. Dies verringert die Anzahl Rechenoperationen.
+
+- Soviele Berechnungen wie möglich im L1 SRAM durchführen. Das wird normalerweise so gemacht, dass die Aufgabe in kleine Blöcke unterteilt wird und immer gleichzeitig:
+ - Die DMA den nächsten Block vom externen Speicher in den L1 SRAM holt.
+ - Die CPU den aktuellen Block verarbeitet.
+ - Die DMA den letzten Block vom L1 SRAM in den externen Speicher schreibt.
+
+
+- Alternativ: Wenn das Berechnen im L1 SRAM aus einem Grund nicht möglich ist oder keinen Sinn macht, PREFETCH Makros verwenden um Datenblöcke schon in den Cache zu laden bevor sie gebraucht werden (siehe SUP Modul im framework).
+
+- Manche Funktionen werden assembler-optimiert in der Blackfin DSP Runtime library (Framework Modul dspl) zur Verfügung gestellt. Siehe z.Bsp. http://www.kemt.fei.tuke.sk/predmety/KEMT412_SPvT/_materialy/Cvicenia/c_dsp_lib/blackfin_dsp_library.pdf für die Funktionsreferenz.
+
+- Angenommen die Berechnungen werden mit 8 bit pro Pixel durchgeführt: Der Blackfin unterstützt Vektoroperationen mit denen eine Operation auf jeweils 4 Pixeln gleichzeitig durchgeführt werden kann. Dies bedingt jedoch stellenweise Assembler-Optimierung, respektive das Einstreuen von Assembler-Macros (intrinsics) in den C-Code.
+
+- etc.
+
+Zusätzliche Links zum Thema:
+http://docs.blackfin.uclinux.org/doku.php?id=optimization
+http://docs.blackfin.uclinux.org/doku.php?id=making_the_blackfin_perform
+http://www.rowetel.com/blog/?p=5
+http://www.rowetel.com/blog/?p=6
+
+Bevor man sich die Mühe macht, Optimierungen einzubauen, sollte man auf jeden Fall das Programm profilen um Herauszufinden, welche Funktionen am meisten Zeit verbrauchen. Dafür bieten sich die Funktionen OscSupCycGet() und OscSupCycToMicroSecs() aus dem OSCaR framework an.
+
+Ich lasse mich ungern auf Schätzungen ein ohne alle Fakten zu kennen, aber grundsätzlich sollte die Ausführungsgeschwindigkeit schon um Einiges verbessern können, je nachdem wieviel Zeit man investiert. 
+
+Genial, was Sie in so kurzer Zeit zustande gebracht haben. Viel Erfolg beim Optimieren!
+
+P.S.: Es wäre auf jeden Fall grossartig, wenn die implementierten Funktionen den Weg ins Framework zurück fänden, damit die Arbeit nicht verloren geht und der Community zugute kommt. Nehmen Sie doch mit uns Kontakt auf sobald sich ihr Projekt in einem stabilen Zustand befindet.
+
+
+
+### comment: MarkusB
+##################################################
+
+Ich bin noch auf etwas anderes gestossen was eventuell hilfreich sein könnte. AnalogDevices bietet unter
+ http://www.analog.com/en/embedded-processing-dsp/blackfin/content/blackfin_code_examples/fca.html 
+einige Code Snippets von Vision-Funktionen an. Diese sind zwar für die VDSP toolchain von AD geschrieben, können aber mit relativ geringem Aufwand für den GNU Compiler adaptiert werden. Unter 
+ http://docs.blackfin.uclinux.org/doku.php?id=visualdsp:port_assembly_code
+wird erklärt wie man das angeht.
+
+
+
+### comment: rgmix
+##################################################
+
+Hallo an alle,
+
+hat es den jemand schon geschafft die Debayer-Funktion in Assembler zu optimieren.
+Ich versuche momentan ein Farbbild in voller Auflösung zu segmentieren, wandle das Bild in HSI-Farbraum und filtere den gewünschten Farbbereich aus. Die ganze Verarbeitung dauert etwa 400ms pro Bild (gemessen mit OscSupCycGet() und OscSupCycToMicroSecs()), dabei Dauert die Umwandlung der Debayer-Funktion schon ca 100ms. Somit schaffe ich gerade 2 Bilder in der Sekunde zu verarbeiten, viel zu langsam für meine Anwendung.
+
+Gruß
+
+Roman
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Roman
+
+In der neuesten Version des Framework gibt es eine optimierte Version der Farb-Debayer-Funktion (OscVisDebayerBilinearBGR()). Ich würde dir vorschlagen die neueste Version des Frameworks herunterzuladen. Als alternativen Vorschlag kann ich dir noch die OscVisFastDebayerXXX Funktionsfamilie geben, welche noch ein Stückchen schneller sind, jedoch die Auflösung reduzieren. Der effektive Informationsverlust beträgt aber trotzdem nur 1/4, da die normalen Debayer-Funktionen das Bild durch Interpolation effektiv aufblasen. Diese Reduktion der Auflösung sollte auch deine Folgeoperation enorm beschleunigen.
+
+Gruss
+
+Markus
+
+
+
+### comment: rgmix
+##################################################
+
+Hallo Markus,
+
+Danke für den Tipp, ich probiere mal das neue Framework aus. Würde mir aber auch gerne die OscVisFastDebayerXXX Funktionsfamilie anschauen, wenn es dir nichts ausmacht. 
+
+Gruß
+
+Roman
+
+
+
+### comment: rgmix
+##################################################
+
+Hallo 
+
+ich bin's noch mal, kriege das neue Framework nicht so richtig ans Laufen, brauche eure Hilfe.
+Habe das Framework runter geladen und kompiliert (mit make config danach mit make all) und dabei etwa 40 Warnungen erhalten.
+Wurden die Flags für den Compiler geändert?
+Die beiden Ordner /staging/lib und /staging/inc sind ja jetzt nicht mehr da, stattdessen library und include. 
+Was ist mit den alten Headerfiles aus dem Verzeichnis /staging/inc, werden diese nicht mehr genutzt?
+Habe die Verzeichnisse in meinem Projekt angepasst, erhalte beim Compilieren meines Projekts die Fehlermeldung "undefined reference to" verschiedenen Funktionen, da anscheint die nötigen Headerfiles fehlen.
+Müssen noch irgendwelche zusätzlichen Änderungen in dem Makefile vorgenommen werden, habe ich irgendwas übersehen?
+
+Gruß
+
+Roman
+
+
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Roman
+
+Ja, am Oscar Framework wurde in letzter Zeit doch noch Einiges geändert, aufgeräumt und verbessert. 
+
+ * Das mit den Warnungen ist etwas unschön aber harmlos. Werde da bei Gelegenheit einmal drüber gehen damit das nicht zur Gewohnheit wird, Warnungen zu ignorieren
+ * "Undefined reference to" weist auf fehlende Object-Files (also Implementationen), nicht fehlende Header-Files hin. Welche Funktionen fehlen dir denn?
+
+Ich würde dir empfehlen, die neue Version des app-templates herunterzuladen und dieses für allfällige Anpassungen an deinem Projekt-Makefile als Vorbild zu nehmen. Dann kannst du dir auch gleich einige der neuen Features (wie z.Bsp. die neue Initialisierung) anschauen und eventuell übernehmen.
+
+Gruss
+
+Markus
+
+
+
+### comment: jlo
+##################################################
+
+Hallo zusammen,
+
+Wo gibt es denn die neue Version des app-templates? Ich sehe im Downloadbereich nur Version 1.0 der Example Applications.
+Ich versuche gerade leanXStream mit Oscar 1.4 zum Laufen zu bekommen. Gibt es da schon eine passende Version?
+
+Und noch eine Frage am Rande, weil ich mich mit weder mit Fluxbox noch mit VirtualBox auskenne: Wie funktioniert denn der Datenaustausch über das Datashare-Verzeichnis? Soweit ich das verstehe stellt VirtualBox das Verzeichnis ja über SMB bereit aber fluxbox hat anscheinend kein samba installiert, oder doch? Ich tausche die Daten über FTP aus, funktioniert prima, trotzdem interessiert mich mal, wie das eigentlich gedacht ist.
+
+Gruß
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo und willkommen
+
+Du hast recht, offensichtlich ist die neueste Version des app-templates nicht in der Download-Section. Ich werde mich mal desbezüglich erkundigen. Glücklicherweise findet man die absolut aktuellste Version der meisten unserer Pakete auch immer auf github (http://github.com/scs/). Ich würde für den Moment empfehlen, das app-template von dort herunterzuladen.
+
+Betreffend 'Shared folders' in VirtualBox: Nein, dies läuft nicht über Samba, sondern, nehme ich zumindest an, über eine proprietäre Methode von VirtualBox. Ich denke sie installieren im Guest-System ihren proprietären Filesystem-Treiber, welcher dann die Dateien einfach auf das Filesystem des Hosts mappt.
+
+Gruss
+
+Markus
+
+
+

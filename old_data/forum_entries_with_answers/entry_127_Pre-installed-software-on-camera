@@ -1,0 +1,33 @@
+title: Pre-installed software on camera
+
+I have bought a leanXcamera camera and trying to do the "get started" using the 4 page tutorial which came with it. Is the camera shipped with pre-installed software loaded at factory? Does the un-packed camera ready to go as the tutorial describes. 
+
+Is there any document describing the software structure contained in the SDK shipped? I see a lot of stuff on the SDK but need help to understand the contents.
+
+sundar
+
+
+
+
+### comment: brossi
+##################################################
+
+Hi sundar
+
+Yes, the camera is shipped with pre-installed software. If you follow the steps in the tutorial 'First Steps with your leanXcam' you should be able to access the camera using your web browser or using telnet.
+
+To get familiar with the SDK, I advice to go through the following:
+
+# First steps with your leanXcam (paper version that is shipped along with the camera or http://download.origo.ethz.ch/leanxcam/986/First%20Steps%20with%20your%20leanXcam.pdf)
+# Virtual Box Installation Guide (can be found on the DVD)
+# [[Users Guide/Development]]
+# Other Guides [[Users Guide]]
+# [[Tutorial]]
+
+The framework documentation is given in [[Oscar Software Framework Manual]].
+
+ 
+
+
+
+

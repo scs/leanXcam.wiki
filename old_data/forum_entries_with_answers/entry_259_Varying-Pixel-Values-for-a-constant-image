@@ -1,0 +1,22 @@
+title: Varying Pixel Values for a constant image
+
+Hello,
+
+We just started using a leanXcam for our project. We are focusing the camera on a fixed object and transferring the same image one after the other. Surprisingly, it is observed that the pixel values of the successive images show significant variation, although the object is fixed. When we find the sum of the pixels of every frame we find that with time this sum goes on increasing which is surprising because the image is the same, hence the sum of the pixels in every frame should be approximately the same value and their difference should approach a very less number, ideally 0. The light intensity also remains the same. Can you please shed some light on what could be the reason behind this?
+
+
+### comment: MarkusB
+##################################################
+
+Hello and welcome
+
+This is usually due to a non-constant artificial light source that oscillates at the mains frequency (50 Hz). This shows as brightness fluctuations in the images you capture. Have you tried out a different setup with a different light source? Ideal would be natural light, since there you can be sure it does not oscillate (although it can still fluctuate very strongly, if a cloud or similar passes by).
+
+Are you setting the exposure time manually via OscCamSetShutterWidth or are you using the (default) auto-exposure correction? I would generally recommend the former if the absolute brightness is relevant for your algorithm, as that way you can be sure that a brighter/darker image is really due to a change in light, and not the auto-exposure control in the CMOS sensor acting wrongly.
+
+Kind regards
+
+Markus
+
+
+

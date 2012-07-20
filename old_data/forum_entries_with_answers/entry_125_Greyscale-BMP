@@ -1,0 +1,128 @@
+title: Greyscale BMP
+
+Do anyone have written a Function instead of the debayer a debayer for Greyscale picture? To have out of the raw picture a greyscale picture.
+
+
+### comment: kurmamar
+##################################################
+
+yes, we did. it's just a simple function that adds the four neighbour-pixels and divides it with four (shift 2) - for our system the generated grayscale bmp is good enough
+
+
+voila:
+
+/*******************************************************************************
+ * konvertiert RAW-Bild mit bggr Bayer-Muster zu einem Graustufenbild
+ *
+ * Parameter:       pPic    RAW-Bild
+ * Rueckgabewerte:  pPic wird bearbeitet
+ ******************************************************************************/
+void demosaic(uint8 *pPic)
+{
+    int i, j;
+    
+    for(i = 0; i < global_variables.AOI_HEIGHT-1; ++i)
+    {
+        for(j = 0; j <global_variables.AOI_WIDTH-1; ++j)
+        {
+            /* add 2 green, 1 red and 1 blue Pixel and divide by 4 */
+            pPic[i*global_variables.AOI_WIDTH + j] =  (pPic[i*global_variables.AOI_WIDTH+j] +
+                                    pPic[i*global_variables.AOI_WIDTH+j+1] +
+                                    pPic[(i+1)*global_variables.AOI_WIDTH+j] +
+                                    pPic[(i+1)*global_variables.AOI_WIDTH+j+1]) >> 2;
+        }
+    }
+}
+
+
+global_variables.AOI_HEIGHT and WIDTH are the dimensions of the picture - like OSC_CAM_MAX_IMAGE_WIDTH/HEIGHT
+
+Hope, I could help you
+
+
+
+### comment: MarkusB
+##################################################
+
+Thanks a lot for your function kurmamar, that's exactly the way to do it. 
+
+Just one small detail that sprung into my eyes:
+
+Are you sure that there are no overflows in your provided code? If I'm not mistaken, this code segment will not work correctly for bright images, since you're adding four uint8 values into an uint8 variable and only shifting back afterwards. To be sure that the sum is made into a 16 bit variable I would propose to add explicit type conversions like this:
+
+ /* add 2 green, 1 red and 1 blue Pixel and divide by 4 */
+ pPic[i*global_variables.AOI_WIDTH + j] =  (uint8)((
+ (uint16)pPic[i*global_variables.AOI_WIDTH+j] +
+ (uint16)pPic[i*global_variables.AOI_WIDTH+j+1] +
+ (uint16)pPic[(i+1)*global_variables.AOI_WIDTH+j] +
+ (uint16)pPic[(i+1)*global_variables.AOI_WIDTH+j+1]) >> 2);
+
+I do not think the compiler does these conversions automatically. In any case it does not hurt to add these specifiers.
+
+Regards
+
+Markus
+
+
+
+
+### comment: kurmamar
+##################################################
+
+hi markus
+we never got an overflow and the grayscale picture looked good. but the owner of the function above agreed with your changes and now we did it as you mentioned. thanks a lot
+
+regards
+
+martin
+
+
+
+### comment: xeo
+##################################################
+
+I'm a bit confused ... How can this be exactly the way it is normally done? 
+
+It doesn't care about weights of different colors which are normally considered in RGB to gray calculations and doesn't it become blurry? 
+
+Probably I'm just a bit frustrated because I spent several days in developing a debayer function in assembler which takes 18ms instead of the original with 110ms which is included in Oscar's framework :-)
+
+To be serious ... Did someone compare the results when 1. debayer it with interpolation and transforming it to gray scale afterwards and 2. the method mentioned above?
+
+best regards
+Thomas
+
+
+
+### comment: MarkusB
+##################################################
+
+You're absolutely right, for best visual quality one would have to consider the weighing factors for the different colors. This of course makes the operation much more computationally expensive and thus slower. But as kurmamar mentioned, the approximation is good enough for a lot of algorithms. Besides, the weighing factors were just specified to mimick the way a human eye perceives the brightness levels of the different color channels, but depending on the task, an algorithm might not perform worse when 'seeing' a bit differently.
+A comparison of this method to interpolation debayering followed by gray scale interpolation would probably not be entirely fair, since above method reduces image size by a factor of four. But even when factoring that out, image quality will of course be better with the detour over color debayering.
+
+With the next release of the framework, we will have an assembler-optimized version (~3.5 ms for full image) of this approximated debayering to greyscale, which uses the video pixel instructions of the Blackfin. 
+
+I'm very interested in your assembler-optimized color debayering. 18 ms sounds like a huge improvement, great job! What debayering algorithm did you use? Would you be interested in feeding back this functionality to the open-source community? I think a lot of people would appreciate this greatly.
+
+Best regards
+
+Markus
+
+
+
+### comment: xeo
+##################################################
+
+about 3.5ms for full image? Can't believe that *gg*
+
+I coped for about 2 weeks with the debayering and tried using video instructions ... but it turned out to be that complicated - mainly because there is no direct access of single bytes in a 32bit word and the memory access patterns are difficult - that I scraped everything and tried it with vector operations which proved to be muuuch easier to work with although they are not as fast as video operations.
+
+I will have a close look on your assembler code when released ... Will be very interesting and a great help for learning Blackfin assembler and parallelism :-)
+
+Hope you don't mind if I don't release my piece of code for the public ... As I said, it's certainly far away from being optimal and nothing someone could learn of :-)
+
+Best regards
+Thomas
+
+
+

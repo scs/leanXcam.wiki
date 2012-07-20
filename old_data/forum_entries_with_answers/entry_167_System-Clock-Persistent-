@@ -1,0 +1,42 @@
+title: System Clock Persistent?
+
+Hi
+
+i should have the ability of the current date and time on the camera. as i know, you can set time and date with the linux command.
+if you disconnect the power cord, and plug in again, the date an time is lost.
+
+is anywhere an option for a system battery or could i use ntpdate or something like this?
+
+thank you if you know more
+
+raphael
+
+
+### comment: baettig
+##################################################
+
+Hi
+
+The leanXcam does not have a RTC installed. This could be done for higher volume applications. At the moment, you'll have to use ntpdate or something similar.
+
+Best regards,
+
+Reto
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Raphael
+
+Please consult http://leanxcam.origo.ethz.ch/wiki/users_guideusing_uclinux#Time_.28NTP.29 for instructions on how to automatically synchronize the leanXcam time to an NTP server on startup. To make use of this handy feature, you will have to upgrade to the newest version of uClinux (v1.2-p2) though. As always, you can get the binary image from the download section here: http://leanxcam.origo.ethz.ch/wiki/downloads .
+
+Hope to have helped
+
+Markus
+
+P.S.: What application are you working on? We're always curious about what the leanXcam is used for. :)
+
+
+

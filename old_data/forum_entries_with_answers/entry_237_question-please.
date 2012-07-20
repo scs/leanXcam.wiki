@@ -1,0 +1,21 @@
+title: question please.
+
+please I want to know if image has several objects and I need to deal with specific contour of an object,are their afunction in oscar framework to deal with specific contour?
+and can i access contour by contour? 
+please reply me,very thanks.
+
+
+
+### comment: beat8
+##################################################
+
+Hi
+
+Yes there are such functions in the vis module inside the oscar framework. To have an overview of the functions and what they do exactly, take a look at the file include/vis.h in the oscar framework. To get the objects and it's properties, you can use the functions <code>OscVisLabelBinary</code> and <code>OscVisLabelBinary</code>.
+
+Best regards
+
+Beat
+
+
+

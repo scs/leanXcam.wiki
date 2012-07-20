@@ -1,0 +1,35 @@
+title: Power Consumption
+
+Hello,
+
+Has anybody measured the leanXcam's power-consumption off the 5V DC input?  I couldn't find any numbers in the HW manual.
+
+
+Thanks,
+MP
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+The power consumption of the leanXcam is around 2 W.
+
+Regards
+
+Markus
+
+
+
+### comment: koolness
+##################################################
+
+Thanks Markus,
+
+MP
+
+
+
+

@@ -1,0 +1,79 @@
+title: Problem reading images without waiting
+
+Hi leanXcam team,
+
+I'm having problems reading images as fast as possible from the CMOS sensor using OSCAR
+functions. 
+
+Without waiting for a sufficient amount of time (via the usleep() function) after 
+OscGpioTriggerImage() and/or OscCamReadPicture) the while-loop will never be left.
+Instead, the following lines will be written endlessly to output:
+
+    read - no success
+    OscCamReadPicture(0, 0x60e144, 0, 1): Syncing capture on frame buffer 0.
+    OscCamReadPicture: Sync on frame buffer 0 timed out.
+
+As I understood from documentation, OscCamReadPicture()
+
+a) will not block when timeout is used / b) will block when timeout isn't used
+
+until the complete image is transferred from sensor to frame buffer. When running 
+in configuration b), it works for the first images, but will block completely for 
+further images.
+
+After checking all forum entries, it seems that I'm the only one facing this problem.
+
+I stripped down the code and attached it.
+
+The problem appears in both constellations:
+
+a) uClinux 1.2-p1 + tool-chain 0.8 + OSCAR 2.1.0  /  b) uClinux 2.0-p2 + tool-chain 1.1 + OSCAR 2.1.0
+
+Any help would be appreciated.
+
+Rolf
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello and welcome
+
+OscCamReadPicture always blocks, but if a timeout is given it will return after the specified time if no image was captured until then. 
+
+Now the cause of your lock-up is that you need to have a short pause between OscCamReadPicture() and OscGpioTriggerImage(), for example at the end of your loop. The reason for this is that right after a finished capture, the image sensor is still in the 'vertical blank' state and cannot be triggered again, or it will hang itself. This is exactly what happens in your scenario b).
+
+Therefore you need to insert a very short pause (~ 2 ms) between OscCamTriggerImage() and OscCamReadPicture as is done in all example code. This will not (significantly) lower your capture speed as this pause is part of the sensor spec and included in the capture time required for 60 fps. In order to minimize the risk of waiting unnecessarily long, you can implement the pause as a busy loop instead of a sleep.
+
+Hope to have helped.
+
+Kind regards
+
+Markus
+
+
+
+### comment: rk100
+##################################################
+
+Dear Markus,
+
+after placing a 4 ms wait as shown below, it works now! :-)
+
+   while( i++ < 6000 ) {
+      usleep(4000);
+      OscCall( OscCamSetupCapture, 0);
+      OscCall( OscGpioTriggerImage);
+      OscCamReadPicture(0, &pRawImg, 0, 0);
+   }
+
+I ran the loop 6000 times using 4 ms successfully. Instead 3 ms were insufficient.
+
+Thx a lot for your help
+
+Rolf
+
+
+

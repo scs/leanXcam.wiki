@@ -1,0 +1,502 @@
+title: Purpose of "grep" step in Makefile_module
+
+Hello,
+
+I am currently working at a company that uses Windows for all development.  To this end, I spent some time hacking the oscar Makefiles to compile under MSYS so that I don't need run VirtualBox to compile leanXcam firmware that uses the oscar library.  I have this mostly working, except for the following "grep" line in Makefile_module:
+
+   grep -oE '[^ \\]+' ...
+
+It appears this command rewrites the *.d dependency files to have only one dependency per line instead of using backslashes to have one long dependency line.  What does this help?
+
+
+Thanks,
+MP
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+I am not the author of these lines, but I do believe they are currently not used but serve the purpose of being able to specify additional dependencies for certain files. The framework compiles fine without them.
+
+Regards
+
+Markus
+
+
+
+### comment: koolness
+##################################################
+
+In case anybody is interested, here are the changes I made to compile "target" under MSYS.  These changes were applied on top of commit 24c5fe4.
+
+MP
+
+<pre>
+Date: Tue, 29 Dec 2009 13:58:04 -0800
+Subject: [PATCH] Changes to compile "target" in MSYS environment
+
+The below changes allow "make config" followed by
+"make target" to run successfully under MSYS.
+
+1) The MSYS version of the "ln" utility transparently creates
+   hard-links instead of symbolic links.  However, there appear
+   to be at least two limitations to MSYS "ln":
+
+    a) Does not appear to allow creating links in any directory
+       other than the current directory.
+    b) Returns error even if command actually worked
+
+   The "ln" command for the "reconfigure" target in the top-level
+   Makefile was rewritten to overcome both above limitations
+
+2) Windows does not support UNIX style symbolic links.  The
+   symbolic links to ../Makefile_module from the module
+   subdirectories are replaced with regular files named
+   Makefile which contain:
+
+    include ../Makefile_module
+
+3) There are some problems with using the MSYS "readlink"
+   utility.  Don't use this utility in the problem areas - make
+   do with just the GNU Make $(dir) command instead
+
+4) I was having problems with the argument "-I../" to the Windows
+   version of blackfin GCC that I downloaded from the uclinux
+   web-site.  Rewriting this as "-I.." appears to work
+
+5) The "grep" command in Makefile_module does not work with
+   filenames containing spaces, which are difficult to avoid in
+   Windows.  Rewrite this "grep" command using sed, and put the
+   implementation in a separate file grepsed.sh
+
+"make host" still does not work because of at least non-portable
+endian-detection
+---
+ Makefile        |    2 +-
+ Makefile_module |   11 ++++++++---
+ bmp/Makefile    |    2 +-
+ cam/Makefile    |    2 +-
+ cfg/Makefile    |    2 +-
+ cpld/Makefile   |    2 +-
+ dma/Makefile    |    2 +-
+ dspl/Makefile   |    2 +-
+ frd/Makefile    |    2 +-
+ gpio/Makefile   |    2 +-
+ grepsed.sh      |    6 ++++++
+ hsm/Makefile    |    2 +-
+ ipc/Makefile    |    2 +-
+ jpg/Makefile    |    2 +-
+ log/Makefile    |    2 +-
+ sim/Makefile    |    2 +-
+ srd/Makefile    |    2 +-
+ sup/Makefile    |    2 +-
+ swr/Makefile    |    2 +-
+ vis/Makefile    |    2 +-
+ 20 files changed, 32 insertions(+), 21 deletions(-)
+ mode change 120000 => 100644 bmp/Makefile
+ mode change 120000 => 100644 cam/Makefile
+ mode change 120000 => 100644 cfg/Makefile
+ mode change 120000 => 100644 cpld/Makefile
+ mode change 120000 => 100644 dma/Makefile
+ mode change 120000 => 100644 dspl/Makefile
+ mode change 120000 => 100644 frd/Makefile
+ mode change 120000 => 100644 gpio/Makefile
+ create mode 100644 grepsed.sh
+ mode change 120000 => 100644 hsm/Makefile
+ mode change 120000 => 100644 ipc/Makefile
+ mode change 120000 => 100644 jpg/Makefile
+ mode change 120000 => 100644 log/Makefile
+ mode change 120000 => 100644 sim/Makefile
+ mode change 120000 => 100644 srd/Makefile
+ mode change 120000 => 100644 sup/Makefile
+ mode change 120000 => 100644 swr/Makefile
+ mode change 120000 => 100644 vis/Makefile
+
+diff --git a/Makefile b/Makefile
+index 0589280..e487959 100644
+--- a/Makefile
++++ b/Makefile
+@@ -77,7 +77,7 @@ config: .FORCE
+ 
+ # Target that gets called by the configure script after the configuration.
+ reconfigure: .FORCE
+-	@ ln -sf "../boards/$(CONFIG_BOARD).h" "include/board.h"
++	- @ ( cd include; ln -sf "../boards/$(CONFIG_BOARD).h" "board.h" )
+ 	@ $(MAKE) --always-make -f Makefile_config reconfigure
+ 
+ # Builds the doxygen documentation.
+diff --git a/Makefile_module b/Makefile_module
+index 927647d..7763ce7 100644
+--- a/Makefile_module
++++ b/Makefile_module
+@@ -20,11 +20,16 @@ MAKE += -RL --no-print-directory
+ SHELL := $(shell which bash) -e -o pipefail
+ 
+ # This includes the framework configuration.
+-ROOT_PATH := $(dir $(shell readlink $(lastword $(MAKEFILE_LIST))))
++ROOT_PATH := $(dir $(lastword $(MAKEFILE_LIST)))
++ifeq "$(ROOT_PATH)" "./"
++  ROOT_PATH=
++endif
+ include $(ROOT_PATH)Makefile_config
+ 
++ROOT_PATH_NO_SLASH=$(patsubst %/,%,$(ROOT_PATH))
++
+ # Generic flags for the C compiler.
+-CFLAGS := -c -std=gnu99 -Wall $(if $(ROOT_PATH), -I$(ROOT_PATH))
++CFLAGS := -c -std=gnu99 -Wall $(if $(ROOT_PATH), -I$(ROOT_PATH_NO_SLASH))
+ 
+ # Host-Compiler executables and flags.
+ CC_host_ := gcc $(CFLAGS) -fgnu89-inline -DOSC_HOST
+@@ -68,7 +73,7 @@ $(1): $(patsubst %.c, build/%_$(1).o, $(patsubst %.asm, build/%_$(1).o, $(call f
+ build/%_$(1).o: %.c $(filter-out %.d, $(MAKEFILE_LIST))
+ 	@ mkdir -p $$(dir $$@)
+ 	$$(call firstvar, CC_$(1)) -MD $$< -o $$@
+-	@ grep -oE '[^ \\]+' < $$(@:.o=.d) | sed -r '/:$$$$/d; s|^.*$$$$|$$@: \0\n\0:|' > $$(@:.o=.d~) && mv -f $$(@:.o=.d){~,}
++	@ sh $(ROOT_PATH)grepsed.sh $$@ < $$(@:.o=.d) > $$(@:.o=.d~) && mv -f $$(@:.o=.d){~,}
+ build/%_$(1).o: %.asm $(filter-out %.d, $(MAKEFILE_LIST))
+ 	@ mkdir -p $$(dir $$@)
+ 	$$(call firstvar, AS_$(1)) $$< -o $$@
+diff --git a/bmp/Makefile b/bmp/Makefile
+deleted file mode 120000
+index dbe02f7..0000000
+--- a/bmp/Makefile
++++ /dev/null
+@@ -1 +0,0 @@
+-../Makefile_module
+\ No newline at end of file
+diff --git a/bmp/Makefile b/bmp/Makefile
+new file mode 100644
+index 0000000..676052b
+--- /dev/null
++++ b/bmp/Makefile
+@@ -0,0 +1 @@
++include ../Makefile_module
+diff --git a/cam/Makefile b/cam/Makefile
+deleted file mode 120000
+index dbe02f7..0000000
+--- a/cam/Makefile
++++ /dev/null
+@@ -1 +0,0 @@
+-../Makefile_module
+\ No newline at end of file
+diff --git a/cam/Makefile b/cam/Makefile
+new file mode 100644
+index 0000000..676052b
+--- /dev/null
++++ b/cam/Makefile
+@@ -0,0 +1 @@
++include ../Makefile_module
+diff --git a/cfg/Makefile b/cfg/Makefile
+deleted file mode 120000
+index dbe02f7..0000000
+--- a/cfg/Makefile
++++ /dev/null
+@@ -1 +0,0 @@
+-../Makefile_module
+\ No newline at end of file
+diff --git a/cfg/Makefile b/cfg/Makefile
+new file mode 100644
+index 0000000..676052b
+--- /dev/null
++++ b/cfg/Makefile
+@@ -0,0 +1 @@
++include ../Makefile_module
+diff --git a/cpld/Makefile b/cpld/Makefile
+deleted file mode 120000
+index dbe02f7..0000000
+--- a/cpld/Makefile
++++ /dev/null
+@@ -1 +0,0 @@
+-../Makefile_module
+\ No newline at end of file
+diff --git a/cpld/Makefile b/cpld/Makefile
+new file mode 100644
+index 0000000..676052b
+--- /dev/null
++++ b/cpld/Makefile
+@@ -0,0 +1 @@
++include ../Makefile_module
+diff --git a/dma/Makefile b/dma/Makefile
+deleted file mode 120000
+index dbe02f7..0000000
+--- a/dma/Makefile
++++ /dev/null
+@@ -1 +0,0 @@
+-../Makefile_module
+\ No newline at end of file
+diff --git a/dma/Makefile b/dma/Makefile
+new file mode 100644
+index 0000000..676052b
+--- /dev/null
++++ b/dma/Makefile
+@@ -0,0 +1 @@
++include ../Makefile_module
+diff --git a/dspl/Makefile b/dspl/Makefile
+deleted file mode 120000
+index dbe02f7..0000000
+--- a/dspl/Makefile
++++ /dev/null
+@@ -1 +0,0 @@
+-../Makefile_module
+\ No newline at end of file
+diff --git a/dspl/Makefile b/dspl/Makefile
+new file mode 100644
+index 0000000..676052b
+--- /dev/null
++++ b/dspl/Makefile
+@@ -0,0 +1 @@
++include ../Makefile_module
+diff --git a/frd/Makefile b/frd/Makefile
+deleted file mode 120000
+index dbe02f7..0000000
+--- a/frd/Makefile
++++ /dev/null
+@@ -1 +0,0 @@
+-../Makefile_module
+\ No newline at end of file
+diff --git a/frd/Makefile b/frd/Makefile
+new file mode 100644
+index 0000000..676052b
+--- /dev/null
++++ b/frd/Makefile
+@@ -0,0 +1 @@
++include ../Makefile_module
+diff --git a/gpio/Makefile b/gpio/Makefile
+deleted file mode 120000
+index dbe02f7..0000000
+--- a/gpio/Makefile
++++ /dev/null
+@@ -1 +0,0 @@
+-../Makefile_module
+\ No newline at end of file
+diff --git a/gpio/Makefile b/gpio/Makefile
+new file mode 100644
+index 0000000..676052b
+--- /dev/null
++++ b/gpio/Makefile
+@@ -0,0 +1 @@
++include ../Makefile_module
+diff --git a/grepsed.sh b/grepsed.sh
+new file mode 100644
+index 0000000..2b09470
+--- /dev/null
++++ b/grepsed.sh
+@@ -0,0 +1,6 @@
++#!/bin/sh
++
++sed -e 's/: /\
++/' -e 's/^[ ]*//' -e 's/ \\//' -e 's/\([^\]\) /\1\
++/g' | sed -e '/\.o$/d' -e 's|\(^.*$\)|'"$1"': \1\
++\1:|'
+diff --git a/hsm/Makefile b/hsm/Makefile
+deleted file mode 120000
+index dbe02f7..0000000
+--- a/hsm/Makefile
++++ /dev/null
+@@ -1 +0,0 @@
+-../Makefile_module
+\ No newline at end of file
+diff --git a/hsm/Makefile b/hsm/Makefile
+new file mode 100644
+index 0000000..676052b
+--- /dev/null
++++ b/hsm/Makefile
+@@ -0,0 +1 @@
++include ../Makefile_module
+diff --git a/ipc/Makefile b/ipc/Makefile
+deleted file mode 120000
+index dbe02f7..0000000
+--- a/ipc/Makefile
++++ /dev/null
+@@ -1 +0,0 @@
+-../Makefile_module
+\ No newline at end of file
+diff --git a/ipc/Makefile b/ipc/Makefile
+new file mode 100644
+index 0000000..676052b
+--- /dev/null
++++ b/ipc/Makefile
+@@ -0,0 +1 @@
++include ../Makefile_module
+diff --git a/jpg/Makefile b/jpg/Makefile
+deleted file mode 120000
+index dbe02f7..0000000
+--- a/jpg/Makefile
++++ /dev/null
+@@ -1 +0,0 @@
+-../Makefile_module
+\ No newline at end of file
+diff --git a/jpg/Makefile b/jpg/Makefile
+new file mode 100644
+index 0000000..676052b
+--- /dev/null
++++ b/jpg/Makefile
+@@ -0,0 +1 @@
++include ../Makefile_module
+diff --git a/log/Makefile b/log/Makefile
+deleted file mode 120000
+index dbe02f7..0000000
+--- a/log/Makefile
++++ /dev/null
+@@ -1 +0,0 @@
+-../Makefile_module
+\ No newline at end of file
+diff --git a/log/Makefile b/log/Makefile
+new file mode 100644
+index 0000000..676052b
+--- /dev/null
++++ b/log/Makefile
+@@ -0,0 +1 @@
++include ../Makefile_module
+diff --git a/sim/Makefile b/sim/Makefile
+deleted file mode 120000
+index dbe02f7..0000000
+--- a/sim/Makefile
++++ /dev/null
+@@ -1 +0,0 @@
+-../Makefile_module
+\ No newline at end of file
+diff --git a/sim/Makefile b/sim/Makefile
+new file mode 100644
+index 0000000..676052b
+--- /dev/null
++++ b/sim/Makefile
+@@ -0,0 +1 @@
++include ../Makefile_module
+diff --git a/srd/Makefile b/srd/Makefile
+deleted file mode 120000
+index dbe02f7..0000000
+--- a/srd/Makefile
++++ /dev/null
+@@ -1 +0,0 @@
+-../Makefile_module
+\ No newline at end of file
+diff --git a/srd/Makefile b/srd/Makefile
+new file mode 100644
+index 0000000..676052b
+--- /dev/null
++++ b/srd/Makefile
+@@ -0,0 +1 @@
++include ../Makefile_module
+diff --git a/sup/Makefile b/sup/Makefile
+deleted file mode 120000
+index dbe02f7..0000000
+--- a/sup/Makefile
++++ /dev/null
+@@ -1 +0,0 @@
+-../Makefile_module
+\ No newline at end of file
+diff --git a/sup/Makefile b/sup/Makefile
+new file mode 100644
+index 0000000..676052b
+--- /dev/null
++++ b/sup/Makefile
+@@ -0,0 +1 @@
++include ../Makefile_module
+diff --git a/swr/Makefile b/swr/Makefile
+deleted file mode 120000
+index dbe02f7..0000000
+--- a/swr/Makefile
++++ /dev/null
+@@ -1 +0,0 @@
+-../Makefile_module
+\ No newline at end of file
+diff --git a/swr/Makefile b/swr/Makefile
+new file mode 100644
+index 0000000..676052b
+--- /dev/null
++++ b/swr/Makefile
+@@ -0,0 +1 @@
++include ../Makefile_module
+diff --git a/vis/Makefile b/vis/Makefile
+deleted file mode 120000
+index dbe02f7..0000000
+--- a/vis/Makefile
++++ /dev/null
+@@ -1 +0,0 @@
+-../Makefile_module
+\ No newline at end of file
+diff --git a/vis/Makefile b/vis/Makefile
+new file mode 100644
+index 0000000..676052b
+--- /dev/null
++++ b/vis/Makefile
+@@ -0,0 +1 @@
++include ../Makefile_module
+-- 
+1.6.3.3
+</pre>
+
+
+
+### comment: MarkusB
+##################################################
+
+Great work! Complete with GIT patch and exemplary change notes, I'm impressed! :)
+
+Is there any particular reason why you go through the hassle of making it compile on MSYS? Is this somehow required by your application? I could imagine you will run into a few problems trying to compile an application with Oscar as well.
+
+Thanks a lot for sharing with the rest of us, it is appreciated! I hope this can be of use for someone else as well.
+
+
+
+### comment: koolness
+##################################################
+
+Well, like it or not, my company is using Microsoft tools to compile the overall project.  As my leanXcam app can be compiled strictly with the blackfin GCC tools from the uClinux team, the only thing preventing me from automating the entire build process is the oscar compile step.
+
+I hope this can be useful for others too...
+
+
+MP
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Well, I have no problem with that. So I assume you're porting an existing code base to leanXcam? Sounds interesting. Is what you are doing a secret or would you care to tell a bit more? It's always interesting to know what the leanXcam is being used for; this also gives us the chance to improve and enhance the things that are most utilized.
+
+Regarding your patch, would you mind if I put it up for download on this site if I ever get around to making a little 'leanXcam Know-how' section or something?
+
+Regards
+
+Markus
+
+
+
+### comment: koolness
+##################################################
+
+No problem at all using the patch as you see fit.  I wasn't sure if somebody had gone down the path I had; so I posted the diffs.
+
+For now, I probably shouldn't say what I'm doing for the company.  Right now, the FW that's running on the leanXcam is a simple home-brew C application.  Soon however, I'll probably port/copy OpenCV subroutines to the firmware, maybe even in assembly.  If things go well, I can probably share the company's application.
+
+One thing that comes to mind right now about the leanXcam device-driver behavior:  currently the way I've written my application, a user-space thread issues an IOCTL for every frame that should be captured.  I basically want pictures from the camera as fast as possible, hopefully without any user-space intervention.  As far as I can tell, there's no way to do this with the current driver (maybe/hopefully I'm wrong).  Of course, the driver should dump frames into some sort of circular buffer and stop (and update some sort of overflow counter) if the buffer is full to let the user-land catch up.
+
+MP
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi MP
+
+Sounds great! When porting OpenCV functions, remember to keep away from floating point math in calculation-heavy functions, as this needs to be emulated on the Blackfin (and thus is terribly slow).
+
+You are (unfortunately) right, the video driver (in uclinux/linux-2.6.x/drivers/media/video/blackfin/mt9v032_leanxcam.c/h) does not (yet) support multi-buffer management and automatically restarting the DMA after a complete frame. Although I think this could be added without causing much trouble. There actually are already a few precautions to support this mode. We've just never had a use for it until now. 
+
+Regards
+
+Markus
+
+
+
+

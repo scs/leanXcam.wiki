@@ -1,0 +1,45 @@
+title: External trigger
+
+Hi, Markus!
+
+I have a question concerning external trigger input.
+Which sequence should be implemented:
+
+OscCamSetupCapture();
+/*waiting for external trigger here? application is blocked?*/
+Or we are just running our read loop and break when OscCamReadPicture()==SUCCESS? 
+
+If we haven't called OscCamSetupCapture() external triggers would be lost?
+
+How external trigger input and exposure are connected?
+Shutter just receives the trigger and exposure time is equal to tine configured in application? Or shutter is opened while we give on external trigger 1 and is closed while we give 0?
+
+So many questions :)
+
+Best regards,
+Andrey
+
+
+### comment: MarkusB
+##################################################
+
+Hey Andrey
+
+ OscCamSetupCapture(); /*waiting for external trigger here? application is blocked?*/
+
+No, OscCamSetupCapture() is non-blocking. OscCamReadPicture() is blocking.
+
+ If we haven't called OscCamSetupCapture() external triggers would be lost?
+
+Yes.
+
+ How external trigger input and exposure are connected? Shutter just receives the trigger and exposure time is equal to tine configured in application? Or shutter is opened while we give on external trigger 1 and is closed while we give 0?
+
+By default the exposure time is equal to the value configured with OscCamSetShutterWidth(). But the CMOS sensor would also support the other mode of operation with a small configuration change, iirc.
+
+Best regards
+
+Markus
+
+
+

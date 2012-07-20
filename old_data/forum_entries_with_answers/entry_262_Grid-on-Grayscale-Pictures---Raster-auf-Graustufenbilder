@@ -1,0 +1,103 @@
+title: Grid on Grayscale Pictures / Raster auf Graustufenbilder
+
+Hello,
+is it normal that grayscale pictures taken with leanXcam contain a grid. Is it possible to take pictures without such grid?
+(I'll attach one of the taken pictures to clarify) 
+
+Hallo,
+wenn ich Graustufenbilder mit der leanXcam aufnehme, haben diese immer ein lästiges Raster. Ist das normal? Kann ich auch Bilder ohne Raster aufnehmen?
+(Ich hänge mal zur Verdeutlichung so ein Bild an)
+
+kind Regards
+viele Grüße
+
+pololo
+
+
+### comment: cristafol
+##################################################
+
+It seems a rawimage of a color leanXcam. It is correct. You have to trasform rawimage to RGBimage with form example the function fastdebayerBGR
+
+
+
+
+
+### comment: pololo
+##################################################
+
+Hallo Cristafol,
+
+ich habe versuch dein Vorschlag zu folgen, aber leider ohne Erfolg. Bei der Umwandlung der Rawbildes in BGR_24-Bild mittels der Funktion OscVisFastDebayerRGB() sturzt die Kamera ab.
+
+So sieht der Funktion-Aufruf aus.
+OscVisFastDebayerRGB(bild.data, &data.pictureRaw)
+
+wobei bild und pictureRaw Struckturen sind
+
+struct OSC_PICTURE bild;
+        bild.width  = pWidth;
+        bild.height = pHeight;
+        bild.data   = pRawImg;
+        bild.type   = OSC_PICTURE_BGR_24;
+
+Die pictureRaw Struktur ist in der Datei template.h von der Application app-template definiert worden.
+
+Die pictureRaw Struktur habe ich in der Datei main.c (natürlich) von gleichen Application wie folgt initialisiert:
+
+main.c
+/* Initialize picture structures */
+    data.pictureRaw.data   = data.u8ResultImage;
+    data.pictureRaw.height = OSC_CAM_MAX_IMAGE_HEIGHT;
+    data.pictureRaw.width  = OSC_CAM_MAX_IMAGE_WIDTH;
+
+Was mache ich falsch?
+Bitte helfen. 
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+I believe you are switching the two arguments when calling OscVisFastDebayerRGB()? The first one should be the input and the second one the output. Also, make sure to preallocate memory for the output, and be aware that the output is only of size OSC_CAM_MAX_IMAGE_WIDTH/2 * OSC_CAM_MAX_IMAGE_HEIGHT/2.
+
+Kind regards
+
+Markus
+
+
+
+### comment: pololo
+##################################################
+
+Hallo Markus,
+
+die Kamera stürzt nicht mehr ab und bei deploy taucht weder Fehler noch Warnungen auf.
+Das Problem liegt jetzt bei der Funktion OscBmpWrite().
+Ich übergebe der Funktion die Parameter OscBmpWrite(&data.pictureRaw, "/home/httpd/out1.bmp"), aber beim Ausführen wird das eben umgewandelte Bild nicht erzeugt.
+Meldung: OscBmpWrite: Unsupported image type (9). 
+Obwohl data.pictureRaw ein uint8 Array von der Größe OSC_CAM_MAX_IMAGE_WIDTH/2 * OSC_CAM_MAX_IMAGE_HEIGHT/2 ist.
+
+Hast du vielleicht ein Tipp für mich
+
+Vielen Dank im Voraus
+
+Pololo
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo
+
+Wie die Fehlermeldung schon sagt, steht in data.pictureRaw offenbar ein ungültiger Bildtyp. Dies muss entweder OSC_PICTURE_GREYSCALE oder OSC_PICTURE_BGR24 sein. In deinem Fall wohl das Letztere.
+
+Gruss
+
+Markus
+
+
+

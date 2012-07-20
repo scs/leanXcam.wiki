@@ -1,0 +1,103 @@
+title: dilate/erode
+
+Hey leute,
+
+also ich hab da ein kleines problem mir den oben genannten Funktionen. und zwar kommt immer wenn ich die zwei ein füge ein Fehler der so lautet:
+[c]
+SIGSEGV
+The application quite with an exit status of 139
+[/c]
+
+dannach kommt noch eine selbst geschriebene funktion die ein Bild von BW in Greayscale umwandelt und dann wird es noch als bmp gespeichert.
+
+Ich wandle das in ein Grauskalenbild um weil das speichern als Bmp sonst nicht funktioniert. Ist das normal? Oder gibt es da irgendwo noch eine Funktion dazu?
+
+die selbstgeschrieben umwandlungs Funktion. Passt bei der alles?
+[c]
+int Bw2Greyscale(struct OSC_PICTURE *img) {
+	int i;
+	uint8 *data = (uint8 *) img->data;
+
+	for(i=0; i<img->height*img->width; i++) {
+		if(data[i] == 1) {
+			data[i] = 255;
+		}
+	}
+
+	img->type = OSC_PICTURE_GREYSCALE;
+
+	return 0;
+}
+[/c]
+
+
+### comment: MarkusB
+##################################################
+
+Hallo
+
+Hat sich das Problem inzwischen behoben? Ansonsten bräuchten wir noch etwas mehr Informationen: 
+
+Mit welchen Parameters wird OscVisDilate/OscVisErode aufgerufen? 
+Inwiefern funktioniert das abspeichern eines Binärbildes nicht? Es wird auf jeden Fall sehr dunkel sein, da der zur Verfügung stehende Dynamikbereich absolut nicht ausgenutzt wird.
+
+Gruss
+
+Markus
+
+
+
+### comment: hs_ab
+##################################################
+
+also die Funktionen werden so aufgerufen:
+[c]
+uint8 pTempBuffer;
+int8 MyDisk2a[8] = {0, 0, 0, 1, 1, 1, 1, 0};
+struct OSC_VIS_STREL MyDISK2 = {FALSE, 1, {{8, 2, 2, MyDisk2a}, {0, 0, 0, NULL}, {0, 0, 0, NULL}, {0, 0, 0, NULL}}};
+
+OscVisGrey2BW( &pictureSet.pictureActual, &pictureSet.pictureActual, envVar.gr2BwThrashold, true);
+OscVisDilate(&pictureSet.pictureActual, &pictureSet.pictureActual, &pTempBuffer, &MyDISK2, 1);
+OscVisErode(&pictureSet.pictureActual, &pictureSet.pictureActual,  &pTempBuffer, &MyDISK2, 1);
+Bw2Greyscale(&pictureSet.pictureActual);
+OscCall( OscBmpWrite, &pictureSet.pictureActual, "temp/Templ.bmp" );
+[/c]
+
+dabei ist das Komische, dass bei obigem Code der Fehler kommt und wenn ich die Erode und Dilate raus nehme Funktioniert alles. Lasse ich die Erode und Dilate Funktion drin und lasse die OscBmpWrite weg funktioniert es auch.
+
+Dann noch zu dem abspeichern von BW-Bildern als BMP:
+
+Also bei mir geht das nicht. Ich hab schon probiert einfach den ImageTyp von BW auf Grayscale zu ändern, dann bringt er beim Speichern ein Fehler das es das Falsche Format ist. Aus diesem Grund die selbst gemachte Funktion die die Einsen in 255 umwandelt und den Typ dann in Grayscale ändert (So funktioniert es zumindest...) .Und das Bild ist, wenn man es sich anschaut auch SW. Und bei diesem link [http://leanxcam.origo.ethz.ch/wiki/oscar_software_framework_manualbitmap_module] gibt es doch gar kein BW-Bild, oder? Oder bekommt man bei der FFT auch ein BW-Bild heraus?
+
+Und als letztes noch ne kleine Frage: Kann man die Höhe und Breite von einem Bild einlesen bevor man es öffnet? Denn wenn ich ein Bild außerhalb von der leanXcam zu schneide und dann öffnen will, dann sagt er das es das Falsche Format hat... Ich hab da eine Funktion OscBmpReadHdrInfo gefunden, die als parameter einen Zeiger auf das Header File bekommen soll. Kann man da einfach einen File Zeiger übergeben oder wie wird das gemacht?
+
+schöne Grüße Daniel
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Daniel
+
+Ja, das stimmt schon, binäre Bilder sind in OscBmpWrite() nicht unterstützt. Aber du könntest dein Binär-Bild natürlich auch mit Typ OSC_PICTURE_GREYSCALE schreiben, es wird dann einfach ziemlich dunkel.
+
+Was passiert denn genau, wenn du alle Funktionen drin behälst? Stürzt das Programm ab? Wird einfach kein Bild geschrieben?
+
+Gruss
+
+Markus
+
+
+
+### comment: hs_ab
+##################################################
+
+Hey,
+
+dann kommt der oben genannte Fehler (SIGSEGV...). Das Bild wird allerdings dennoch geschrieben.
+
+schöne grüße Daniel
+
+
+

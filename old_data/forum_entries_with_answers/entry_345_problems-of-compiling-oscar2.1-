@@ -1,0 +1,123 @@
+title: problems of compiling oscar2.1 
+
+Hello! Now I want to compile the web-view-cpp in the terminal, however, some problems happened. 
+<code>
+root@oscar:/home/oscar/web-view-cpp# ./configure
+Is the Oscar Framework already in the folder ./oscar? (y/n) [n]: 
+Enter the path to the Oscar Framework. [/home/oscar/oscar2.1]: 
+Enter the IP Address of the target device. [192.168.1.10]: 
+Do you want to enable debugging symbols? (y/n) [y]: 
+Do you want to enable IO simulation on the target? (y/n) [n]: 
+Use g++ compiler instead of gcc? Say no if this is a C only project. (y/n) [y]: 
+Are you using OpenCV? (y/n) [n]: 
+Are you using Oscar Code Collection? (y/n) [y]: 
+Enter the path to the Oscar Code Collection. [/home/oscar/osc-cc]: 
+cd /home/oscar/osc-cc && ./configure CONFIG_CC_PRIVATE_FRAMEWORK=n CONFIG_CC_FRAMEWORK_PATH='/home/oscar/oscar2.1'
+Select the board you are using (Mesa-SR4k/leanXradio/leanXcam/indXcam). [leanXcam]: 
+make[3]: Nothing to be done for `reconfigure'.
+
+Configuration finished
+
+Now do the following steps to build the application:
+   $ make oscar
+   $ make osc-cc
+   $ make
+root@oscar:/home/oscar/web-view-cpp# make oscar
+make -RL --no-print-directory -C oscar
+make -RL --no-print-directory -f Makefile_module host
+gcc -c -std=gnu99 -Wall  -fgnu89-inline -DOSC_HOST -O2 -MD oscar.c -o build/oscar_host.o
+make -RL --no-print-directory -C  bmp host
+make[2]: *** No rule to make target `host'.  Stop.
+make[1]: *** [bmp/host] Error 2
+make: *** [oscar] Error 2
+
+</code>
+What's wrong? 
+
+Does it need g++ to comopile the oscar?
+
+You know now I fail to inatll g++. Can I install g++ with another method except using "sudo apt-get install liblzo2-dev g++"?
+
+Thank you very much!
+
+Best regards!
+
+luoanlin
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi
+
+Oscar should not need g++, but you should probably say [n] if you don't have g++ where it asks:
+ Use g++ compiler instead of gcc? Say no if this is a C only project. (y/n) [y]: n
+
+Why can't you install g++? Are you using the newest version of leanXcam SDK? g++ should already be installed there.
+
+To be honest, I don't know what's going wrong with your compilation. It seems your Makefile in /home/oscar/oscar2.1/bmp/Makefile is somehow corrupted. Try to do a 'make distclean' in the oscar2.1 folder and to start from scratch.
+
+I don't know if it has anything to do with the issue, but I wouldn't recommend to compile as user 'root'. The next time you will try something as 'oscar' after it, you will run into problems due to file permissions.
+
+Kind regards
+
+Markus
+
+
+
+### comment: luoanlin
+##################################################
+
+Hi, Thank you for your fast reply!
+
+Now I intall the newest version of leanXcam SDK3.0, However, I still can't build the oscar2.1. I found every modul of oscar2.1 missed the file of Makefile_modul. So I uncompressed the oscar2.1.tar.gz. I found the problem.
+<code>
+tar zxvf osc-v2.1.tar.gz
+tar: scs-oscar-212a7a1/vis/Makefile: Cannot create symlink to `../Makefile_module': Operation not permitted
+tar: scs-oscar-212a7a1/swr/Makefile: Cannot create symlink to `../Makefile_module': Operation not permitted
+tar: scs-oscar-212a7a1/sup/Makefile: Cannot create symlink to `../Makefile_module': Operation not permitted
+tar: scs-oscar-212a7a1/srd/Makefile: Cannot create symlink to `../Makefile_module': Operation not permitted
+tar: scs-oscar-212a7a1/sim/Makefile: Cannot create symlink to `../Makefile_module': Operation not permitted
+tar: scs-oscar-212a7a1/log/Makefile: Cannot create symlink to `../Makefile_module': Operation not permitted
+tar: scs-oscar-212a7a1/jpg/Makefile: Cannot create symlink to `../Makefile_module': Operation not permitted
+tar: scs-oscar-212a7a1/ipc/Makefile: Cannot create symlink to `../Makefile_module': Operation not permitted
+tar: scs-oscar-212a7a1/hsm/Makefile: Cannot create symlink to `../Makefile_module': Operation not permitted
+tar: scs-oscar-212a7a1/gpio/Makefile: Cannot create symlink to `../Makefile_module': Operation not permitted
+tar: scs-oscar-212a7a1/frd/Makefile: Cannot create symlink to `../Makefile_module': Operation not permitted
+tar: scs-oscar-212a7a1/dspl/Makefile: Cannot create symlink to `../Makefile_module': Operation not permitted
+tar: scs-oscar-212a7a1/dma/Makefile: Cannot create symlink to `../Makefile_module': Operation not permitted
+tar: scs-oscar-212a7a1/cpld/Makefile: Cannot create symlink to `../Makefile_module': Operation not permitted
+tar: scs-oscar-212a7a1/cfg/Makefile: Cannot create symlink to `../Makefile_module': Operation not permitted
+tar: scs-oscar-212a7a1/cam/Makefile: Cannot create symlink to `../Makefile_module': Operation not permitted
+tar: scs-oscar-212a7a1/bmp/Makefile: Cannot create symlink to `../Makefile_module': Operation not permitted
+tar: Exiting with failure status due to previous errors
+</code>
+How can I uncompressed the file correctly?
+
+In additon, I want to ask what the new password for the newest SDK is. I used the 'oscar', But it is wrong.
+
+Thank you very much!
+
+luoanlin
+
+
+
+### comment: MarkusB
+##################################################
+
+Hey
+
+Strange, I just redownloaded a fresh SDK, redownloaded oscar and extracted it with 
+ tar -xzvf osc-v2.1.tar.gz
+
+No problems whatsoever. Are you sure you are doing this on a leanXcam SDK an not on Windows, which doesn't support symlinks?
+
+All passwords are always oscar, also in the new SDK. For user oscar as well as root.
+
+Kind regards
+
+Markus
+
+
+

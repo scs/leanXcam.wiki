@@ -1,0 +1,59 @@
+title: Encryption
+
+Having established that the leanXcam does not offer code protection, we were wondering a few things.  We have come up with a few alternatives to keep our code protected.  First is it possible to sniff internal RAM as we thought we could stream the code over a secure link so it is not in flash.  Also, is it possible to disable the debugger?
+
+Thanks,
+
+Dominique
+
+
+### comment: MarkusB
+##################################################
+
+Hi Dominique
+
+Anything is possible when it comes to circumventing security measures. You can just increase the cost of the attacker with a greater investment in security, nothing else. 
+
+I assume you are referring to the SD-RAM on the camera as "internal RAM", not chip-internal memory (L1 SRAM)?
+
+About sniffing RAM busses: Yes, this is technically possible for someone with the means, technical competence and determination to do it. You can kindly ask Microsoft to tell you a little story about that; this is how the first X-Boxes were cracked if memory serves. It takes quite a bit of effort though.
+I was also wondering how you want to establish a two-way "secure link" without some kind of private key or other secret stored somewhere on the camera?
+
+Yes, it is possible to uninstall the debugger by changing the configuration of uCLinux. Everyone can reinstall it manually though. What certainly helps more is disabling debugging symbols when compiling your code and enabling optimization instead. Full reverse-engineering of a compiled program is not so easy. Copying on the other hand is much easier.
+
+We have a few experts at our company with a lot of experience in applied security (from both sides of the fence). If you are interested, they could efficiently analyze your security requirements and deficits and make a suitable proposition. Such an investment might be well worth it, it doesn't help much to armor-plate the door if there is an open window next to it!
+
+Kind regards
+
+Markus
+
+
+
+### comment: dominiquekwiek
+##################################################
+
+Markus,
+
+I have been speaking to a security expert and we've concluded that a hardware based approach seems to be the most secure method available to us.  I understand that the Blackfin BF-52 and BF-54 series have Lockbox, a hardware enabled security method.  Would there be a substantial cost in switching to these processors, or are there better hardware based approaches we could consider?
+
+Warm regards,
+
+Dominique
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi Dominique
+
+Lockbox is not yet supported on uCLinux as it seems.
+
+See E-Mail for detailed answer.
+
+Kind regards
+
+Markus
+
+
+

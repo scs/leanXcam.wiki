@@ -1,0 +1,32 @@
+title: openCV on Blackfin
+
+Hello.
+
+On the beginning I would like to say sorry for my topic :) It could be trivial or just misspointed (forum is abut leanxcam).
+
+Im a student, and I've been working with Blackfin BF537STAMP kit. Now I want to make openCV (or other library with image processing possibilities) work on my board. I just found the leanxcam project website and thought You could help me figure some things out. On the blackfin official forum there are topics about openCV, but i can't understand most of replies because of my leaking linux knowledge. All I just want to do is make openCV running on uclinux and blackfin processor in a simple image processing application. The instruction : http://leanxcam.origo.ethz.ch/wiki/web_view_cpp is helpfull, but only while developing application using leanxcam and web-view. Whole delivered app is too big and i can't port it to only single *.cpp file. Can anyone help me just with running openCV under uclinux and blackfin?
+
+Summarize:
+- I need to get openCV (or any image processing library) working on my blackfin and uclinux.
+- I need to write a simple application (one file, simple code) and get it work under host and under uclinux and blackfin.
+- My programming instinct is in good condition, but linux things are strange for me. So any help would be satisfying.
+
+I know that my problem could sound as : "tell me point-by-point what to do" but it is not. I just want to know if I can stay here and look for help :)
+If You have got any ideas just write. I'll be very happy with any help.
+
+Regards, Daniel.
+
+
+### comment: MarkusB
+##################################################
+
+Hello Daniel
+
+Yes, this actually is the wrong forum for this question - as it is for leanXcam specific problems only. I would try it at the OpenCV page (and forums) - they have quite a bit of documentation about how to achieve what you are trying to do. You can also look at our port of OpenCV and the Makefile of web-view-cpp to find out how we made it work for Blackfin.
+
+Kind regards
+
+Markus
+
+
+

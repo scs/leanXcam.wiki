@@ -1,0 +1,30 @@
+title: VirtualBox shared folder
+
+Hello all,
+
+I just had some troubles installing the shared folder between my Ubuntu 10 host and the leanXcam SDK running as guest in the VirtualBox (Ubuntu 9). After trying many different things and following several how-tos found on the web it suddenly worked. There seem to be several issues:
+
+- Use the recommended folder names (/share) described in "First Steps with your leanXcam" (pdf).
+- The foldernames must not contain capital letters
+- The foldernames should be different on host and guest
+- The guest additions in the VirtualBox(menu Devices) should be installed
+
+Maybe these tips helps some of you ...
+
+Cheers, Reto
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello Reto
+
+Thanks for these tips, I hope they can be helpful for other people as well. I believe the 'VirtualBox Guest additions' should already be installed on the leanXcam SDK, or am I mistaken?
+
+Kind regards
+
+Markus
+
+
+

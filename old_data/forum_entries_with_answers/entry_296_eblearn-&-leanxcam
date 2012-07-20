@@ -1,0 +1,24 @@
+title: eblearn & leanxcam
+
+
+Hello Markus
+
+I like to use the eblearn library in leanxcam, but I have linking problems. In HOST it is working, but It seems that in TARGET the std library is loss, please a small help. 
+
+>> bfin-uclinux-g++ -c -Wall -I/usr/include/eblearn -I/usr/include -ggdb3 -MD hello.cpp -o hello.o   (OK)
+>> bfin-uclinux-g++ -c -Wall -I/usr/include/eblearn -I/usr/include -ggdb3 -MD utils.cpp -o utils.o   (OK) 
+>> bfin-uclinux-g++ -elf2flt="-s 1048576" -o app_target hello.o utils.o                              (ERROR)
+utils.o: In function `ebl::timer::elapsed_ms(long)':
+/home/oscar/workspace/hello_hello/utils.cpp:302: undefined reference to `std::basic_string<char, std::char_traits<char>, std::allocator<char> >& std::operator<< <int>(std::basic_string<char, std::char_traits<char>, std::allocator<char> >&, int)'
+
+Kind regards
+cristobal
+
+
+### comment: cristafol
+##################################################
+
+The problem was the call to the functions "backtrace" and "backtrace_symbols_fd" in the file defines.h of the library libidx
+
+
+

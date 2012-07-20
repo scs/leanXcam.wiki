@@ -1,0 +1,43 @@
+title: Can not work in Eclipse
+
+Hi, everybody!
+Today I run the leanXalarm in the Eclipse, when I build it by the command of make all, the problem happens, the consol window show:
+make all 
+make: *** No rule to make target `inc/*.h', needed by `target'.  Stop.
+I know why this problem happens, the reason is that the path of the oscar is not right. So I change the oscar path in the configure file. I change the CONFIG_VALUES=("../../oscar" "") into CONFIG_VALUES=("/home/oscar/oscar1.3" "192.168.1.10"). "
+/home/oscar/oscar1.3" is the path where I put the oscar1.3 file. So I change its default path and IP. But when I run it again, the problem is still there.
+I don't know why I can run it in the terminal, but I can't run it in the Eclipse.
+And there is a intererting thing that after I run the leanXalarm in the terminal successfully, I can run it in the Eclipse, but after I change the path into another path, the problem happens. In my opinion, when I build it in the Eclipse, it use the last oscar path. So whether I can build it successfully denpending on the last oscar path. When I change to the right path ,it can work again in the Eclipse. What's wrong?
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi there
+
+Uhh, you should not have to edit anything in the 'configure' file. This is just a script that is called by 'make config'. Restore it and use:
+
+ make config
+
+and it will ask you for the different configuration values. The values will be saved to a file called '.config', so if you want to manually edit it, change the values in this file.
+
+I assume your problems with compiling in Eclipse could be caused by this.
+
+Regards
+
+Markus
+
+
+
+### comment: luoanlin
+##################################################
+
+Hi,Markus!
+Thank you for your reply! 
+Now I can build the application successfully according to your hints. Until now I know the values are saved in the file of '.config'. This file saves the default values.
+Best Regards!
+luoanlin
+
+
+

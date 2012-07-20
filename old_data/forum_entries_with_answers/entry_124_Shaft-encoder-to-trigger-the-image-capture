@@ -1,0 +1,28 @@
+title: Shaft encoder to trigger the image capture
+
+I have an application where I would like to image a pattern on a moving surface. The pattern appears repeatedly in the FOV and should be imaged. Does anyone have experience in the use of shaft encoder with leanXcam. Appreciate your input and experience.
+
+sundar
+
+
+### comment: sam
+##################################################
+
+Hi Sundar,
+
+the leanXcam allows external triggering based on the input2 signal at the 6pin I/O connector (see hardware manual p.20). Probably you can arrange your shaft encoder in a way that the MSB (most-significant-bit) turns on at the very moment you want to take a picture.
+
+With support of little logic (eg. in a CPLD) you could trigger on a arbitrary angular position without mechanically moving the shaft encoder. The industrial version of the leanXcam (the indXcam) is equipped with such kind of preprocessing. 
+
+Best,
+-Sam
+
+
+
+### comment: samartur
+##################################################
+
+Thanks Sam.
+
+
+

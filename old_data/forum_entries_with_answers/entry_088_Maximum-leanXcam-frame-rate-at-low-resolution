@@ -1,0 +1,63 @@
+title: Maximum leanXcam frame rate at low resolution
+
+The leanXcam is specified for 60fps at full frame (752x480) resolution.
+Is there any data about the maximum frame rate for smaller ROI, and what is the smallest ROI available ?
+
+Thanks a lot, 
+
+Fabien.
+
+
+### comment: baettig
+##################################################
+
+Hello Fabien
+
+yes, the frame rate is much higher if you read out less lines. You can also read out less columns but that does not improve speed very much.
+
+Reto
+
+
+
+### comment: Fabien
+##################################################
+
+Hi baettig, 
+
+Thanks for your quick reply.
+Would you have some values for how much higher is the frame rate when reading less lines ?
+
+Thanks, 
+
+Fabien
+
+
+
+### comment: baettig
+##################################################
+
+Hi Fabien
+
+We measured the same imaging sensor in a different camera (not the leanXcam) and made the following measurements:
+
+   50 Frames/s @ 752 x 480 Pixel2
+   63 Frames/s @  16 x 480 Pixel2
+  490 Frames/s @ 752 x   4 Pixel2
+  622 Frames/s @  16 x   4 Pixel2
+
+We did not try it yet with the leanXcam but you should basically get at least the same numbers.
+
+Reto
+
+
+
+### comment: Fabien
+##################################################
+
+Thanks a million, that's exactly the specs I was looking for.
+Unfortunately a bit "slow" for my project, but thanks nonetheless.
+
+Fabien
+
+
+

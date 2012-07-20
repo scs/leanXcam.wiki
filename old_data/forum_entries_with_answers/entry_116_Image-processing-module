@@ -1,0 +1,58 @@
+title: Image processing module
+
+Hello,
+
+i'm a integrator of vision systems. I'm evaluating the leanXcam intelligent camera to use it in my applications.
+What normally i need is a camera that include function to acquire images, to process them and to display the results.
+
+i have some question regarding the Oscar framework image processing and display functions.
+
+1) wich functions are included in the module? Example Binarization, Edge extraction, Blob analisy, Line find, etc.
+   Do you have a list please of main functions? 
+
+2) do the framework include functions to display in a remote PC through Ethernet, images with in Overlay some blob areas coulored and some box rapresenting the zone of inspection with diferent colours (like rectangle, circles, lines)?
+
+Thank'you very much for your support.
+
+Best regards,
+                       Lupen
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello and welcome
+
+1) Contrary to other manufacturers of vision systems, we do not include a large software toolbox for standard vision problems. The idea is that as the community and the number of applications on the leanXcam grows, a number of functions implemented in those running applications will find their way back into the software framework for the benefit of the whole community. As the leanXcam project has only just taken off, this has not yet happened and the functionality of the OSCar framework is currently limited to hardware abstraction (acquiring images etc.) and implementation aids (state machines etc.) but does not contain any sophisticated image processing components.
+Thus, at the current point in time, you will have to implement the needed image processing yourself or with a partner or resort to other publicly available vision libraries like OpenCV or Halcon. If you only have a small number of cameras, this overhead is probably not worth it and you are better off with a commercial supplier that sells much more expensive cameras but includes a (closed-source) toolbox for standard vision problems. If the total number of cameras you intend to integrate goes into the 100s or higher, you can profit from the low unit price in our business model and invest some of the savings into the implementation. If that is the case, please contact us for more information about how we can assist you in your task. We also have a lot of know-how and experience in algorithm development for problems that can not be solved with standard vision tools.
+
+2) For the same reason as in 1), there is no customizable rich-client GUI for visualisation. We do provide an application template featuring an example of a web interface that can be used to control the application and display the results. An enhanced version of this is what we have used in internal projects so far. Of course it is easily possible to overlay result information over the images displayed there. 
+
+Best regards and thank you for your request
+
+Markus
+
+
+
+### comment: nino
+##################################################
+
+Hello, 
+
+i'm a integrator of vision systems too and I have the same questions of items 1). and 2).
+you may be able to sell this software that meets the items 1 and 2 separately?
+
+
+
+### comment: MarkusB
+##################################################
+
+Hi and welcome
+
+We can not sell the additional software-packages immediately because they do not exist at the moment. Everything except customer-specific algorithms is made public on this site. If you are interested in a partnership for the development of the missing components, please contact us directly (see http://www.scs-vision.ch/de/kontakt/index.html) and we can discuss an individual solution to your problem.
+
+Markus
+
+
+

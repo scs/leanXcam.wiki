@@ -1,0 +1,54 @@
+title: RS232 Änderung der Baudrate
+
+Hallo
+
+Ich habe auf der Kamera die Baudrate des RS232 veringert. Dies hat prinzipell einwandfrei funktioniert, aber jetzt komme ich nicht mehr auf die Kamera.
+
+Kann ich das irgenwie rückgängig machen oder komme ich sonst auf die Kamera?
+
+Ich danke jetzt schon für eine rasche Antwort
+Gruess Meta
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Meta
+
+Über Netzwerk (telnet) funktioniert's auch nicht? Siehst du den Konsolenoutput während dem Booten der Kamera, wenn du dein Terminalprogramm auf 38400 Baud stellst? Wo bleibt es allenfalls stehen?
+
+Ich verstehe nicht ganz, was du mit 'komme nicht auf die Kamera' meinst.
+
+Gruss
+
+Markus
+
+
+
+### comment: nadua
+##################################################
+
+Hallo Markus
+
+Danke für die rasche Antwort. Es hat sich zum guten Glück schon wieder erledigt.
+Da das RS232-Kabel noch bei der Kamera eingesteckt war, hat es die Kamera nicht mehr gebootet. Bzw. ich nehme an das dies das Problem ist, da, wenn ich das richtig verstanden habe, die RS232-Schnittstelle einen Einfluss auf das booten der Kamera hat, oder?
+
+Gruess
+
+Meta
+
+
+
+### comment: MarkusB
+##################################################
+
+Hallo Meta
+
+Ich nehme an du hast im bootloader die Parameter für Linux abgeändert, um die Baudrate zu verändern. Der Bootloader selber wird allerdings immer noch auf 115200 Baud gelaufen sein. Möglicherweise führt dann beim Aufstarten ein wegen der falschen Baudrate über das serielle Kabel übertragenes Symbol zum Abbrechen des Bootvorgang (dort wo es heisst: 'Press any key to stop booting' oder so).
+
+Gruess
+
+Markus
+
+
+

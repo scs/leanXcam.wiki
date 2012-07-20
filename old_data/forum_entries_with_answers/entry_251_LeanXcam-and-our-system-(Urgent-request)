@@ -1,0 +1,104 @@
+title: LeanXcam and our system (Urgent request)
+
+Dears,
+
+I am a TA, Faculty of Computer and Information Sciences, Ain Shams university.
+We have purchased LeanXcam as one of successful tools for making Computer Vision System work standalone anywhere.
+
+We have a simple computer vision system that passes through 3 stages.
+
+1) Foreground Detection: output is binary image where white is te foreground while black is the background.
+
+2) Contour extraction : extract boundaries of white objects in the binary image O(N), where N is  number of pixels in the image.
+
+3) simple action recognition: O(K) algorithm that run on each extracted object, where K is the number of points of the contour surrounding the object.
+
+we have migrated most of the source code.
+we are testing the output the first stage (Foreground Detection)
+we are trying now to see the output of simple foreground detection by subtracting the the current frame from  
+background. if the absolute difference is greater than certain threshold,the pixel will be recognized as foreground(white) , else it will be set as background(black)
+
+we have faced two problems.
+
+1)we don know why pixel value changes its value around 10 up/down,however the scene is not changed (no new object is inserted or removed)
+
+2)we have performance problem it takes about 300ms to process each frame for that simple piece of code.
+
+Attached is the piece of code, that we are trying at the moment.
+
+Waiting for your help, Kindly please try to respond to us ASAP we have only less than two weeks to deliver the migrated version on LeanXcam.
+Thanks.
+
+Best Regards,
+Mohamed Hamdy,
+Cell: +20106774875,
+Teaching Assistant,
+Faculty of Computer and Information Sciences,
+Ain Shams university,
+Abbassia, Cairo, Egypt.
+
+
+### comment: MarkusB
+##################################################
+
+Dear Mister Hamdy
+
+1) The leanXcam, like any digital camera, will always exhibit a certain amount of noise in its pictures. +-10 gray values sounds a little excessive though, so you may have run into any one of the following problems:
+* You leave it up to the sensor (AEC/AGC) to regulate brightness instead of setting a fixed exposure time with OscCamSetShutterWidth();
+* You have a non-constant source of light in your setup. While it may not be evident to the human eye, many light sources (like light tubes) oscillate in their brightness at the mains frequency. This is of course seen in a picture.
+2) 300 ms definitely is too much for this simple operation. I unfortunately have no time to look into the matter in detail, but here are a few quick pointers:
+* Make sure to disable debugging symbols when configuring your application with './configure'. Otherwise you will be running completely unoptimized code.
+* At the beginning of your code snippet you are copying a whole image byte-by-byte. This is very inefficient. When you really need to copy large amounts of data, use memcpy() or the DMA. This may not be too relevant here because the copying is not done in the main loop, but it are little things like this that can make a big difference.
+
+There are many more advanced optimizations (vector instructions/prefetching/uing L1 SRAM with DMA) that could be applied to make your program run much faster if required. Contact me if you are interested in hiring our services for code optimization or consulting.
+
+Kind regards
+
+Markus
+
+
+
+### comment: mohammad_hamdy
+##################################################
+
+Is not there any article talking about how to efficiently use leanXcam?
+Our problem  is simple. We have a running version working in real time on CPU. But there is a problem on LeanXcam in performance.
+
+a) Performance issue
+1- Regarding memcpy(), we understand that how it is more efficient than copying using for loop but we are testing i for next components that requires to access every element in the picture. anyway,we have used memcpy for that reason and no change has been reached in performance (also the step of copying is done for one time only).
+2- Debugging symbols are already disabled.
+
+Please inform us generally if LeanXcam can be used for our application with the specs described in my main thread achieving real time requirements. Please we sent a very small piece of code to have a look. so Kindly have a look or give us the reference or the guide. We are expecting more from LeanXcam support.
+
+Thanks so much. Kindly waiting for your support, We want to like using LeanXcam and make it our best choice. 
+
+Best Regards,
+Mohammad Hamdy
+Teaching Assistant,
+Faculty of Computer and Information Sciences,
+Ain Shams University.
+Abbassia, Cairo ,Egypt
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Dear Mr. Hamdy
+
+[http://docs.blackfin.uclinux.org/doku.php?id=making_the_blackfin_perform This page] for example explains some methods to optimize code for the Blackfin processor on the leanXcam. Please also consider the two links (''Making your Blackfin Fly'') at the bottom of the page. [http://docs.blackfin.uclinux.org/doku.php?id=toolchain:libbfdsp Here] is a list of often used, optimized arithmetic functions built into the toolchain. Analog devices itself has many useful ressources like the [http://www.surveyor.com/blackfin/Blackfin-PRM.pdf Blackfin Programming Manual] describing all the assembler instructions of the processor. If you search the net you will find tutorials explaining the basic optimization tools like DMA, Prefetching, SIMD instructions etc.
+
+I am confident, that the algorithm you describe could be optimized to run smoothly on leanXcam with reasonable effort. 
+
+Please understand that any leanXcam support, unless you have a support contract, is voluntary, and code optimizations or extensive performance evaluations are not part of it. Otherwise we would have to charge much more for the camera and could not give away the schematics and software for free. Open Source gives you the possibility to help yourself.
+
+Two free pointers to optimize your loop: Look at the ''SAA'' instruction of the Blackfin (Quad 8-bit Subtract-Absolute-Accumulate) and make sure to prefetch the data before accessing it.
+
+Best regards
+
+Markus
+
+
+
+

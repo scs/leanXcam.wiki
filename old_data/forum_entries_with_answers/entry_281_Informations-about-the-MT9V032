@@ -1,0 +1,40 @@
+title: Informations about the MT9V032
+
+Hello,
+
+ For my project, I need some informations about the leanXcam that I haven't found or may be  didn't see on the datasheet.
+
+I would like to know the spatial resolution and the minimum exposure time of the MT9V032.
+
+ could you help me to find those informations ?
+ 
+thank you
+
+
+
+
+### comment: MarkusB
+##################################################
+
+Hello
+
+The minimum configurable exposure time is the time it takes to read out one row, which is around 35 Microseconds. We have a lot of experience with exposure times around 200-300 Microseconds, but I guess lower should also work.
+
+Regarding yout second question about spatial resolution - this really depends on your setup and optics. With the default optics (f=3.6mm, these can be easily replaced) and a distance of 20 cm to your object, the theoretical spatial resolution would be around 350 Micrometers.
+There exist no experimental measurements of the effective spatial resolution, but above estimation should come quite close.
+
+Hope to have helped. What application are you considering to use leanXcam for?
+
+Kind regards
+
+Markus
+
+
+
+### comment: stormtrooper
+##################################################
+
+Thank you for that answer. Sorry I can't reveal informations about my project. It's secret.
+
+
+
