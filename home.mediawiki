@@ -8,7 +8,7 @@ Welcome to '''leanXcam'''!
 
 This is the project page for the software package distributed for and with the lean linux cam. More information about the development of the camera and how to get one may be found at the page of [http://www.leanxcam.ch <span style="color: red; text-decoration: underline;">Supercomputing Systems AG</span>].
 
-<b>Important:</b> If you just got a leanXcam, [[Getting started|get started here]].
+<b>Important:</b> If you just got a leanXcam, [[Getting started|get started here]] and if you have questions visit the [[Frequently Asked Questions]] page.
 
 <b>Important:</b> leanXcam can be ordered from [http://www.systronics.ch/eng/vision-systems_76674.shtml this WebShop].
 
@@ -51,7 +51,7 @@ If you already got a camera, '''[[Getting started| get started here]]'''.
 
 ===leanXcam User Group===
 A community of leanXcam users is evolving around this web site and the [[leanXcam User Group]] mailing list. By collaborating with this community you can help evolving the leanXcam platform and in turn profit from the other's collaboration. Make sure to subscribe to the [[leanXcam User Group]] mailing list to receive news about upcoming events and new developments in the world of leanXcam. 
-We're also eager to hear your feedback about the camera. So <a href="mailto:leanxcam@scs.ch">contact us</a> to share your experience or post to [https://github.com/scs/leanXcam/issues] to report issues.
+We're also eager to hear your feedback about the camera. So <a href="mailto:leanxcam@scs.ch">contact us</a> to share your experience or post to [https://github.com/scs/leanXcam/issues] to report issues. Please take a look at [[Frequently Asked Questions]] to see whether your question is already answered.
 
 ===Community applications for download===
 
