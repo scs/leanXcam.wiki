@@ -1,5 +1,5 @@
 == Table of Contents ==
-* [[Oscar Software Framework Manual Description|Description]]
+* [[Oscar Software Framework Manual Description|Description and Overview]]
 * [[Oscar Software Framework Manual Doxygen Documentation|Doxygen Function Reference]]
 * [[Oscar Software Framework Manual Development and compilation|Development and compilation]]
 * [[Oscar Software Framework Manual Hierarchy and Modules|Hierarchy and Modules]]
