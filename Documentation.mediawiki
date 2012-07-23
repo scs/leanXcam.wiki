@@ -1,15 +1,14 @@
-
 This is a list of available documentation topics:
 
 == First Steps ==
 [[Getting started]] with your new leanXcam. Reach the camera with telnet and use the pre-built application. Install the leanXcam SDK in a VirtualBox. [http://www.scs-vision.ch/download/leanxcam/First_Steps.pdf Guide as PDF].
 
 == Software ==
-* [[Users Guide]] to get started with the leanXcam SDK.
+* [[Users Guide]] for tipps and manuals how to use and develop for leanXcam.
 * [[Oscar Software Framework Manual]] to get a thorough description of the functionality provided by the Oscar software framework.
 * [[Tutorial]] to get a smooth start with leanXcam application development. (No longer maintained.)
 * [[Documentation SSH introduction|SSH introduction]] for a gentle introduction on how to use SSH effectively
-* [[Release Management]] for guidelines on how to develop and make releases on Oscar
+* [[Release Management]] for (internal) guidelines on how to develop and make releases on Oscar
 
 == Hardware ==
 * [[Hardware]]: Hardware wiki
