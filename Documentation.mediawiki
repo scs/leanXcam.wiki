@@ -5,6 +5,7 @@ This is a list of available documentation topics:
 
 == Software ==
 * [[Users Guide]] for tipps and manuals how to use and develop for leanXcam.
+* [[Software]] for an overview of the available template applications and libraries.
 * [[Oscar Software Framework Manual]] to get a thorough description of the functionality provided by the Oscar software framework.
 * [[Tutorial]] to get a smooth start with leanXcam application development. (No longer maintained.)
 * [[Documentation SSH introduction|SSH introduction]] for a gentle introduction on how to use SSH effectively
