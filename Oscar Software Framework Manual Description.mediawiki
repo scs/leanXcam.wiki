@@ -11,5 +11,5 @@ Some definitions and macros used internally are made public to the user. One exa
 
 [[/images/doc_oscar_overview.png|Framework modules overview]]
 
-Go to [[Oscar Software Framework Manual#Table of Contents|Oscar Software Framework Manual]] for a detailed description of the available modules and their functionality.
+Go to '''[[Oscar Software Framework Manual#Table of Contents|Oscar Software Framework Manual]]''' for a detailed description of the available modules and their functionality.
 
