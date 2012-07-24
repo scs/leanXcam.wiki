@@ -245,7 +245,7 @@ For this, you need access to the bootloader console (see [[Users Guide Using uCl
 To reenable startup from Linux after the problem has been resolved see [[Users Guide Using uClinux#wiki-Disabling_automatic_application_startup_in_Linux]].
 
 == (Re-)load bootloader onto camera ==
-[http://docs.blackfin.uclinux.org/doku.php?id=bootloaders:u-boot:loading#wiki-boot_via_the_uart_Bootloaders_U-Boot_loading] contains a manual on how to load a U-Boot image over the UART port. We found the option using the Windows program ldrviewer to work best. Make sure to place the Boot Jumper described in the hardware manual before attempting this.
+[http://docs.blackfin.uclinux.org/doku.php?id=bootloaders:u-boot:loading#wiki-boot_via_the_uart_Bootloaders_U-Boot_loading] contains a manual on how to load a U-Boot image over the UART port. We found the option using the Windows program ldrviewer to work best under Windows XP. Under Windows 7 on the other hand, the command line tool ldr-utils executed from a Linux environment (the leanXcam SDK) generally works better. Both variants are described under above link. Make sure to place the Boot Jumper described in the hardware manual before attempting this.
 
 This just places the bootloader in RAM and stores nothing on the flash. To write it to the flash persistently, place the u-boot.ldr file in the tftp-root (see [[Users Guide Using uCLinux#wiki-TFTP|Setting up TFTP]]) on the host and execute the following sequence of commands in the terminal connected to the UART port of the camera after loading U-Boot to RAM:
 
