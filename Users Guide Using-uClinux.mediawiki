@@ -86,7 +86,7 @@ The graphic on the right shows the boot procedure graphically. Refer to the numb
 
 # Before the network interface is brought up, it is checked whether the U-Boot environment has a valid MAC address set in the variables <tt>ethaddr</tt>.
 #* 1a: If this is not the case the device boots into first time boot mode which is only used during manufacturing.
-# Then the network interface is brought up and it is checked whether the fallback mode is completely deactivated. Deactivating the fallback mode is node by setting the <tt>fallback_disable</tt> U-Boot environment variable. If this is not the case, the device waits for a carrier signal for <tt>fallback_timeout</tt> seconds (or 15 if that variable is not set).
+# Then the network interface is brought up and it is checked whether the fallback mode is completely deactivated. Deactivating the fallback mode is done by setting the <tt>fallback_disabled</tt> U-Boot environment variable. If this is not the case, the device waits for a carrier signal for <tt>fallback_timeout</tt> seconds (or 15 if that variable is not set).
 # When a valid IP address and netmask is configured in the U-Boot environment with the variables <tt>ipaddr</tt> and <tt>netmask</tt>, then these configurations are applied.
 #* 3a: If the U-Boot environment variable <tt>ipaddr</tt> is ''dhcp'', then a DHCP client dameon is startet which then tries to request an IP address from a DHCP server.
 #* 3b: If the IP configuration is invalid on no DHCP server responded to the request, then a default network configuration is applied.
