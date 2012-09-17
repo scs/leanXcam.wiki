@@ -38,7 +38,7 @@ Updates and new versions of all software may be found on the '''[[Downloads|Down
 All specifications, data sheets and print layouts of the leanXcam hardware may be found on the [[Hardware]] page.
 
 For new leanXcam hardware, updates to the hardware specifications will be provided on the '''[[Downloads|Download]]''' page.
-The leanXcam can be ordered from [http://www.systronics.ch/wwwdeutsch/produkte/vision/frame_vision.html this WebShop].
+The leanXcam can be ordered from [http://www.systronics.ch/eng/vision-systems.shtml this WebShop].
 
 ==Documentation==
 A great deal of the documentation of the leanXcam platform is maintained on the [[Documentation]] page.
