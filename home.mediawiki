@@ -66,20 +66,20 @@ Find out what leanXcam is being used for by people all over the world [[Projects
 
 ===Sponsoring===
 
-[http://www.scs-vision.ch/en/index.html Supercomputing Systems] is a proud sponsor of a number of academic teams and events. Visit our [[Sponsoring]] page to find out more or apply for sponsoring.
+[http://www.scs-vision.ch Supercomputing Systems] is a proud sponsor of a number of academic teams and events. Visit our [[Sponsoring]] page to find out more or apply for sponsoring.
 
 ==Services==
 
-Switzerland based [http://www.scs-vision.ch/en/index.html Supercomputing Systems], the creator and maintainer of the leanXcam, offers a wide range of services in and around hardware engineering, computer vision and software development. [http://www.scs-vision.ch/en/leanxcam/service.html Contact us] with your specific problem and we will find a solution together.
+Switzerland based [http://www.scs-vision.ch/ Supercomputing Systems], the creator and maintainer of the leanXcam, offers a wide range of services in and around hardware engineering, computer vision and software development. [http://www.scs.ch/en/contact-location/contact.html Contact us] with your specific problem and we will find a solution together.
 
 ===Customization===
-Does your application require some adaptations to the leanXcam? Maybe you need a higher-resolution image sensor or more and differnt I/Os? Maybe you would like a version with a lot of disk space to capture the video feed? Since the hardware is Open-Source you can either make the desired changes and set up the production yourself, or you can profit from our expertise and experience by  [http://www.scs-vision.ch/en/leanxcam/service.html requesting an offer]. We are also able to efficiently implement the required changes to the operating system and potentially the [[Oscar Software Framework Manual/Description|Oscar Software Framework]] to run smoothly with your new hardware. Furthermore, we offer a number of different licensing options, open as well as closed source, to suit your specific needs.
+Does your application require some adaptations to the leanXcam? Maybe you need a higher-resolution image sensor or more and differnt I/Os? Maybe you would like a version with a lot of disk space to capture the video feed? Since the hardware is Open-Source you can either make the desired changes and set up the production yourself, or you can profit from our expertise and experience by  [http://www.scs.ch/en/contact-location/contact.html requesting an offer]. We are also able to efficiently implement the required changes to the operating system and potentially the [[Oscar Software Framework Manual/Description|Oscar Software Framework]] to run smoothly with your new hardware. Furthermore, we offer a number of different licensing options, open as well as closed source, to suit your specific needs.
 
 ===Development===
-Do you have a complex vision problem you are not sure how to solve? Does your code on the leanXcam not meet the performance requirements? Our vision experts have years of experience in tackling advanced vision problems and our DSP specialists are happy to help you reach your implementation goals. [http://www.scs-vision.ch/en/leanxcam/service.html Contact us here].
+Do you have a complex vision problem you are not sure how to solve? Does your code on the leanXcam not meet the performance requirements? Our vision experts have years of experience in tackling advanced vision problems and our DSP specialists are happy to help you reach your implementation goals. [http://www.scs.ch/en/contact-location/contact.html Contact us here].
 
 ===Training/Workshops===
-[http://www.scs-vision.ch/en/index.html Supercomputing Systems] regularly hosts Workshops teaching basic skills for developing on the [[Hardware#wiki-leanXcam|leanXcam]] as well as advanced courses treating a select topic in more depth. Subscribe to the [[leanXcam User Group]] mailing list to be notified of upcoming events. We also offer problem-specific consulting on request.
+[http://www.scs-vision.ch/ Supercomputing Systems] regularly hosts Workshops teaching basic skills for developing on the [[Hardware#wiki-leanXcam|leanXcam]] as well as advanced courses treating a select topic in more depth. Subscribe to the [[leanXcam User Group]] mailing list to be notified of upcoming events. We also offer problem-specific consulting on request.
 
 <br />
 [[/images/scs-logo.gif|center|400px]]
