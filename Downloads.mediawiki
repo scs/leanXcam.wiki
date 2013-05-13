@@ -131,43 +131,43 @@
 |  leanXcam data sheet
 |  Technical summary
 |  v1.1
-|  [http://www.scs-vision.ch/download/leanxcam/20100610_SCS_leanXcam_datasheet_E.pdf Download]
+|  [http://www.scs.ch/fileadmin/images/leanXcam/20100610_SCS_leanXcam_datasheet_E.pdf Download]
 |  July 2010
 |-
 |  First steps with your leanXcam
 |  Leads you through the installation and setup process of your leanXcam
 |  v1.0
-|  [http://www.scs-vision.ch/download/leanxcam/First_Steps.pdf Download]
+|  [http://www.scs.ch/fileadmin/images/leanXcam/First_Steps.pdf Download]
 |  June 2009
 |-
 |  LeanXcam Hardware Manual
 |  Overview over the hardware and interfaces.
 |  LX1B/C (1.2.3)
-|  [http://www.scs-vision.ch/download/leanxcam/Hardware_Manual.pdf Download]
+|  [http://www.scs.ch/fileadmin/images/leanXcam/Hardware_Manual.pdf Download]
 |  29.3.2010
 |-
 |  LeanXcam Hardware Layout
 |  PCB Layout of the leanXcam
 |  LX1B (1.2)
-|  [http://www.scs-vision.ch/download/leanxcam/Layout.pdf Download]
+|  [http://www.scs.ch/fileadmin/images/leanXcam/Layout.pdf Download]
 |  13.11.2008
 |-
 |  LeanXcam Hardware Partlist
 |  Partlist (BOM) of the leanXcam
 |  LX1B (1.2)
-|  [http://www.scs-vision.ch/download/leanxcam/Partlist.pdf Download]
+|  [http://www.scs.ch/fileadmin/images/leanXcam/Partlist.pdf Download]
 |  13.11.2008
 |-
 |  LeanXcam Hardware Schematics
 |  Schematics of the leanXcam
 |  LX1B (1.2)
-|  [http://www.scs-vision.ch/download/leanxcam/Schematics.pdf Download]
+|  [http://www.scs.ch/fileadmin/images/leanXcam/Schematics.pdf Download]
 |  13.11.2008
 |-
 |  CE Declaration of Conformity (DoC)
 |  Declares that leanXcam passed the CE label conformity test
 |  LX1B/C
-|  [http://www.scs-vision.ch/download/leanxcam/CE-Konformitaetserklaerung.pdf Download]
+|  [http://www.scs.ch/fileadmin/images/leanXcam/CE-Konformitaetserklaerung.pdf Download]
 |  01.10.2009
 |}
 
@@ -242,7 +242,7 @@
 |  leanXcam Software Development Kit
 |  All the tools required to develop on leanXcam in a virtual machine image. Cross compiler version 1.1 for uCLinux v2.XX. Downloadable with a bittorrent client, like for example [http://www.utorrent.com/ uTorrent].
 |  v3.0
-|  [http://www.scs-vision.ch/download/leanxcam/leanXcam_SDK_v3.0.torrent Download]
+|  [http://www.scs.ch/fileadmin/images/leanXcam/leanXcam_SDK_V3.0.torrent Download]
 |  19.9.2010
 |-
 |  leanXcam Software Development Kit
