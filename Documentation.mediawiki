@@ -1,7 +1,7 @@
 This is a list of available documentation topics:
 
 == First Steps ==
-[[Getting started]] with your new leanXcam. Reach the camera with telnet and use the pre-built application. Install the leanXcam SDK in a VirtualBox. [http://www.scs-vision.ch/download/leanxcam/First_Steps.pdf Guide as PDF].
+[[Getting started]] with your new leanXcam. Reach the camera with telnet and use the pre-built application. Install the leanXcam SDK in a VirtualBox. [http://www.scs.ch/fileadmin/images/leanXcam/First_Steps.pdf Guide as PDF].
 
 == Software ==
 * [[Users Guide]] for tipps and manuals how to use and develop for leanXcam.
