@@ -131,7 +131,7 @@
 |  leanXcam data sheet
 |  Technical summary
 |  v1.1
-|  [http://www.scs.ch/fileadmin/images/leanXcam/20100610_SCS_leanXcam_datasheet_E.pdf Download]
+|  [http://www.scs.ch/fileadmin/images/leanXcam/SCS_leanXcam_Datasheet_E.pdf Download]
 |  July 2010
 |-
 |  First steps with your leanXcam
