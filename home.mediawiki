@@ -19,7 +19,7 @@ This is the project page for the software package distributed for and with the l
 == Overview ==
 [[/images/leanXcam-case-and-board2_small.jpg|LeanXcam]]
 
-The [[Hardware#wiki-leanXcam|leanXcam]] is an intelligent camera running uClinux on an Analog Devices Blackfin DSP ADSP BF-537 with 500 MHz. The camera has a global shutter CMOS-Sensor with WVGA (752x480) resolution and up to 60 frames/s. The [[Hardware#wiki-leanXcam|leanXcam]] is available with a color or a monochrome sensor from this [http://www.systronics.ch/eng/vision-systems_76674.shtml Web Shop]. More technical information can be found in the [http://www.scs.ch/fileadmin/images/leanXcam/20100610_SCS_leanXcam_datasheet_E.pdf leanXcam Datasheet].
+The [[Hardware#wiki-leanXcam|leanXcam]] is an intelligent camera running uClinux on an Analog Devices Blackfin DSP ADSP BF-537 with 500 MHz. The camera has a global shutter CMOS-Sensor with WVGA (752x480) resolution and up to 60 frames/s. The [[Hardware#wiki-leanXcam|leanXcam]] is available with a color or a monochrome sensor from this [http://www.systronics.ch/eng/vision-systems_76674.shtml Web Shop]. More technical information can be found in the [http://www.scs.ch/fileadmin/images/leanXcam/SCS_leanXcam_Datasheet_E.pdf leanXcam Datasheet].
 
 The leanXcam is running an adapted version of Linux, called [http://www.uclinux.org uClinux], optimized for use on a DSP. The distribution contains many of the well-known Linux tools and applications and is distributed under the [http://www.gnu.org/copyleft/gpl.html GPL].
 
