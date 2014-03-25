@@ -168,7 +168,7 @@
 |  Declares that leanXcam passed the CE label conformity test
 |  LX1B/C
 |  [http://www.scs.ch/fileadmin/images/leanXcam/CE-Konformitaetserklaerung.pdf Download]
-|  01.10.2009
+|  24.3.2014
 |}
 
 == System ==
