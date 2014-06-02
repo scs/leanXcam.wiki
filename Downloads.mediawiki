@@ -85,10 +85,10 @@
 |-
 |  Oscar
 |  The Oscar framework library abstracting the hardware and facilitating development on the leanXcam.
-|  v2.1-p2
+|  v2.1-p4
 |  [http://github.com/scs/oscar/tarball/v2.1 Download]
 |  -
-|  25.10.2010
+|  2.6.2014
 |-
 |  
 |  
