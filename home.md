@@ -12,7 +12,8 @@ This is the project page for the software package distributed for and with the l
 * Last date to place orders: June 31st, 2015
 * Final production and shipment date: September 30th, 2015
 * End of technical support by SCS: December 31st, 2015
-Fore more information, see the EOL letter.
+
+Fore more information, see the [EOL letter](http://www.scs.ch/fileadmin/images/leanXcam/EOL_Letter_leanXcam.pdf).
 
 leanXcam can still be be ordered from [http://www.systronics.ch/eng/vision-systems_76674.shtml this WebShop] until the end of June!
 
