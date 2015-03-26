@@ -8,13 +8,19 @@ Welcome to '''leanXcam'''!
 
 This is the project page for the software package distributed for and with the lean linux cam. More information about the development of the camera and how to get one may be found at the page of [http://www.leanxcam.ch <span style="color: red; text-decoration: underline;">Supercomputing Systems AG</span>].
 
-<b>Important:</b> If you just got a leanXcam, [[Getting started|get started here]] and if you have questions visit the [[Frequently Asked Questions]] page.
+<span style="color: red"><b>Important:</b></span> leanXcam has been announced as End-Of-Life.:
+* Last date to place orders: June 31st, 2015
+* Final production and shipment date: September 30th, 2015
+* End of technical support by SCS: December 31st, 2015
+Fore more information, see the EOL letter.
 
-<b>Important:</b> leanXcam can be ordered from [http://www.systronics.ch/eng/vision-systems_76674.shtml this WebShop].
+leanXcam can still be be ordered from [http://www.systronics.ch/eng/vision-systems_76674.shtml this WebShop] until the end of June!
+
+If you just got a leanXcam, [[Getting started|get started here]] and if you have questions visit the [[Frequently Asked Questions]] page.
 
 <b>Fun:</b> Live stream of leanXcam on [http://leanXtogg.scs.ch/ SCS foosball table].
 
-<b><span style="color: red">New:</span></b> [[Compiling zbar for leanXcam|Compiling the zbar bar code reader library for leanXcam.]]
+<b>Update:</b> [[Compiling zbar for leanXcam|Compiling the zbar bar code reader library for leanXcam.]]
 
 == Overview ==
 [[/images/leanXcam-case-and-board2_small.jpg|LeanXcam]]
