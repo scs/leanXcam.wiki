@@ -249,7 +249,7 @@
 |  leanXcam Software Development Kit
 |  All the tools required to develop on leanXcam in a virtual machine image. Cross compiler version 1.1 for uCLinux v2.XX. Downloadable with a bittorrent client, like for example [http://www.utorrent.com/ uTorrent].
 |  v3.0
-|  [http://www.scs.ch/fileadmin/images/leanXcam/leanXcam_SDK_v3.0.torrent Download]
+|  [http://www.scs.ch/fileadmin/images/leanXcam/leanXcam_SDK_v3.0.zip Download]
 |  19.9.2010
 |-
 |  leanXcam Software Development Kit
