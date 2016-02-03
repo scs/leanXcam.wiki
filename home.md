@@ -15,8 +15,6 @@ This is the project page for the software package distributed for and with the l
 
 Fore more information, see the [EOL letter](http://www.scs.ch/fileadmin/images/leanXcam/EOL_Letter_leanXcam.pdf).
 
-leanXcam can still be be ordered from [http://www.systronics.ch/eng/vision-systems_76674.shtml this WebShop] until the end of June!
-
 If you just got a leanXcam, [[Getting started|get started here]] and if you have questions visit the [[Frequently Asked Questions]] page.
 
 <b>Fun:</b> Live stream of leanXcam on [http://leanXtogg.scs.ch/ SCS foosball table].
