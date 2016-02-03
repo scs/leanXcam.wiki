@@ -2,10 +2,15 @@
 
 The '''leanXcam User Group''' is a community of users of the leanXcam platform. Here we announce news, upcoming meetings and other events regarding the leanXcam. You can subscribe to the mailing list to get updates.
 
-==Subscribe==
-To subscribe, please send an email with "subscribe" in the subject line to 
-<a href="mailto:leanxcam@scs.ch">leanxcam@scs.ch</a>.
-To unsubscribe, send "unsubscribe" to the same address.
+'''EOL Notice:''' SCS and Systronics announced the end-of-life status and phasing out of retail sales of the leanXcam
+Open Source Smart Camera.
+* Last date to place orders: June 31st, 2015
+* Final production and shipment date: September 30th, 2015
+* End of technical support by SCS: December 31st, 2015
+* The mailing list is no longer maintained
+
+Do you need an solution for you computer vision problem? SCS provides custom tailored engineering services in a range of areas, including <a href="http://www.scs.ch/en/areas-of-expertise/industrial-image-processing.html">'''industrial image processing'''</a>.
+
 
 ==Meetings==
 {|
